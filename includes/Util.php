@@ -2,6 +2,16 @@
 
 class B2S_Util {
 
+    public static function urlsafe_base64_encode($data) {
+        //return rtrim(strtr(base64_encode($data), '+/', '-_'), '=');
+        return base64_encode($data);
+    }
+
+    public static function urlsafe_base64_decode($data) {
+        //return base64_decode(strtr($data, '-_', '+/') . str_repeat('=', 3 - ( 3 + strlen($data)) % 4));
+        return base64_decode($data);
+    }
+
     public static function getUTCForDate($date, $userTimezone) {
         $utcTime = strtotime($date) + ($userTimezone * 3600);
         return date('Y-m-d H:i:s', $utcTime);
@@ -13,16 +23,26 @@ class B2S_Util {
         return date($ident, $localTime);
     }
 
+    public static function getbyIdentLocalDate($userTimezone, $ident = "Y-m-d H:i:s") {
+        $localTime = strtotime(gmdate('Y-m-d H:i:s')) + ($userTimezone * 3600);
+        return date($ident, $localTime);
+    }
+
+    public static function getCustomLocaleDateTime($userTimezone, $ident = "Y-m-d H:i:s") {
+        $localTime = strtotime(gmdate('Y-m-d H:i:s')) + ($userTimezone * 3600);
+        return date($ident, $localTime);
+    }
+
     public static function getVersion($version = 000) {
         return substr(chunk_split($version, 1, '.'), 0, -1);
     }
 
-    public static function getCustomDateFormat($dateTime = '0000-00-00 00:00:00', $lang = 'en') {
+    public static function getCustomDateFormat($dateTime = '0000-00-00 00:00:00', $lang = 'en', $time = true) {
         if ($lang == 'de') {
-            $ident = 'd.m.Y H:i';
-            return date($ident, strtotime($dateTime)) . ' Uhr';
+            $ident = 'd.m.Y ' . (($time) ? 'H:i' : '');
+            return date($ident, strtotime($dateTime)) . (($time) ? ' Uhr' : '');
         } else {
-            $ident = 'Y/m/d g:i a';
+            $ident = 'Y/m/d ' . (($time) ? 'g:i a' : '');
             return date($ident, strtotime($dateTime));
         }
     }
@@ -43,25 +63,42 @@ class B2S_Util {
         return false;
     }
 
-    public static function getMetaTags($postId = 0, $postUrl = '', $network = 1) {
+    public static function scrapeUrl($url = '') {
+        if (!empty($url)) {
+            $param = array();
+            libxml_use_internal_errors(true); // Yeah if you are so worried about using @ with warnings
+            $url = $url . ((parse_url($url, PHP_URL_QUERY) ? '&' : '?') . 'no_cache=1');  //nocache
+            $html = self::b2sFileGetContents($url, true);
+            if (!empty($html) && $html !== false) {
+                //Search rist Parameter
+                $data = self::b2sGetAllTags($html, 'all', false);
+                if (is_array($data) && !empty($data)) {
+                    return $data;
+                }
+            }
+            return false;
+        }
+    }
 
+    public static function getMetaTags($postId = 0, $postUrl = '', $network = 1) {
+        $type = ($network == 2) ? 'twitter' : 'og';
+        $search = ($network == 2) ? 'name' : 'property';
         //GETSTOREEDDATA
         if ((int) $postId != 0) {
-            $metaData = get_option('B2S_PLUGIN_POST_META_TAGES_' . $postId);
+            $metaData = get_option('B2S_PLUGIN_POST_META_TAGES_' . strtoupper($type) . '_' . $postId);
             if ($metaData !== false && is_array($metaData)) {
                 return $metaData;
             }
         }
-
         //GETDATA
         $getTags = array('title', 'description', 'image');
         $param = array();
         libxml_use_internal_errors(true); // Yeah if you are so worried about using @ with warnings
+        $postUrl = $postUrl . ((parse_url($postUrl, PHP_URL_QUERY) ? '&' : '?') . 'no_cache=1');  //nocache
         $html = self::b2sFileGetContents($postUrl);
         if (!empty($html) && $html !== false) {
-            //if ($network == 1) { //FB
-            //Serach frist OG Parameter
-            $temp = self::b2sGetAllTags($html, 'og');
+            //Search rist OG Parameter
+            $temp = self::b2sGetAllTags($html, $type, false, $search);
             foreach ($getTags as $k => $v) {
                 if (isset($temp[$v]) && !empty($temp[$v])) {
                     $param[$v] = $temp[$v];
@@ -81,79 +118,32 @@ class B2S_Util {
                         }
                     }
                 }
-                //}
             }
             //STOREDATA
             if ((int) $postId != 0) {
-                update_option('B2S_PLUGIN_POST_META_TAGES_' . $postId, $param);
+                update_option('B2S_PLUGIN_POST_META_TAGES_' . strtoupper($type) . '_' . $postId, $param);
             }
             return $param;
         }
         return false;
     }
 
-    private static function b2sFileGetContents($url) {
-        $ch = curl_init();
-        curl_setopt($ch, CURLOPT_HEADER, 0);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-        curl_setopt($ch, CURLOPT_URL, $url);
-        curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows NT 6.1; WOW64; rv:5.0) Gecko/20100101 Firefox/5.0');
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
-        $data = self::b2sCurlExecFollow($ch);
-        curl_close($ch);
-        return $data;
-    }
-
-    private static function b2sCurlExecFollow($ch, $maxredirect = 5) {
-        $b2sSafeMode = ini_get('safe_mode');
-        $b2sOpenBaseDir = ini_get('open_basedir');
-        if ((empty($b2sOpenBaseDir) || $b2sOpenBaseDir == " ") && (filter_var($b2sSafeMode, FILTER_VALIDATE_BOOLEAN) === false) || strtolower($b2sSafeMode) == "off") {
-            curl_setopt($ch, CURLOPT_FOLLOWLOCATION, 1);
-        } else {
-            curl_setopt($ch, CURLOPT_FOLLOWLOCATION, false);
-            if ($maxredirect > 0) {
-                $original_url = curl_getinfo($ch, CURLINFO_EFFECTIVE_URL);
-                $newurl = $original_url;
-                $rch = curl_copy_handle($ch);
-                curl_setopt($rch, CURLOPT_HEADER, true);
-                curl_setopt($rch, CURLOPT_NOBODY, true);
-                curl_setopt($rch, CURLOPT_FORBID_REUSE, false);
-                do {
-                    curl_setopt($rch, CURLOPT_URL, $newurl);
-                    curl_setopt($rch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows NT 6.1; WOW64; rv:5.0) Gecko/20100101 Firefox/5.0');
-                    $header = curl_exec($rch);
-                    if (curl_errno($rch)) {
-                        $code = 0;
-                    } else {
-                        $code = curl_getinfo($rch, CURLINFO_HTTP_CODE);
-                        if ((int) $code == 301) {
-                            preg_match('/Location:(.*?)\n/i', $header, $matches);
-                            $newurl = trim(array_pop($matches));
-                            if (!preg_match("/^https?:/i", $newurl)) {
-                                $newurl = $original_url . $newurl;
-                            }
-                        } else {
-                            $code = 0;
-                        }
-                    }
-                } while ($code && --$maxredirect);
-
-                curl_close($rch);
-
-                if (!$maxredirect) {
-                    if ($maxredirect === null) {
-                        return false; //Too many redirects
-                    } else {
-                        $maxredirect = 0;
-                    }
-                    return false;
-                }
-                curl_setopt($ch, CURLOPT_URL, $newurl);
+    private static function b2sFileGetContents($url, $extern = false) {
+        $args = array(
+            'timeout' => '20',
+            'redirection' => '5',
+            'user-agent' => "Mozilla/5.0 (Windows NT 6.1; WOW64; rv:5.0) Gecko/20100101 Firefox/5.0"
+        );
+        $response = wp_remote_get($url, $args);
+        if (!is_wp_error($response)) {
+            return wp_remote_retrieve_body($response);
+        } else if ($extern) {
+            $res = json_decode(B2S_Api_Get::get(B2S_PLUGIN_API_ENDPOINT . 'get.php?action=scrapeUrl&url=' . urlencode($url)));
+            if (isset($res->data) && !empty($res->data)) {
+                return $res->data;
             }
         }
-        curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows NT 6.1; WOW64; rv:5.0) Gecko/20100101 Firefox/5.0');
-        return curl_exec($ch);
+        return false;
     }
 
     private static function b2sGetMetaDescription($html) {
@@ -168,26 +158,63 @@ class B2S_Util {
         return (isset($matches[1]) && !empty($matches[1])) ? trim(preg_replace('/\s+/', ' ', $matches[1])) : '';
     }
 
-    private static function b2sGetAllTags($html, $type = 'og') {
+    private static function b2sGetAllTags($html, $type = 'og', $ignoreEncoding = false, $search = 'property') {
         $list = array();
-        @libxml_use_internal_errors(true);
-        $dom = new DomDocument();
-        if (function_exists('mb_convert_encoding')) {
-            $dom->loadHTML(mb_convert_encoding($html, 'HTML-ENTITIES', 'UTF-8'));
+        $doc = new DOMDocument();
+        if (function_exists('mb_convert_encoding') && !$ignoreEncoding) {
+            @$doc->loadHTML(mb_convert_encoding($html, 'HTML-ENTITIES', 'UTF-8'));
         } else {
-            $dom->loadHTML($html);
+            @$doc->loadHTML($html);
         }
-        $xpath = new DOMXPath($dom);
-        $query = '//*/meta[starts-with(@property, \'' . $type . ':\')]';
-        $result = $xpath->query($query);
-        foreach ($result as $meta) {
-            $property = $meta->getAttribute('property');
-            $content = $meta->getAttribute('content');
-            $property = str_replace($type . ':', '', $property);
-            if ($property == 'description') {
-                $content = self::cleanContent(strip_shortcodes($content));
+        $metas = $doc->getElementsByTagName('meta');
+        $title = $doc->getElementsByTagName("title");
+
+        if ($type == 'all') {
+            if ($title->length > 0) {
+                if ($title->item(0)->nodeValue != "") {
+                    $list['default_title'] = $title->item(0)->nodeValue;
+                }
             }
-            $list[$property] = (function_exists('mb_convert_encoding') ? htmlspecialchars($content) : $content );
+        }
+        for ($i = 0; $i < $metas->length; $i++) {
+            $meta = $metas->item($i);
+            if ($type != 'all') {
+                if (($meta->getAttribute('property') == $type . ':title' || $meta->getAttribute('name') == $type . ':title') && !isset($list['title'])) {
+                    $list['title'] = (function_exists('mb_convert_encoding') ? htmlspecialchars($meta->getAttribute('content')) : $meta->getAttribute('content'));
+                }
+                if (($meta->getAttribute('property') == $type . ':description' || $meta->getAttribute('name') == $type . ':description') && !isset($list['description'])) {
+                    $desc = self::cleanContent(strip_shortcodes($meta->getAttribute('content')));
+                    $list['description'] = (function_exists('mb_convert_encoding') ? htmlspecialchars($desc) : $desc);
+                }
+                if (($meta->getAttribute('property') == $type . ':image' || $meta->getAttribute('name') == $type . ':image') && !isset($list['image'])) {
+                    $list['image'] = (function_exists('mb_convert_encoding') ? htmlspecialchars($meta->getAttribute('content')) : $meta->getAttribute('content'));
+                }
+            } else {
+                if ($meta->getAttribute('name') == 'description' && !isset($list['default_description'])) {
+                    $list['default_description'] = (function_exists('mb_convert_encoding') ? htmlspecialchars($meta->getAttribute('content')) : $meta->getAttribute('content'));
+                }
+                if ($meta->getAttribute($search) == 'og:title' && !isset($list['og_title'])) {
+                    $list['og_title'] = (function_exists('mb_convert_encoding') ? htmlspecialchars($meta->getAttribute('content')) : $meta->getAttribute('content'));
+                }
+                if ($meta->getAttribute($search) == 'og:description' && !isset($list['og_description'])) {
+                    $desc = self::cleanContent(strip_shortcodes($meta->getAttribute('content')));
+                    $list['og_description'] = (function_exists('mb_convert_encoding') ? htmlspecialchars($desc) : $desc);
+                }
+                if ($meta->getAttribute($search) == 'og:image' && !isset($list['og_image'])) {
+                    $list['og_image'] = (function_exists('mb_convert_encoding') ? htmlspecialchars($meta->getAttribute('content')) : $meta->getAttribute('content'));
+                }
+                //Further
+                /* if ($meta->getAttribute($search) == 'twitter:title' && !isset($list['twitter_title'])) {
+                  $list['twitter_title'] = (function_exists('mb_convert_encoding') ? htmlspecialchars($meta->getAttribute('content')) : $meta->getAttribute('content'));
+                  }
+                  if ($meta->getAttribute($search) == 'twitter:description' && !isset($list['twitter_description'])) {
+                  $desc = self::cleanContent(strip_shortcodes($meta->getAttribute('content')));
+                  $list['twitter_description'] = (function_exists('mb_convert_encoding') ? htmlspecialchars($desc) : $desc);
+                  }
+                  if ($meta->getAttribute($search) == 'twitter:image' && !isset($list['twitter_image'])) {
+                  $list['twitter_image'] = (function_exists('mb_convert_encoding') ? htmlspecialchars($meta->getAttribute('content')) : $meta->getAttribute('content'));
+                  } */
+            }
         }
         return $list;
     }
@@ -247,10 +274,10 @@ class B2S_Util {
         $postContent = self::getFullContent($postId, $postContent, $postUrl, $postLang);
         $prepareContent = ($allowHtml !== false) ? self::cleanContent(self::cleanHtmlAttr(strip_shortcodes(self::cleanShortCodeByCaption($postContent)))) : self::cleanContent(strip_shortcodes($postContent));
         $prepareContent = ($allowEmoji !== false) ? $prepareContent : self::remove4byte($prepareContent);
-        $prepareContent = preg_replace('/(?:[ \t]*(?:\n|\r\n?)){3,}/', "\n\n", $prepareContent);
+        //$prepareContent = preg_replace('/(?:[ \t]*(?:\n|\r\n?)){3,}/', "\n\n", $prepareContent);
 
         if ($allowHtml !== false) {
-            $tempContent = nl2br(trim(strip_tags($prepareContent, $allowHtml)));
+            $tempContent = nl2br(preg_replace('/(?:[ \t]*(?:\n|\r\n?)){3,}/', "\n", trim(strip_tags($prepareContent, $allowHtml))));
             if (preg_match_all('%<img.*?src=[\"\'](.*?)[\"\'].*?/>%', $tempContent, $matches)) {
                 foreach ($matches[1] as $key => $imgUrl) {
                     if ($imgUrl == false) {
@@ -276,7 +303,7 @@ class B2S_Util {
             }
             return $tempContent;
         }
-        return trim(strip_tags($prepareContent));
+        return preg_replace('/(?:[ \t]*(?:\n|\r\n?)){3,}/', "\n\n", trim(strip_tags($prepareContent)));
     }
 
     public static function cleanHtmlAttr($postContent) {
@@ -303,7 +330,7 @@ class B2S_Util {
                     return $dbContent;
                 } else {
                     //crawl content from frontend
-                    $postUrl = add_query_arg(array('b2s_get_full_content' => 1, 'lang' => $postLang), $postUrl);
+                    $postUrl = add_query_arg(array('b2s_get_full_content' => 1, 'no_cache' => 1, 'lang' => $postLang), $postUrl);
                     $wpB2sGetFullContent = wp_remote_get($postUrl, array('timeout' => 11)); //slot 11 seconds         
                     if (is_array($wpB2sGetFullContent) && !is_wp_error($wpB2sGetFullContent)) {
                         //get crwaled content from db - hide cache by get_options
@@ -379,35 +406,56 @@ class B2S_Util {
 
     public static function getExcerpt($text, $count = 400, $max = false, $add = false) {
         //Bug: Converting json + PHP Extension
-        if (function_exists('mb_strlen') && function_exists('mb_substr')) {
+        if (function_exists('mb_strlen') && function_exists('mb_substr') && function_exists('mb_stripos')) {
             if (mb_strlen($text, 'UTF-8') < $count) {
                 return trim($text);
             }
             $stops = array('.', ':');
             $min = (int) $count / 2;
+            $cleanTruncateWord = true;
             $max = ($max !== false) ? ($max - $min) : ($min - 1);
-            $sub = mb_substr($text, $min, $max, 'UTF-8');
+            if (mb_strlen($text, 'UTF-8') < $max) {
+                return trim($text);
+            }
+            
+            $sub = mb_substr($text, $min, mb_strripos(mb_substr($text, $min, $max, 'UTF-8'), ' '), 'UTF-8');
+
             for ($i = 0; $i < count($stops); $i++) {
                 if (count($subArray = explode($stops[$i], $sub)) > 1) {
-                    $subArray[count($subArray) - 1] = ' ';
+                    $cleanTruncateWord = false;
+                    if (mb_substr($subArray[count($subArray) - 1], 0, 1) == ' ' || mb_substr($subArray[count($subArray) - 1], 0, 1) == "\n") { //empty first charcater in last explode - delete last explode
+                        $subArray[count($subArray) - 1] = ' ';
+                    }                    
+                    if (mb_stripos($subArray[count($subArray) - 1], $stops[$i]) === false) { //delete last explode if no stops set
+                        $subArray[count($subArray) - 1] = mb_substr($subArray[count($subArray) - 1], 0, mb_stripos($subArray[count($subArray) - 1], ' '));
+                    }
                     $sub = implode($stops[$i], $subArray);
                     $add = false;
                     break;
                 }
             }
+
+            if ($cleanTruncateWord) {
+                $lastIndex = mb_strripos($sub, ' ');
+                if ($lastIndex !== false) {
+                    $sub = trim(mb_substr($sub, 0, $lastIndex));
+                }
+            }
             $text = trim(mb_substr($text, 0, $min, 'UTF-8') . $sub);
             return ($add) ? $text . "..." : $text;
         }
+
         return trim($text);
     }
 
 //Plugin qTranslate [:en]Content[:de]Text[:]
     public static function getTitleByLanguage($title, $postLang = 'en') {
+        //$title = html_entity_decode($title, ENT_QUOTES | ENT_XML1);
         $postLang = ($postLang === false) ? 'en' : trim(strtolower($postLang));
         $regex = "#(<!--:[a-z]{2}-->|<!--:-->|\[:[a-z]{2}\]|\[:\]|\{:[a-z]{2}\}|\{:\})#ism";
         $blocks = preg_split($regex, $title, -1, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
         if (count($blocks) <= 1) {//no language is encoded in the $text, the most frequent case
-            return $title;
+            return strip_tags($title);
         }
         $result = array();
         $current_lang = false;
@@ -445,7 +493,7 @@ class B2S_Util {
             }
         }
         foreach ($result as $l => $text) {
-            $result[$l] = trim($text);
+            $result[$l] = trim(strip_tags($text));
         }
 
         if (!isset($found[$postLang])) {
@@ -456,10 +504,10 @@ class B2S_Util {
             }
         }
 
-        return $result[$postLang];
+        return strip_tags($result[$postLang]);
     }
 
-    public static function createTimezoneList($selected = '', $region = DateTimeZone::ALL) {
+    public static function createTimezoneList($selected = '', $region = 2047) { //DateTimeZone::ALL == 2047  >=PHP 5.5.3 constant not set
         $timezones = timezone_identifiers_list($region);
         if (!$timezones) {
             return false;

@@ -929,7 +929,6 @@
             if (!ignoreWidget) {
                 this.updateWidget();
             }
-
             this.$element.trigger({
                 'type': 'changeTime.timepicker',
                 'time': {

@@ -1130,8 +1130,8 @@ img {
     border-radius: 50%;
 }
 hr {
-    margin-top: 20px;
-    margin-bottom: 20px;
+    margin-top: 15px;
+    margin-bottom: 15px;
     border: 0;
     border-top: 1px solid #eee;
 }
@@ -1250,15 +1250,15 @@ h6 .small,
 }
 h1,
 .h1 {
-    font-size: 36px;
+    font-size: 28px;
 }
 h2,
 .h2 {
-    font-size: 30px;
+    font-size: 22px;
 }
 h3,
 .h3 {
-    font-size: 24px;
+    font-size: 20px;
 }
 h4,
 .h4 {
@@ -3336,7 +3336,7 @@ fieldset[disabled] .btn-warning.focus {
 .btn-danger.focus {
     color: #fff;
     background-color: #c9302c;
-    border-color: #761c19;
+    border-color: #ac2925;
 }
 .btn-danger:hover {
     color: #fff;
@@ -3419,8 +3419,8 @@ fieldset[disabled] .btn-link:focus {
 }
 .btn-lg,
 .btn-group-lg > .btn {
-    font-size: 20px;
-    line-height: 1.3333333;
+    font-size: 16px;
+    line-height: 1.1333333;
     border-radius: 6px;
 }
 .btn-sm,
@@ -3776,6 +3776,7 @@ input[type="button"].btn-block {
     position: relative;
     display: table;
     border-collapse: separate;
+    direction: ltr !important;
 }
 .input-group[class*="col-"] {
     float: none;
@@ -6728,6 +6729,11 @@ button.close {
     background-color: #79B232 !important; 
 }
 
+.btn-primary, .label-primary{
+    background-color: #337ab7 !important; 
+}
+
+
 .updated a {
     padding-bottom: 10px !important;
 }
@@ -6948,14 +6954,97 @@ p {
 /* B2S Custom */
 .b2s-container{
     margin-top:15px;
+    font-family: "Open Sans",Arial,sans-serif;
+    font-weight: 500;
 }
 
-.b2s-select,.b2s-input{
+.b2s-select,.b2s-input,.b2s-select-area{
     height:  30px !important;
+    margin-bottom: 8px !important;
 }
 
-.b2s-logo{
-    padding-bottom: 15px;
+.b2s-btn-logo{
+    font-weight: 600 !important;
+    font-size: 22px !important;
+    line-height: 0.89999 !important;
+    padding:5px 5px !important;
+    color: #337ab7 !important;
+    margin-top: 0px;
+    text-decoration: none !important;
+}
+
+.b2s-img-logo{
+    min-width: 2.5em;
+}
+
+.b2s-sidebar{
+    max-width: 320px;
+}
+
+.b2s-sidebar-version{
+    font-size: 12px !important;
+    white-space:nowrap;
+}
+
+.b2s-sidebar-btn-licence{
+    font-size: 14px !important;   
+}
+
+.b2s-sidebar-btn-licence{
+    text-decoration: underline;
+}
+
+.b2s-sidebar-licence{
+    font-size: 14px !important;
+    padding-top: 5px;
+    font-weight: 600;
+}
+
+.b2s-sidebar-licence-btn-edit{
+    padding-left: 5px;
+    color: #adadad;
+}
+
+@media(max-width:1150px){
+    .b2s-sidebar-licence-btn-edit{
+        display: none;
+    }
+}
+
+
+.b2s-sidebar-head-text{
+    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom:8px;
+}
+.b2s-sidebar-menu-item{
+    padding-left: 10px;
+    font-weight: 400;
+    font-size: 15px !important;
+    line-height: 1.1333333;
+    color: #337ab7 !important;
+    line-height: 0.89999 !important;
+}
+
+
+.b2s-list-margin-left-10{
+    margin-left: 10px !important;
+    margin-bottom: 10px;
+}
+
+.b2s-info-sm{
+    font-size: 12px !important;
+}
+
+h4{
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+.b2s-blog-news-title{
+    font-size: 14px !important;
+    margin-top: 0px !important;
 }
 
 .b2s-loading-area, .prg-loading-area{
@@ -6976,8 +7065,16 @@ p {
     padding: 0 15px;
 }
 
+.add-margin-bottom-10{
+    margin-bottom: 10px;
+}
+
+.add-margin-top-10{
+    margin-top: 10px;
+}
+
 .del-padding-right {
-    padding-right: 0px !important;
+    padding-right: 5px !important;
 }
 
 .padding-bottom-10{
@@ -6986,6 +7083,9 @@ p {
 
 .padding-top-10{
     padding-top: 10px;
+}
+.vertical-middle{
+    vertical-align: middle;
 }
 
 .padding-left-5{
@@ -7045,6 +7145,10 @@ p {
     border: 1px solid #FF0000 !important;
 }
 
+.warning{
+    border: 1px solid #ffc107 !important;
+}
+
 input[type="checkbox"].error, select.error{
     border: 1px solid #cccccc !important;   
 }
@@ -7095,6 +7199,9 @@ input[type="checkbox"].error + label{
 .b2s-color-green{
     color: #79b232;
 }
+.b2s-color-black{
+    color: #444;
+}
 
 .b2s-version-info{
     font-size: 12px;
@@ -7104,34 +7211,414 @@ input[type="checkbox"].error + label{
     -webkit-box-shadow: none;
     -moz-box-shadow: none;
     box-shadow: none;
-    
+
 }
 .panel-no-padding{
     padding: 0px;
 }
 
 .btn-circle {
-  width: 30px;
-  height: 30px;
-  text-align: center;
-  padding: 6px 0;
-  font-size: 12px;
-  line-height: 1.428571429;
-  border-radius: 15px;
+    width: 30px;
+    height: 30px;
+    text-align: center;
+    padding: 6px 0;
+    font-size: 12px;
+    line-height: 1.428571429;
+    border-radius: 15px;
 }
 .btn-circle.btn-lg {
-  width: 50px;
-  height: 50px;
-  padding: 10px 16px;
-  font-size: 18px;
-  line-height: 1.33;
-  border-radius: 25px;
+    width: 50px;
+    height: 50px;
+    padding: 10px 16px;
+    font-size: 18px;
+    line-height: 1.33;
+    border-radius: 25px;
 }
 .btn-circle.btn-xl {
-  width: 70px;
-  height: 70px;
-  padding: 10px 16px;
-  font-size: 24px;
-  line-height: 1.33;
-  border-radius: 35px;
+    width: 70px;
+    height: 70px;
+    padding: 10px 16px;
+    font-size: 24px;
+    line-height: 1.33;
+    border-radius: 35px;
+}
+
+.b2s-info-btn {
+    font-size: 12px;
+    text-decoration: underline;
+}
+
+.b2s-btn-disabled{
+    opacity: .53;
+}
+
+.label-sm{
+    font-size: 60%;
+}
+
+.btn-label-premium {
+    color: #fff !important;
+}
+.btn-label-premium-xs {
+    font-size: 11px !important;
+}
+
+/*#adminmenu .toplevel_page_blog2social ul li:last-child{
+    background-color: #79B232;
+}
+#adminmenu .toplevel_page_blog2social ul li:last-child a{
+    color: #fff !important;
+}
+#adminmenu .toplevel_page_blog2social ul li:last-child:hover a{
+    text-decoration: underline;
+}*/
+
+#adminmenu .toplevel_page_blog2social a[href="admin.php?page=blog2social-premium"] {
+    text-decoration: none !important;
+}
+
+.b2s-close{
+    color:#aaa;
+    float:right;
+    cursor:pointer;
+    font-weight: 600;
+    font-size: 18px;
+}
+.b2s-notice-buttons{
+    padding-top:10px;
+    display: flex;
+    justify-content: space-between
+}
+.b2s-notice{
+    border-left: 5px solid #79B232;
+}
+
+.margin-top-8{
+    margin-top: -8px;
+}
+
+.b2s-key-name{
+    color: #79B232;
+    font-weight: 700;
+}
+.b2s-disabled-div{
+    opacity: 0.5;
+}
+
+.b2s-glyphicon-xl{
+    font-size: 50px;
+}
+.b2s-text-xl{
+    font-size: 18px;   
+}
+.b2s-text-bold{
+    font-weight: 600;
+}
+
+
+/* ---------------------------------------------------
+CSS CheckBOX
+---------------------------------------------------- */
+
+.checkbox.checbox-switch {
+    padding-left: 0;
+}
+
+.checkbox.checbox-switch label,
+.checkbox-inline.checbox-switch {
+    display: inline-block;
+    position: relative;
+    padding-left: 0;
+}
+.checkbox.checbox-switch label input,
+.checkbox-inline.checbox-switch input {
+    display: none;
+}
+.checkbox.checbox-switch label span,
+.checkbox-inline.checbox-switch span {
+    width: 35px;
+    border-radius: 20px;
+    height: 18px;
+    border: 1px solid #dbdbdb;
+    background-color: rgb(255, 255, 255);
+    border-color: rgb(223, 223, 223);
+    box-shadow: rgb(223, 223, 223) 0px 0px 0px 0px inset;
+    transition: border 0.4s ease 0s, box-shadow 0.4s ease 0s;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 5px;
+}
+.checkbox.checbox-switch label span:before,
+.checkbox-inline.checbox-switch span:before {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: rgb(255,255,255);
+    content: " ";
+    top: 0;
+    position: relative;
+    left: 0;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+.checkbox.checbox-switch label > input:checked + span:before,
+.checkbox-inline.checbox-switch > input:checked + span:before {
+    left: 17px;
+}
+
+
+/* Switch Default */
+.checkbox.checbox-switch label > input:checked + span,
+.checkbox-inline.checbox-switch > input:checked + span {
+    background-color: rgb(180, 182, 183);
+    border-color: rgb(180, 182, 183);
+    box-shadow: rgb(180, 182, 183) 0px 0px 0px 8px inset;
+    transition: border 0.4s ease 0s, box-shadow 0.4s ease 0s, background-color 1.2s ease 0s;
+}
+.checkbox.checbox-switch label > input:checked:disabled + span,
+.checkbox-inline.checbox-switch > input:checked:disabled + span {
+    background-color: rgb(220, 220, 220);
+    border-color: rgb(220, 220, 220);
+    box-shadow: rgb(220, 220, 220) 0px 0px 0px 8px inset;
+    transition: border 0.4s ease 0s, box-shadow 0.4s ease 0s, background-color 1.2s ease 0s;
+}
+.checkbox.checbox-switch label > input:disabled + span,
+.checkbox-inline.checbox-switch > input:disabled + span {
+    background-color: rgb(232,235,238);
+    border-color: rgb(255,255,255);
+}
+.checkbox.checbox-switch label > input:disabled + span:before,
+.checkbox-inline.checbox-switch > input:disabled + span:before {
+    background-color: rgb(248,249,250);
+    border-color: rgb(243, 243, 243);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+/* Switch Light */
+.checkbox.checbox-switch.switch-light label > input:checked + span,
+.checkbox-inline.checbox-switch.switch-light > input:checked + span {
+    background-color: rgb(248,249,250);
+    border-color: rgb(248,249,250);
+    box-shadow: rgb(248,249,250) 0px 0px 0px 8px inset;
+    transition: border 0.4s ease 0s, box-shadow 0.4s ease 0s, background-color 1.2s ease 0s;
+}
+
+/* Switch Dark */
+.checkbox.checbox-switch.switch-dark label > input:checked + span,
+.checkbox-inline.checbox-switch.switch-dark > input:checked + span {
+    background-color: rgb(52,58,64);
+    border-color: rgb(52,58,64);
+    box-shadow: rgb(52,58,64) 0px 0px 0px 8px inset;
+    transition: border 0.4s ease 0s, box-shadow 0.4s ease 0s, background-color 1.2s ease 0s;
+}
+.checkbox.checbox-switch.switch-dark label > input:checked:disabled + span,
+.checkbox-inline.checbox-switch.switch-dark > input:checked:disabled + span {
+    background-color: rgb(100, 102, 104);
+    border-color: rgb(100, 102, 104);
+    box-shadow: rgb(100, 102, 104) 0px 0px 0px 8px inset;
+    transition: border 0.4s ease 0s, box-shadow 0.4s ease 0s, background-color 1.2s ease 0s;
+}
+
+/* Switch Success */
+.checkbox.checbox-switch.switch-success label > input:checked + span,
+.checkbox-inline.checbox-switch.switch-success > input:checked + span {
+    background-color: rgb(40, 167, 69);
+    border-color: rgb(40, 167, 69);
+    box-shadow: rgb(40, 167, 69) 0px 0px 0px 8px inset;
+    transition: border 0.4s ease 0s, box-shadow 0.4s ease 0s, background-color 1.2s ease 0s;
+}
+.checkbox.checbox-switch.switch-success label > input:checked:disabled + span,
+.checkbox-inline.checbox-switch.switch-success > input:checked:disabled + span {
+    background-color: rgb(153, 217, 168);
+    border-color: rgb(153, 217, 168);
+    box-shadow: rgb(153, 217, 168) 0px 0px 0px 8px inset;
+}
+
+/* Switch Danger */
+.checkbox.checbox-switch.switch-danger label > input:checked + span,
+.checkbox-inline.checbox-switch.switch-danger > input:checked + span {
+    background-color: rgb(200, 35, 51);
+    border-color: rgb(200, 35, 51);
+    box-shadow: rgb(200, 35, 51) 0px 0px 0px 8px inset;
+    transition: border 0.4s ease 0s, box-shadow 0.4s ease 0s, background-color 1.2s ease 0s;
+}
+.checkbox.checbox-switch.switch-danger label > input:checked:disabled + span,
+.checkbox-inline.checbox-switch.switch-danger > input:checked:disabled + span {
+    background-color: rgb(216, 119, 129);
+    border-color: rgb(216, 119, 129);
+    box-shadow: rgb(216, 119, 129) 0px 0px 0px 8px inset;
+    transition: border 0.4s ease 0s, box-shadow 0.4s ease 0s, background-color 1.2s ease 0s;
+}
+
+/* Switch Primary */
+.checkbox.checbox-switch.switch-primary label > input:checked + span,
+.checkbox-inline.checbox-switch.switch-primary > input:checked + span {
+    background-color: rgb(0, 105, 217);
+    border-color: rgb(0, 105, 217);
+    box-shadow: rgb(0, 105, 217) 0px 0px 0px 8px inset;
+    transition: border 0.4s ease 0s, box-shadow 0.4s ease 0s, background-color 1.2s ease 0s;
+}
+.checkbox.checbox-switch.switch-primary label > input:checked:disabled + span,
+.checkbox-inline.checbox-switch.switch-primary > input:checked:disabled + span {
+    background-color: rgb(109, 163, 221);
+    border-color: rgb(109, 163, 221);
+    box-shadow: rgb(109, 163, 221) 0px 0px 0px 8px inset;
+    transition: border 0.4s ease 0s, box-shadow 0.4s ease 0s, background-color 1.2s ease 0s;
+}
+
+/* Switch Info */
+.checkbox.checbox-switch.switch-info label > input:checked + span,
+.checkbox-inline.checbox-switch.switch-info > input:checked + span {
+    background-color: rgb(23, 162, 184);
+    border-color: rgb(23, 162, 184);
+    box-shadow: rgb(23, 162, 184) 0px 0px 0px 8px inset;
+    transition: border 0.4s ease 0s, box-shadow 0.4s ease 0s, background-color 1.2s ease 0s;
+}
+.checkbox.checbox-switch.switch-info label > input:checked:disabled + span,
+.checkbox-inline.checbox-switch.switch-info > input:checked:disabled + span {
+    background-color: rgb(102, 192, 206);
+    border-color: rgb(102, 192, 206);
+    box-shadow: rgb(102, 192, 206) 0px 0px 0px 8px inset;
+    transition: border 0.4s ease 0s, box-shadow 0.4s ease 0s, background-color 1.2s ease 0s;
+}
+
+/* Switch Warning */
+.checkbox.checbox-switch.switch-warning label > input:checked + span,
+.checkbox-inline.checbox-switch.switch-warning > input:checked + span {
+    background-color: rgb(255, 193, 7);
+    border-color: rgb(255, 193, 7);
+    box-shadow: rgb(255, 193, 7) 0px 0px 0px 8px inset;
+    transition: border 0.4s ease 0s, box-shadow 0.4s ease 0s, background-color 1.2s ease 0s;
+}
+.checkbox.checbox-switch.switch-warning label > input:checked:disabled + span,
+.checkbox-inline.checbox-switch.switch-warning > input:checked:disabled + span {
+    background-color: rgb(226, 195, 102);
+    border-color: rgb(226, 195, 102);
+    box-shadow: rgb(226, 195, 102) 0px 0px 0px 8px inset;
+    transition: border 0.4s ease 0s, box-shadow 0.4s ease 0s, background-color 1.2s ease 0s;
+}
+
+/* Modal Scrollbar */
+.b2s-scroll-modal-dialog{
+    overflow-y: initial !important
+}
+.b2s-scroll-modal-body{
+    height: 250px;
+    overflow-y: auto;
+}
+
+
+.b2s-scroll-modal-down {
+    opacity: 1;
+    -webkit-transition: all .5s ease-in 3s;
+    transition: all .5s ease-in 3s;
+}
+
+.b2s-scroll-modal-down {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    margin-left: -16px;
+    display: block;
+    width: 32px;
+    height: 32px;
+    border: 2px solid #398439;
+    background-size: 14px auto;
+    border-radius: 50%;
+    z-index: 20000;
+    -webkit-animation: bounce 2s infinite 2s;
+    animation: bounce 2s infinite 2s;
+    -webkit-transition: all .2s ease-in;
+    transition: all .2s ease-in;
+}
+
+.b2s-scroll-modal-down:before {
+    position: absolute;
+    top: calc(50% - 8px);
+    left: calc(50% - 6px);
+    transform: rotate(-45deg);
+    display: block;
+    width: 12px;
+    height: 12px;
+    content: "";
+    border: 2px solid #398439;
+    border-width: 0px 0 2px 2px;
+}
+
+@keyframes bounce {
+    0%,
+    100%,
+    20%,
+    50%,
+    80% {
+        -webkit-transform: translateY(0);
+        -ms-transform: translateY(0);
+        transform: translateY(0);
+    }
+    40% {
+        -webkit-transform: translateY(-10px);
+        -ms-transform: translateY(-10px);
+        transform: translateY(-10px);
+    }
+    60% {
+        -webkit-transform: translateY(-5px);
+        -ms-transform: translateY(-5px);
+        transform: translateY(-5px);
+    }
+}
+
+.btn-padding{
+    padding:6px 0px;
+}
+
+.b2s-color-white{
+    color:#fff;
+}
+
+.b2s-color-grey{
+    color: #72777c !important;
+}
+
+.b2s-modal-info-key-area{
+    width: 350px !important;
+}
+.b2s-text-underline{
+    text-decoration: underline;
+}
+
+.b2s-feature-img-with-24{
+    max-width: 24px !important;
+}
+
+.b2s-padding-bottom-5{
+    padding-bottom: 5px;
+}
+
+.b2s-left-border-success {
+    border-left: 4px solid #79B232;
+}
+
+.b2s-left-border-danger {
+    border-left: 4px solid #a94442;
+}
+
+.b2s-free-link {
+    font-size: 13px;
+}
+
+.b2s-post-item-details-item-message-emoji-btn:active {
+    box-shadow: none !important;
+    opacity: 0.5;
+}
+
+.b2s-post-item-details-item-message-emoji-btn {
+    position: absolute;
+    background-color: transparent;
+    font-size: 2rem !important;
+    color: #79b333;
+    max-width: 0px;
+    max-height: 0px;
+    bottom: 50px;
+    right: 40px;
 }

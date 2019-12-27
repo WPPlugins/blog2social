@@ -111,3 +111,4 @@ div.sceditor-group:first-child{border-left:0}
 .sceditor-button-h1 div { background: url('h1-button.png'); }
 .sceditor-button-h2 div { background: url('h2-button.png'); }
 .sceditor-button-custom-image div { background-position:0 -416px }
+.sceditor-button-custom-emoji div { background-position:0 -480px }

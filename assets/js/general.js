@@ -1,6 +1,6 @@
 /*!
- * Bootstrap v3.3.6 (http://getbootstrap.com)
- * Copyright 2011-2015 Twitter, Inc.
+ * Bootstrap 
+ * Copyright 2011-2019 Twitter, Inc.
  * Licensed under the MIT license
  */
 if ("undefined" == typeof jQuery)
@@ -412,7 +412,7 @@ if ("undefined" == typeof jQuery)
     };
     c.VERSION = "3.3.6", c.TRANSITION_DURATION = 150, c.DEFAULTS = {animation: !0, placement: "top", selector: !1, template: '<div class="tooltip" role="tooltip"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div>', trigger: "hover focus", title: "", delay: 0, html: !1, container: !1, viewport: {selector: "body", padding: 0}}, c.prototype.init = function (b, c, d) {
         if (this.enabled = !0, this.type = b, this.$element = a(c), this.options = this.getOptions(d), this.$viewport = this.options.viewport && a(a.isFunction(this.options.viewport) ? this.options.viewport.call(this, this.$element) : this.options.viewport.selector || this.options.viewport), this.inState = {click: !1, hover: !1, focus: !1}, this.$element[0]instanceof document.constructor && !this.options.selector)
-            throw new Error("`selector` option must be specified when initializing " + this.type + " on the window.document object!");
+            throw new Error("Wordpress bug: `selector` option must be specified when initializing " + this.type + " on the window.document object!");
         for (var e = this.options.trigger.split(" "), f = e.length; f--; ) {
             var g = e[f];
             if ("click" == g)

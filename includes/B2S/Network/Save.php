@@ -18,7 +18,7 @@ class B2S_Network_Save {
             $newMandant['mandantName'] = $mandantName;
             $networkItem = new B2S_Network_Item();
             $networkData = $networkItem->getData();
-            $newMandant['content'] = $networkItem->getItemHtml($result->data, array(),$networkData['portale'],$networkData['auth_count']);
+            $newMandant['content'] = $networkItem->getItemHtml($result->data, array(), array(),$networkData['portale'],$networkData['auth_count']);
         }
 
         return $newMandant;

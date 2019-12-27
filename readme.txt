@@ -1,190 +1,133 @@
-===Social Media Auto Post & Scheduler===
-Contributors: Blog2Social, Adenion
-Tags: auto-post, social media share, auto-publish, scheduling, social media post, social url share, social network share, share tweet, share links, share this, sharethis, social tools, admin, api, auto share to, autopost, auto-Posting, auto-schedule, auto-schedule social media posts, automatic social sharing plugin, blog marketing, blog2social, blogger, buffer, crossposting, cross-promotion, cross-promoting, delicious, delicious auto post, facebook, facebook auto post, facebook pages, google auto post, google plus, google plus pages, instagram, instagram auto post, jetpack, jetpack sharing, linkedin, linkedin auto post, medium, medium auto post, multiposting, path, pinterest, re-post, scheduling, scheduling plugin, social media, social media auto publish, social media automation, social media button, social media manager, social media plugin, social media publishing, social media scheduling, social media scheduling tool, social media sharing, social media tool, social network auto publish, social network icon, social network widget, socialmedia, timing, torial, torial auto post, tumblr, twitter, twitter auto post, xing, xing auto post, xing groups, xing gruppen, xing personal profiles, xing company profiles, xing business pages, xing pages, xing seiten, auto post scheduler, repost, social media management, facebook fan page auto post, facebook profile auto post, social auto post, social autoposting, flickr, flickr auto posting, linkedin, linkedin auto posting, linkedin profile, facebook group, facebook gruppen, reddit, reddit auto posting, reddit auto post 
-Donate link: http://www.blog2social.com
-Requires at least: 4.2.2
-Tested up to: 4.8.0
-Stable tag: 4.1.1
+===Blog2Social: Social Media Auto Post & Scheduler===
+Contributors: Blog2Social, pr-gateway
+Requires PHP: 5.5.3
+Tags: auto post, auto publish, social media scheduling, social media calendar, social media automation, social media share, auto-publish, scheduling, social media post, social url share, social network share, share tweet, share links, share this, sharethis, social tools, admin, api, auto share to, autopost, auto-Posting, auto-schedule, auto-schedule social media posts, automatic social sharing plugin, blog marketing, blog2social, blogger, buffer, crossposting, cross-promotion, cross-promoting, bloglovin, bloglovin auto post, facebook, facebook auto post, facebook pages, google auto post, google plus, google plus pages, instagram, instagram auto post, jetpack, jetpack sharing, linkedin, linkedin auto post, medium, medium auto post, multiposting, path, pinterest, re-post, scheduling, scheduling plugin, social media, social media auto publish, social media automation, social media button, social media manager, social media plugin, social media post, social media publishing, social media share, social media scheduling tool, social media sharing, social media tool, social network auto publish, social network icon, social network widget, socialmedia, timing, torial, torial auto post, tumblr, twitter, twitter auto post, xing, xing auto post, xing groups, xing gruppen, xing personal profiles, xing company profiles, xing business pages, xing pages, xing seiten, auto post scheduler, repost, social media management, facebook fan page auto post, facebook profile auto post, social auto post, social autoposting, flickr, flickr auto posting, linkedin, linkedin auto posting, linkedin profile, facebook group, facebook gruppen, reddit, reddit auto posting, reddit auto post, social media calendar, editorial calendar, calendar plugin, Social Media Automatisierung, Social Media Management, Kalender, Planungs Kalender, Social Media Kalender, Content Marketing
+Donate link: https://paypal.me/adenion
+Requires at least: 4.7.0
+Tested up to: 5.3.2
+Stable tag: 6.0.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Auto-post, schedule and share blog posts and contents on social media, pages & groups on Facebook, Twitter, Google+, LinkedIn, Instagram, XING etc.
+Autopost, schedule and share blog posts and contents on social media, pages & groups on Facebook, Twitter, LinkedIn, Instagram, XING etc.
 
 == Description ==
+**Social Media Auto-Posting and Scheduling Plugin for WordPress Sites and Blogs.** 
+Autopost, cross-promote, schedule and automatically share your blog posts to social networks such as **Facebook, Twitter, Google My Business, LinkedIn, XING, Instagram, Pinterest, Flickr, Reddit, VK.com, Medium, Tumblr, Torial, Diigo and Bloglovin.**
+Blog2Social automatically creates social media posts for your content and auto-posts at the best times for each network. Save time and pain of manually sharing and promoting your site on social media.
 
-**Automatically share, auto-post, re-publish, re-post and schedule blogs posts to social media: auto-post to Facebook, Twitter, Google+, LinkedIn, Instagram, XING, Reddit, Pinterest, Flickr, Medium, Tumblr, Torial, Diigo and Delicious.**
+_Compatible with WooCommerce, Gutenberg Editor, Hummingbird & Bitly._
 
-= Blog2Social FREE - free of charge =
+* Version 6.0: New Image Posts, Imgur, Animated Gifs and Emojis
 
-* **Connect profiles** in Facebook, Twitter, Google+, LinkedIn, Instagram, XING, Reddit, Pinterest, Flickr, Medium, Tumblr, Torial, Diigo and Delicious.
-* **Connect a business page** in Facebook
-* **Automatically share blog posts** to all of your selected networks
-* **Tailor your posts** and add comments, tags, hashtags and handles for each network
-* **Manage all blog posts** and share the blog posts of all users of your blog (administrator rights required)
-* **Select and share images** with your posts
-* **Keep track** of your social media posts with the posting dashboard
-* **Re-share** old posts
+Download Blog2Social today to make your social media marketing for your WordPress site or blog easier than ever. Blog2Social is a freemium plugin, with a free comprehensive basic version and premium plans offering more advanced features. To ensure compliance with the high quality standards of the new networks’ API rules and community guidelines, some functions of the auto-poster are premium features and not part of the free version. 
+The Blog2Social free version offers you a wide range of features. ([See what’s included in the free version](https://wordpress.org/plugins/blog2social/#faq "Blog2Social Free Features")). 
+To benefit from all the advanced features for automatic sharing and scheduling your content on social media you can [start your free 30-day trial for Blog2SocialPremium Pro- today and upgrade any time.](https://www.blog2social.com/en/plugin/wordpress/premium-trial/ "Free Blog2Social Premium Trial")
 
-= Blog2Social PREMIUM =
+= Supported Networks = for cross-posting and auto posting
+* **Facebook** - Post to your profile, page (Free), and in groups (Premium) 
+* **Twitter** - Post to your Twitter account
+* **Google My Business** (Premium) - Post to your Business Listing on Google
+* **LinkedIn** - Post to your profile (Free) or page (Premium)
+* **XING** - Post to your profile (Free), page (Premium), and in groups (Premium) 
+* **Instagram** - Post to your Instagram profile (Free)
+* **Pinterest** - Post to all your different Pinboards (Free)
+* **Imgur** - Post to your Imgur profile (Free)
+* **Flickr** - Post to your Flickr profile (Free)
+* **Reddit** - Post to your subreddits (Free)
+* **VK.com** - post to your profile (Free), page (Premium) or in groups (Premium) 
+* **Medium** - post to your blog post with canonical-backlinks to your original post (Free)
+* **Tumblr** - post to your blog post with canonical-backlinks to your original post (Free)
+* **Torial** - post to your blog post with canonical-backlinks to your original post (Free)
+* **Diigo** - post a bookmark to your account (Free)
+* **Bloglovin** - post to your blog post with canonical-backlinks to your original post (Free)
 
-Learn more about plans and prices: [https://www.blog2social.com/en/pricing](https://www.blog2social.com/en/pricing "Plans and Pricing")
+= Benefits from using Blog2Social =
 
-Blog2Social Premium includes all features of the free version and awesome additional features including:
+BLOG2SOCIAL FREE
 
-* **Connect pages and groups** in Facebook, Google+ and XING as well as pages in LinkedIn.
-* **Connect multiple social channels per network** Blog2Social manages multiple parallel profiles, pages and groups in each network.
-* **Social Media Auto-Poster** Blog2Social automatically shares your blog posts on social media when your post is published. Alternatively, you can choose to schedule your blog post at the best times for each network directly from the WordPress editor.
-* **Best Time Scheduler** ready to use time scheme for custom time scheduling, save your personal best time settings, schedule your posts once, multiple times or recurrently for up to one year 
-* **Schedule your posts on network level** to automatically share them on your profiles, pages and groups at the best times to post on each network
-* **Select between link post an image posts / photo posts** for Facebook and Twitter
-* **Define multiple combinations of network profiles, pages and groups** for specific sharing purposes
-* **Upload and select any image you want** from your WordPress media gallery for each of your social media posts
-* **Reporting** Follow the links in your dashboard to the shared posts on your timelines or keep an overview of your scheduling with the calendar.
-* **Follow the links in your dashboard to shared posts** to your timelines
-* **Connect multiple users** per license on one or multiple WordPress blogs
+* Share your posts and pages on 14 different networks: Twitter, Facebook (profile and page), LinkedIn (profile), XING (profile), Instagram, Pinterest, Imgur, Reddit, Torial, Medium, Tumblr, Flickr, Diigo, Bloglovin, and VK at once.
+* Customize your social media posts with unique personal comments, hashtags, handles, emojis, and select an image or animated GIF of your choice. 
+* You can even edit the complete HTML markup for re-publishing your post on Tumblr, Torial, and Medium. 
+* Manage all users posts and pages and share them on your channels.
+* Re-post old posts.
+* Save your social media posts as drafts.
+* Share links and posts from other sources (Content Curation).
+* View all your social media posts in one single place.
+* Automatically generate hashtags from the tags of your posts.
+* Edit the meta tag information of your blog posts and pages.
+* Use the [free Blog2Social Extension for Firefox and Chrome](https://www.blog2social.com/en/webapp/extension/ "Blog2Social Browser Extension") to save links while browsing and share them whenever you want.
+
+All these features are included in Blog2Social free. If you want to take your social media marketing to the next level with more advanced sharing and scheduling options for auto-posting and cross-promoting your content you can upgrade to Premium any time. 
+Try Blog2Social Premium with [free 30-day-trial](https://www.blog2social.com/en/plugin/wordpress/premium-trial/ "Try Blog2Social Premium for free") (without any obligations, no automatic subscription). 
 
 
-With Blog2Social you can choose between two general options for sharing your content - posts, pages or custom post types - on social media: **Social Media Auto-Posting** and **Custom Sharing and Scheduling**.
+8 REASONS FOR CHOOSING BLOG2SOCIAL PREMIUM
 
-* The **Social Media Auto-Posting** feature automatically shares your blog post on multiple social media profiles, on business pages, community pages and groups, whenever you publish or update your post. Or, you can schedule your social media posts for a specific date and use your personal best time settings for each social network.
-* With **Custom Sharing and Scheduling** you can share your blog posts on social media with individual comments, hashtags and handles. You can customize and schedule your posts once, multiple times or recurrently at predefined best times or personal times. Whatever you do, with the social media scheduler, you can vary the predefined times anytime for any post and any network.
-* You can share new posts or re-share old posts. You can also define multiple combinations of networks for specific sharing purposes and connect multiple accounts per network.
-* You can upload and share any image you want from your WordPress media gallery and select the optimal post format for your posts.  
-* Drive more traffic to your blog by cross-posting and promoting your blog posts on all of your social media network accounts faster and easier than ever.
+**#1 Easy Social Media Scheduling** –  Auto-Post and Auto-Schedule your posts with a pre-defined best time schedule for each social network or define your own best times.
 
-[youtube http://www.youtube.com/watch?v=ywugec7atNU]
+Blog2Social provides you with a **ready-to-use Best Time Manager** for the best times to post on each social network. If you know which times work best for you, then you can **define and save your own time settings.** Schedule your social media posts for **immediate sharing or choose a one-time or recurring schedule. Save evergreen content as a favorite** to easily find and re-share your most valuable content.
 
-= Supported languages =
 
-* English 
+**#2 Cross-Posting and Cross-Promotion with Customized Social Media Posts** – Create unique social media posts for each social network and community.
+
+Blog2Social automatically turns your posts into an adapted format for each social platform. You can optionally customize and tailor your social media posts with individual **comments, #hashtags, @handles, and emojis. Automatically generate Hashtags** from your WP tags. **Select or add individual images and animated GIFs** and choose between different **post formats (link post / image post)** to create more variations for your social media posts. Customize post templates to save your individual layout setting as default and share your social media posts faster with individually tailored posts on each social network.
+
+
+**#3 Social Media Calendar** – Organize your social media marketing
+
+Edit, add or change scheduled posts per drag & drop in the built-in social media calendar. **Keep track of your shared posts and scheduling plan** and filter your posts per network. Posts from other users will be displayed in different colors.
+
+
+**#4 Social Media Auto-Poster** – Switch your social media marketing on auto-pilot
+
+Activate the autoposter to **automatically share your new and updated posts** on social media. No extra steps required!
+
+
+**#5 Content Curation**  –  Share and schedule third-party content 
+
+Share and schedule links and posts from any source to **automatically fill your social media feeds with a consistent content mix** of your own content and third-party content. Import content via RSS or share any URL-Link, or use the [free Blog2Social Extension for Firefox and Chrome](https://www.blog2social.com/en/webapp/extension/ "Blog2Social Browser Extension") to save links while browsing and share or schedule them whenever you want.
+
+
+**#6 Create Social Media Posts any source**  –  share updates, images, and links from one central platform and schedule all your social media posts in one social media calendar.
+
+Save valuable time by managing your complete **social media content right from your WordPress dashboard.**
+
+
+**#7 Social-Media-Ready Blog Posts** –  Blog2Social optimizes your social meta tags 
+
+Blog2Social automatically adds Open Graph and Twitter Card tags to your blog posts to **optimize the shareability of your blog post on social networks.** Edit these tags to your liking to adjust how your link preview looks on social media networks.
+
+
+**#8 There is much more to discover** – Try Blog2Social to check out all the features
+
+Use the **integrated Bitly shortener** to track the performance of your links. **Re-share** old posts or post & schedule **Retweets for Twitter.** Discover many more features:
+**Download Blog2Social and [start your free 30-day-Premium-trial](https://www.blog2social.com/en/plugin/wordpress/premium-trial/ "Start your free Blog2Social Premium Trial")** 
+
+
+= Supported Languages =
+
+The Blog2Social Plugin is available in the following language versions
+
+* English
 * German
 * French
+* Portuguese
+* Russian
+* Spanish
 
-= Supported Networks =
+**Contributors**
 
-**Social Networks**
-
-* Twitter - auto-post on your Twitter profile. Auto-submit an image and link with your tweet. Optionally, add #hashtags and @handles or select a specific image.
-* Facebook - auto-post on your Facebook profile, cross-post on Facebook business pages and groups. Auto-submit your attached post with image and link. Optionally, add individual comments and #hashtags or select a posting format either focusing on the shared link or image.
-* Google+ - auto-post on your Google+ profile, cross-post on Google+ pages and communities. Auto-submit your attached post with image and link or auto-submit the entire blog post to your Google+ account. Optionally, add individual comments and #hashtags.
-
-**Business Networks**
-
-* LinkedIn - auto-post on your LinkedIn profile and cross-post to LinkedIn company and focus pages. Auto-submit your attached post with image and link. Optionally, add individual comments with #hashtags.
-* XING - auto-post on your XING profile, cross-post on XING company pages and groups. Auto-submit the link to your blog post. Auto-submit a post excerpt to your company pages' updates and the complete blog post to groups. Optionally tailor your posts.
-
-**Image Networks**
-
-* Flickr - auto-post on your photo stream with tags. Select and auto-submit any image you want to post and the entire post or an excerpt of your post. Your keywords will be automatically turned into #hashtags. Optionally, customize your post, hashtags and tags.
-* Pinterest - auto-post on selected pin boards with tags and #hashtags. Select and auto-submit any image and a link to your blog post. Your keywords will be automatically turned into #hashtags. Optionally, add individual comments and #hashtags.
-* Instagram - auto-post on your profile with tags and #hashtags. Your keywords will be automatically turned into #hashtags. Select and auto-submit any image, add tags and #hashtags and a link to your blog post.
-
-**Blogging Networks**
-
-* Tumblr - Re-publish your blog post on your Tumblr blog. Auto-submit the complete blog post in rich text HTML with tags and images on your Tumblr blog. Optionally, tailor the title and copy, select an image and add tags and #hashtags.
-* Medium - Re-publish on your Medium account. Auto-submit the complete blog post in rich text HTML with hashtags and images on your Medium blog. Optionally, tailor the title and copy, select an image and add tags and #hashtags.
-* Torial - Re-publish the complete blog post in rich text HTML with tags and images on your Torial blog. Optionally, tailor the title and copy, select an image and add tags and #hashtags.
-
-**Social Bookmarking**
-
-* Diigo - auto-submit the link to your blog post to add a bookmark to your Diigo account.
-* Delicious - auto-post to your Delicious profile. Auto-submit the link with tags and #hashtags to add a bookmark.
-
-**News Aggregator**
-
-* Reddit - auto-submit your blog post with image and link to your blog post on your Sub-Reddits.
-
-Blog2Social allows you to share your blog posts on social media fast and easily. 
-
-Blog2Social auto-shares while maintaining the benefits of turning your blog posts into optimal format for each network. 
-
-The one-page preview editor allows you to customize all of your posts in one single step. You may add individual comments or handles to your posts to enhance your posts with a personal touch.
-
-With one click only you publish your tailored posts on your personal selection of profiles, pages and groups on Facebook, Google+, Twitter, LinkedIn, XING, Pinterest, Flickr, Instagram, Tumblr, Medium, Torial, Diigo, Delicious and Reddit.
-
-**Auto-post your blog posts or other blog contents, whenever you publish or update them**
-
-As soon as you publish or update your blog post on your WordPress blog, Blog2Social immediately shares your blog posts on all networks in the selected combination of networks. Or, you can share your blog post on a specific combination of networks scheduled at the best times or personal time settings. Without any extra step. 
-
-**Tailor your posts in a one-page preview editor**
-
-Tailor your posts and comments per network and add #hashtags, tags, keywords and @handles in via the publication form. Just one click and your post will be auto-published on all of your selected profiles, pages and groups.
-
-Every post will be submitted with link to your blog post by default. You may remove or edit this link.
-
-**Custom post formats for link post and image posts**
-
-Select between link post and image posts / photo posts for Facebook and Twitter to share your blog post as link with a preview post or as image with link in your comment.
-
-**Schedule your posts for the best times to post**
-
-Schedule and buffer your posts easily. Blog2Social auto-submits your posts to your selected profiles, pages and groups at the scheduled time. You may select and save your own time settings. Alternatively, choose the ready to use best-time scheduler provided by Blog2Social.
-
-Schedule your posts once, multiple times or recurrently on a weekly basis and define days and time for up to one year.
-
-Automate your social media management, boost your social media exposure and gain more outreach and traffic for your blog. Forget about the time-consuming manual sharing of your blog content to each single network. Achieve more outreach in less time.
-
-= Reviews and Press Coverage = 
-
-**Boylazy**
-"I keep using so many plugins across my sites but this is becoming my favorite. Blog2Social is the best blog to social media auto post and scheduling plugin."
-
-[http://blog.boylazy.com/reviews/blog2social-wordpress-plugin-review/](http://blog.boylazy.com/reviews/blog2social-wordpress-plugin-review/ "See review on boylazy.com")
-
-**Home Business Unlimited**
-"Using social media as a part of your marketing strategy is such a crucial component in today's fast moving social atmosphere, and it looks as though Blog2Social will be the best social media auto-post plugin for 2017."
-
-[http://home-business-unlimited.com/blog2social-review-best-social-media-auto-post-plugin-for-2017](http://home-business-unlimited.com/blog2social-review-best-social-media-auto-post-plugin-for-2017 "See review on Home Business Unlimited")
- 
-**Noupe**
-"Blog2Social is the most elaborate social media plugin that I have tested so far. I purchased the premium license, and I can only recommend it." (Andreas Hecht)
-
-[http://oursocialtimes.com/wordpress-8-of-the-best-social-media-plug-ins/](http://oursocialtimes.com/wordpress-8-of-the-best-social-media-plug-ins/ "See review on Noupe.com")
-
-**Social Media Examiner**
-"You want as much content exposure as possible, but posting from your blog to your social channels takes time. That's where the Blog2Social plugin comes in." (Kristel Cuenta)
-
-[http://www.socialmediaexaminer.com/8-social-wordpress-plugins-to-improve-your-blog/](http://www.socialmediaexaminer.com/8-social-wordpress-plugins-to-improve-your-blog/ "See review on Social Media Examiner") 
- 
-**The Art of Visibility**
-"Blog2Social is the perfect option for those looking for WordPress social media plugins that offer an all-in-one solution." (Kim Beasley)
-
-[http://artofvisibility.com/a-look-at-the-top-wordpress-social-media-plugins/](http://artofvisibility.com/a-look-at-the-top-wordpress-social-media-plugins/ "See review on The Art of Visibility")
-
-**SeeThroughWeb.com**
-"Best way to publish images to WordPress and Pinterest simultaneously!"
-
-[http://www.seethroughweb.com/insights/article/best-way-to-publish-images-to-wordpress-and-pinterest-simultaneously/](http://www.seethroughweb.com/insights/article/best-way-to-publish-images-to-wordpress-and-pinterest-simultaneously/ "See review on SeeThroughWeb.com") 
- 
-**ItStuckMyFancy**
-"Blog2Social WordPress plugin to share to Instagram -It Struck My Fancy"
-
-[http://www.itstruckmyfancy.com/using-blog2social-wordpress-plugin-to-share-to-instagram/](http://www.itstruckmyfancy.com/using-blog2social-wordpress-plugin-to-share-to-instagram/ "See review on itstruckmyfancy.com") 
- 
-**biznology.com**
-"Blog2Social removes all social sharing pain." (Chris Abraham) 
-
-[http://www.biznology.com/2016/08/blog2social-removes-all-social-sharing-pain/](http://www.biznology.com/2016/08/blog2social-removes-all-social-sharing-pain/ "See review on biznology.com") 
-
-**WebHostingSecretRevealed.net**
-"Blog2Social is one of the more adaptive and interesting plugins out there. One of the features I really like about Blog2Social is that the same post isnâ€™t pushed out to every social media network but is customized to better suit that platform." (Lori Soard)
-
-[http://www.webhostingsecretrevealed.net/blog/socialmedia-marketing/save-time-and-effort-by-using-blog2social-for-social-media-marketing/](http://www.webhostingsecretrevealed.net/blog/socialmedia-marketing/save-time-and-effort-by-using-blog2social-for-social-media-marketing/ "See review on WebHostingSecretRevealed.net")
-
-
-= Upgrade to Blog2Social Premium and Payment Options =
-
->Blog2Social Free is free forever. If you want to use all awesome features for sharing and scheduling upgrade to Blog2Social Premium.
-
->Upgrade Blog2Social now? [https://service.blog2social.com/](https://service.blog2social.com/ "See plans and pricing on blog2social.com")
-
+* Thanks to [Almaz](https://almazworks.com/ "Almaz") for translating this plugin into Russian
+* Thanks to [Olivier](https://extraspeech.com/ "Olivier") for translating this plugin into French
+* Thanks to [Juanma](https://wpnovatos.com/ "Juanma") for translating this plugin into Spanish
 
 == Installation ==
-1. Go to the Admin Panel of your Wordpress dashboard
+1. Go to the Admin Panel of your WordPress dashboard
 
-2. Select "Plugin" -> "Add New" in the left hand side menu
+2. Select “Plugin” -> “Add New” in the left hand side menu
 
-3. Enter "Blog2Social" in the "Search Plugins" text field.
+3. Enter "Blog2Social" in the "Search Plugins" text field
 
 4. Click "Install Now" on the Blog2Social banner
 
@@ -194,142 +137,259 @@ Automate your social media management, boost your social media exposure and gain
 
 7. "Blog2Social" appears in the left hand side menu
 
+**How to get started with Blog2Social?**
+Blog2Social is easy to use. [The step-by-step guide](https://www.blog2social.com/en/blog/smart-social-media-automation-step-by-step-guide-blog2social/ "Blog2Social Guide") will lead you step-by-step through the installation of Blog2Social and everything you need to know to get started. 
+
+**Unlock the full potential of Social Media Automation and start your free 30-day Premium trial**
+To take your social media marketing to the next level with more advanced sharing and scheduling options for auto-posting and cross-promoting your content [you can upgrade to Premium any time.](https://www.blog2social.com/en/pricing/ "Upgrade to Blog2Social Premium")
+[Check out Blog2Social Premium Pro with all awesome features](https://www.blog2social.com/en/plugin/wordpress/premium-trial/ "Blog2Social Free Premium Trial") for scheduling and sharing (e.g. auto-posting, best-time scheduling, social media calendar) 30-days for free. The trial is free of charge, without any obligations, no automatic subscription. All basic features of the Free Version are free forever.
+
 == Frequently Asked Questions ==
 
-[youtube https://www.youtube.com/watch?v=YYjlIgWOGTU] 
+= Is Blog2Social free? =
 
-[https://www.blog2social.com/en/faq/](https://www.blog2social.com/en/faq/ "You have more Questions? Visit our FAQs!")
+Blog2Social is a freemium plugin with a free comprehensive basic version and premium plans offering more advanced features. With Blog2Social free you can cross-post your website content and blog posts on your social media profiles. You can post to all or selected social media networks at once or you can individually tailor your social media posts before posting. [See what’s included in the free version.](https://wordpress.org/plugins/blog2social/#faq "Blog2Social Free Features") For more advanced features and options you can [test Blog2Social Premium for free and without any obligations](https://www.blog2social.com/en/plugin/wordpress/premium-trial/ "Blog2Social Free Premium Trial") and upgrade whenever needed.
 
-= Is it free? =
+= What can I do with the free version? =
 
-Yes, Blog2Social is completely free to publish your blog posts to your social media profiles. For more elaborate features and options you may upgrade to Blog2Social Premium whenever needed. 
- 
-= Can I to use one Blog2Social Premium licence for more than one blog? =
+There is quite a lot you can do with the free version of Blog2Social for your social media marketing:
+* You can share your blog posts and pages as well as content from other sources on 13 different networks: Twitter, Facebook (profile and page), LinkedIn (profile), XING (profile), Instagram, Pinterest, Reddit, Torial, Medium, Tumblr, Flickr, Diigo, Bloglovin, and VK at once.
+* You can customize your social media posts with personal comments, hashtags, handles, emojis, and select an image of your choice. You can even edit the complete HTML markup for re-publishing your post on Tumblr, Torial, and Medium.
+With the free version you can also:
+* manage all users’ posts and pages and share them on your channels
+* re-post old blog posts
+* view all your social media posts in one single place
+* automatically generate hashtags from your posts tags 
+* edit the meta tag information of your blog posts and pages
+* use the [free Blog2Social Extension for Firefox and Chrome](https://www.blog2social.com/en/webapp/extension/ "Blog2Social Browser Extension") to save links while browsing and share them whenever you want.
 
-Depending on the license you choose you use your license key for multiple users or blog installations. You are free to use the license key for different users in one blog or for users in different blogs depending on the number of licenses you purchased.
+If that’s enough for you, you can stay with Blog2Social free forever. If you need more advanced sharing and scheduling options for auto-posting and cross-promoting your posts and contents you can upgrade to Premium for less than $ 6.60 per month. That’s less than a big pizza.
 
-If you want to change the users of your license, log in with your user credentials on [http://service.blog2social.com/](http://service.blog2social.com/ "Blog2Social Service") and delete the respective user. For new users enter the license key in the license key field in the Blog2Social dashboard settings.
+= How can I start the free Premium Trial? =
 
-= I registered for the trial of Blog2Social Premium / I upgraded to Blog2Social Premium. Where can I find my license key? =
+To start your free 30-day-Premium trial just register at:
+[https://www.blog2social.com/en/plugin/wordpress/premium-trial/](https://www.blog2social.com/en/plugin/wordpress/premium-trial/ "Free Blog2Social Premium Trial")
+You will receive a license key via email, that you can use to [activate your WordPress user for all the Premium features](https://www.blog2social.com/en/faq/content/7/63/en/how-do-i-activate-my-license-key.html "How to activate your license key") 
 
-You receive your license key with your welcome email, together with the login credentials. Please check your inbox and the spam folder of your email system.
-If you have the login credentials for [http://service.blog2social.com/](http://service.blog2social.com/ "Blog2Social Service") log in to your account and pic up the license key.
+= Do I have to cancel my free trial if I don’t want to buy Premium after the 30 days are over? =
 
-= I registered for the trial of Blog2Social Premium and do not wish to purchase Premium. Do I have to cancel the free trial after the trial period? =
+You don’t need to cancel anything. There is no automatic subscription. The trial period is free of charge and obligations. If you do not buy a Premium license after the trial period your account will be switched back to Blog2Social Free automatically.  Basic features are free forever. For more elaborate features, you can upgrade to Blog2Social Premium anytime.
 
-The trial period is free of charge and obligations. If you do not buy a Premium license after the trial period your account will be switched back to Blog2Social Free automatically. you can upgrade anytime to Blog2Social Premium.
+= What are the benefits of a Premium subscription plan? =
+
+Blog2Social premium takes your social media marketing to the next level. Benefit from more features for a smarter and faster social media scheduling and automation such as:
+
+* Schedule, share and re-share your posts automatically with the Best Time Manager, select recurring intervals and set your own scheduling schemes.
+* Auto-Posting: Set your social media marketing on auto-pilot and share your posts fully automated.
+* Tailor and optimize your social media post: Select individual post formats (link or image post) and images for each post by using any image from your library.
+* Customize post templates to save your individual layout setting as default and share your social media posts faster with individually tailored posts on each social network.
+* Connect more accounts per network, add more users 
+* Business networks: Get more options for LinkedIn, XING, VK, and Google My Business 
+* Get priority support per email and by phone.
+* ...and many more Premium features: [See all the Premium features on our pricing page](https://www.blog2social.com/en/pricing/ "All Blog2Social Premium features") 
 
 = Do I need special folder permissions to install the plugin? =
 
-The standard permissions are sufficient ("wp-content/plugins" 755)
+The standard permissions are sufficient (“wp-content/plugins” 755)
 
-= I cannot connect my Google+ account. What do I need to do? =
+= More questions about Blog2Social? =
+ 
+To get started with the basics of Blog2Social and maybe find some useful tips and tricks, take a look at our [Step-by-Step Guide](https://www.blog2social.com/en/blog/smart-social-media-automation-step-by-step-guide-blog2social/"Step-by-Step Guide to Blog2Social") If you are looking for an answer to a specific question, please take a look at the [Frequently Asked Questions](https://www.blog2social.com/en/faq/ "Blog2Social FAQ")
 
-1. Log in to your Google account [http://plus.google.com](http://plus.google.com "google.com")
-2. Click [https://accounts.google.com/UnlockCaptcha](https://accounts.google.com/UnlockCaptcha "Captcha Unlocker") to open the security settings of your Google+ account.
-3. You will be forwarded to a security query. Confirm the query. Your account will be connected to Blog2Social. Done!
-
-= I cannot connect to Facebook pages. What do I need to do? =
-
-To connect to a Facebook page you have to be administrator of that page. If you are, log in to Facebook with your account credentials in your browser (in another browser tab at best) and then try again to connect Blog2Social to the Facebook page.
-
-= I have installed and activated Blog2Social properly, but I can only post my own blog posts, not those of other authors and editors. =
-
-To post other users posts you need administrator rights for the blog.
-
-= I posted an update without selecting an image, but in some networks the post still does appear with an image. =
-
-If the page the post links to provides respective meta-tags in the page header, some networks read out these tags and scrape the image that is named in the tags. For WordPress this is usually the post image or a default image as fall-back.
-
-= I receive the following error message: "An unknown error has occurred! Please ensure that your website address (URL)is reachable". =
-
-The social networks require public links in the posts. If your WordPress or your post is not accessible for public, this error will appear. Please make sure that your post is published for "public".
-
-= I connected my Facebook page successfully, but still I cannot post to my page. =
-
-1. Log in to Facebook via your browser and open the page settings. 
-
-2. In the section "General" look up "Visitor Posts". 
-
-3. Select "Allow visitors to the Page to publish posts" and check "Allow photo and video posts".
-
-If you still cannot post to your page check the app settings of Blog2Social in Facebook. To do so click the setting symbol left hand side to Blog2Social in the app list to open the settings. In the very first section "App visibility and post audience" "public" has be selected.
-
-= I want to switch the language of the Blog2Social plugin. What do I have to do? =
-
-The language of the Blog2Social plugin depends on the language selected in the general settings.
-
-= Where do you store passwords, usernames and personal data? =
-
-Blog2Social neither stores passwords and usernames nor any personal data.
-
-We use the official authentification oAUTH methods to third-party applications provided by the social networks.
-
-[https://www.blog2social.com/en/faq/](https://www.blog2social.com/en/faq/ "You have more Questions? Visit our FAQs!")
 
 == Screenshots ==
-1. Automatic sharing with one click only.
-2. Auto-posting when your blog post is published.
-3. Customization of posting texts. For republishing on blog-networks with rich text editor (edit font-face, images and links).
-4. Easy connection of profiles, pages and groups. Just click the referring button.
-5. Regularly scheduling with the selection of the duration, the weekdays, time and starting date of recurrent scheduling. Multiple plans Possible.
-6. Confirmation of scheduling.
-7. Dashboard with detailed list of scheduled posts. Opportunity to change the time for each network.
-8. Calendar overview of all your scheduled posts
-9. Adjust the best times to schedule in the best time scheduler.
+1. Schedule uniquely tailored posts for different dates and times to maximize engagement.
+2. Schedule posts recurrently. Select the duration in weeks, months or create your own repeated scheduling.
+3. Blog2Social automatically adds Open Graph and Twitter Card tags to your blog posts to optimize your blog posts shareability on social networks.
+4. Define and save your own time settings for each connected profile, page or group.
+5. Automatically share your new and updated blog posts on social media. 
+6. Share and schedule relevant third-party content.
+7. Keep track of your shared posts and scheduling plan with the Social Media Calendar.
 
 == Changelog ==
+= 6.0.0 = 
+New Image Posts, Imgur, Animated Gifs and Emojis
+= 5.9.0 = 
+Usability Optimization & Gif support
+= 5.8.1 = 
+Usability Optimization
+= 5.8.0 = 
+Wordpress Multisite compatible
+= 5.7.2 = 
+Additional Security Update and improvements
+= 5.7.1 = 
+Additional Security Update and improvements
+= 5.7.0 = 
+Save your social media posts as drafts
+= 5.6.1 = 
+Improvments and Bugfixes Posting Template
+= 5.6.0 = 
+Post Templates
+= 5.5.0 = 
+Team function
+= 5.4.1 = 
+Usability Optimization
+= 5.4.0 = 
+New Content Curation features and Debugger Tool
+= 5.3.0 = 
+A new look, improved support hub and calendar
+= 5.2.0 = 
+New XING Interface and Google + News
+= 5.1.4 = 
+Connection of Blog2Social and press distribution service PR- Gateway and additional language extension
+= 5.1.3 = 
+Additional Security Update
+= 5.1.2 = 
+Security Update
+= 5.1.1 = 
+Introducing Instant Sharing for Google+ 
+= 5.1.0 = 
+Advanced Best Time Manager 
+= 5.0.4 = 
+Network Format and Calendar Optimization
+= 5.0.3 =
+Usability Optimization 
+= 5.0.2 =
+Usability Optimization
+= 5.0.1 =
+Usability Optimization
+= 5.0.0 =
+Content Curation with links, WooCommerce compatibility, gutenberg editor compatibility
+= 4.9.2 =
+Usability Optimization
+= 4.9.1 =
+Usability Optimization, adapting to the facebook sharing process
+= 4.9.0 =
+Usability Optimization, shortener bitly, new network google my business
+= 4.8.3 =
+Bugfix: compatible with custom backend templates and modal scripts
+= 4.8.2 =
+Bugfix: twitter scheduling prozess
+= 4.8.1 =
+Bugfix: facebook individualize image and content in scheduling prozess
+= 4.8.0 =
+Usability Optimization, twitter retweet, more individualize image and content by scheduling 
+= 4.7.0 =
+Usability Optimization
+= 4.6.0 =
+Usability Optimization, facebook member groups, new network vkontakte, more flexible scheduling
+= 4.5.1 =
+Usability Optimization, varnish caching compatible
+= 4.5.0 =
+Usability Optimization, new calendar features, more easier and flexible schedueling
+= 4.4.0 =
+Usability Optimization, auto post imported content, Instagram image post format
+= 4.3.3 =
+Bugfix: Calendar date time function
+= 4.3.2 =
+Bugfix: Loading process
+= 4.3.1 =
+Bugfix: Social meta tags
+= 4.3.0 =
+Add Social Meta tags settings for linkpost. Scheduling calendar.
+= 4.2.2 =
+Bugfix: image upload
+= 4.2.1 =
+General Usabilitiy and Performance Optimization.
+= 4.2.0 =
+General Usabilitiy and Performance Optimization.
 = 4.1.1 =
 Usabilitiy and Performance Optimization. Bugfix: Heartbeat
 = 4.1.0 =
 Usabilitiy and Performance Optimization. Select link format or image format individual per posts
 = 4.0.0 =
 Usabilitiy and Performance Optimization. NEW: Select individual images per post. Select link format or image format for your posts. Select your own time zone for scheduling posts. Emoji support.
-= 3.7.1 =
-Bugfix: Caching e.g. for GTMetrix and chaching tools
-= 3.7.0 =
-New Network: Reddit and Facebook groups. Emoji and shortcode support added. Usabilitiy and Performance Optimization. 
-= 3.1.3 =
-Bugfix: Converting none uft-8 characters
-= 3.1.2 =
-Usabilitiy and Performance Optimization. Scheduling filter calendar.
-= 3.1.1 =
-Usabilitiy and Performance Optimization. Custom Facebook post type
-= 3.1.0 =
-Usabilitiy and Performance Optimization. Filter by categories. New dashboard 
-= 3.0.7 =
-Usabilitiy Optimization for Custom Sharing & Scheduling and Auto-Posting box
-= 3.0.6 =
-Usability and Performance Optimization. NEW: faster and easier auto posting with one click only. Optimized installation routines, improved functionality for test environments and scheduling of not yet published posts.
-= 3.0.5 =
-Usability Optimization. Improved HTML-editor for Tumblr, Medium and Torial. Best Time Scheduling for the same day implemented.
-= 3.0.4 =
-Blog2Social is supported in French, Optimize usability
-= 3.0.3 =
-Optimize usability for safari and mobile, setting shortner b2s.pm (optional), bug fix: layout wp 
-= 3.0.2 =
-Bug Fix: init method, HTML editor: filtering attributes in HTML tags, Optimize website meta tags, Remove session cookie
-= 3.0.1 =
-Bug Fix: update method
-= 3.0.0 =
-Re-engineered Post dashboard, new one-page preview features: WYSIWYG editors, simplified network selection, new scheduler features: best-times-scheduler, my-times-scheduler, recurring scheduling, multiple accounts per profile (applies to FREE and PREMIUM)
 
 == Upgrade Notice ==
+= 6.0.0 = 
+New Image Posts, Imgur, Animated Gifs and Emojis
+= 5.9.0 = 
+Usability Optimization & Gif support
+= 5.8.1 = 
+Usability Optimization
+= 5.8.0 = 
+Wordpress Multisite compatible
+= 5.7.2 = 
+Additional Security Update and improvements
+= 5.7.1 = 
+Additional Security Update and improvements
+= 5.7.0 = 
+Save your social media posts as drafts
+= 5.6.1 = 
+Improvments and Bugfixes Posting Template
+= 5.6.0 = 
+Post Templates
+= 5.5.0 = 
+Team function
+= 5.4.1 = 
+Usability Optimization
+= 5.4.0 = 
+New Content Curation features and Debugger Tool
+= 5.3.0 = 
+A new look, improved support hub and calendar
+= 5.2.0 = 
+Usability Optimization
+= 5.1.4 = 
+Usability Optimization, language portuguese
+= 5.1.3 = 
+Usability Optimization
+= 5.1.2 = 
+Usability Optimization
+= 5.1.1 = 
+Usability Optimization, google plus instant sharing
+= 5.1.0 = 
+Usability Optimization, new content seeding plan
+= 5.0.4 = 
+Usability Optimization, calendar Optimization
+= 5.0.3 =
+Usability Optimization
+= 5.0.2 =
+Usability Optimization
+= 5.0.1 =
+Usability Optimization
+= 5.0.0 =
+Content Curation with links, WooCommerce compatibility, gutenberg editor compatibility
+= 4.9.2 =
+Usability Optimization
+= 4.9.1 =
+Usability Optimization, adapting to the facebook sharing process
+= 4.9.0 =
+Usability Optimization, shortener bitly, new network google my business
+= 4.8.3 =
+Bugfix: compatible with custom backend templates and modal scripts
+= 4.8.2 =
+Bugfix: twitter scheduling prozess
+= 4.8.1 =
+Bugfix: facebook individualize image and content in scheduling prozess
+= 4.8.0 =
+Usability Optimization, twitter retweet, more individualize image and content by scheduling
+= 4.7.0 =
+Usability Optimization
+= 4.6.0 =
+Usability Optimization, facebook member groups, new network vkontakte, more flexible schedueling
+= 4.5.1 =
+Usability Optimization, varnish caching compatible
+= 4.5.0 =
+Usability Optimization, new calendar features, more easier and flexible schedueling
+= 4.4.0 =
+Usability Optimization, auto post imported content, Instagram image post format
+= 4.3.3 =
+Bugfix: Calendar date time function
+= 4.3.2 =
+Bugfix: Loading process
+= 4.3.1 =
+Bugfix: Social meta tags
+= 4.3.0 =
+Add Social Meta tags settings for linkpost. Scheduling calendar.
+= 4.2.2 =
+Bugfix: image upload
+= 4.2.1 =
+General Usabilitiy and Performance Optimization.
+= 4.2.0 =
+General Usabilitiy and Performance Optimization.
 = 4.1.1 =
 Usabilitiy and Performance Optimization. Bugfix: Heartbeat
 = 4.1.0 =
 Usabilitiy and Performance Optimization. Select link format or image format individual per posts
 = 4.0.0 =
 Usabilitiy and Performance Optimization. NEW: Select individual images per post. Select link format or image format for your posts. Select your own time zone for scheduling posts. Emoji support.
-= 3.7.1 =
-Bugfix: Caching e.g. for GTMetrix
-= 3.7.0 =
-New Network: Reddit and Facebook groups. Emoji and shortcode support added. Usabilitiy and Performance Optimization.
-= 3.1.3 =
-Bugfix: Converting none uft-8 characters
-= 3.1.2 =
-Usabilitiy and Performance Optimization. Scheduling filter calendar
-= 3.1.1 =
-Usabilitiy and Performance Optimization. Custom Facebook Post Format
-= 3.1.0 =
-Usabilitiy and Performance Optimization. Filter by categories. New Dashboard
