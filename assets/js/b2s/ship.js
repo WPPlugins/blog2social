@@ -2,6 +2,7 @@ jQuery.noConflict();
 
 var b2sTosXingGroupCount = 0;
 var currentOGImage = '';
+var changedOGImage = false;
 
 jQuery(document).on('heartbeat-send', function (e, data) {
     data['b2s_heartbeat'] = 'b2s_listener';
@@ -38,7 +39,7 @@ jQuery(document).on('click', '.btn-toggle-menu', function () {
     }
 });
 
-jQuery.sceditor.plugins.xhtml.allowedTags = ['h1', 'h2', 'p', 'br', 'i', 'b', 'a', 'img'];
+jQuery.sceditor.plugins.xhtml.allowedTags = ['h1', 'h2', 'p', 'br', 'i', 'em', 'b', 'a', 'img'];
 jQuery.sceditor.command.set(
         "h1", {
             exec: function () {
@@ -448,7 +449,7 @@ jQuery(document).on('click', '.b2s-get-settings-sched-time-user', function () {
                                     jQuery('.b2s-post-item-details-release-input-date-select[data-network-auth-id="' + network_auth_id + '"]').val('1').trigger("change");
                                 }
                                 jQuery('.b2s-post-item-details-release-input-time[data-network-auth-id="' + network_auth_id + '"][data-network-count="0"]').val(time);
-                                jQuery('.b2s-post-item-details-release-input-time[data-network-auth-id="' + network_auth_id + '"][data-network-count="0"]').timepicker('setTime', time);
+                                jQuery('.b2s-post-item-details-release-input-time[data-network-auth-id="' + network_auth_id + '"][data-network-count="0"]').timepicker('setTime', new Date(today.getFullYear(), today.getMonth(), today.getDate(), time.slice(0, 2), time.slice(-2)));
                                 var hours = time.substring(0, 2);
                                 if (lang == "en") {
                                     var timeparts = time.split(' ');
@@ -875,7 +876,18 @@ jQuery(document).on("click", ".b2s-network-select-btn", function () {
                                 }
                             });
                             jQuery('.b2s-post-item-details-preview-url-reload[data-network-auth-id="' + networkAuthId + '"]').show();
-                            jQuery('.b2s-post-item-details-preview-url-reload[data-network-auth-id="' + networkAuthId + '"]').trigger("click");
+                            if(jQuery('.b2s-network-select-btn[data-network-auth-id="'+networkAuthId+'"]').data('meta-type') == 'og' && changedOGImage == true) {
+                                if (currentOGImage != "") {
+                                    jQuery('.b2s-post-item-details-url-image[data-network-auth-id="' + networkAuthId + '"]').attr('src', currentOGImage);
+                                    jQuery('.b2s-image-url-hidden-field[data-network-auth-id="' + networkAuthId + '"]').val(currentOGImage);
+                                    jQuery('.b2s-image-remove-btn[data-network-auth-id="' + networkAuthId + '"]').show();
+                                } else {
+                                    jQuery('.b2s-post-item-details-url-image[data-network-auth-id="' + networkAuthId + '"]').attr('src', jQuery('#b2sDefaultNoImage').val());
+                                    jQuery('.b2s-image-url-hidden-field[data-network-auth-id="' + networkAuthId + '"]').val(jQuery('#b2sDefaultNoImage').val());
+                                }
+                            } else {
+                                jQuery('.b2s-post-item-details-preview-url-reload[data-network-auth-id="' + networkAuthId + '"]').trigger("click");
+                            }
                         } else {
                             jQuery('.b2s-post-item-details-preview-title[data-network-auth-id="' + networkAuthId + '"]').prop("readonly", true);
                             jQuery('.b2s-post-item-details-preview-desc[data-network-auth-id="' + networkAuthId + '"]').prop("readonly", true);
@@ -929,7 +941,6 @@ jQuery(document).on("click", ".b2s-network-select-btn", function () {
                 jQuery('.b2s-empty-area').hide();
                 loadingDummyShow(networkAuthId, jQuery(this).attr('data-network-id'));
                 jQuery('.b2s-server-connection-fail').hide();
-                var networkId = jQuery(this).attr('data-network-id');
                 var legacyMode = jQuery('#isLegacyMode').val();
                 if (legacyMode == "1") {
                     legacyMode = false; // loading is sync (stack)
@@ -1049,7 +1060,6 @@ jQuery(document).on("click", ".b2s-network-select-btn", function () {
                                 if (jQuery('#b2s_blog_default_image').val() != "") {
                                     if (jQuery('.b2s-post-item-details-url-image[data-network-auth-id="' + data.networkAuthId + '"]').length > 0) {
                                         var networkNotAllowGif = jQuery('#b2sNotAllowGif').val().split(";");
-                                        var networkId = jQuery('.b2s-network-select-btn[data-network-auth-id="' + networkAuthId + '"]').attr('data-network-id');
                                         var attachmenUrl = jQuery('#b2s_blog_default_image').val();
                                         var attachmenUrlExt = attachmenUrl.substr(attachmenUrl.lastIndexOf('.') + 1);
                                         attachmenUrlExt = attachmenUrlExt.toLowerCase();
@@ -1115,7 +1125,19 @@ jQuery(document).on("click", ".b2s-network-select-btn", function () {
                                             });
                                             jQuery('.b2s-post-item-details-preview-url-reload[data-network-auth-id="' + data.networkAuthId + '"]').show();
                                             if (data.draft == false) {
-                                                jQuery('.b2s-post-item-details-preview-url-reload[data-network-auth-id="' + data.networkAuthId + '"]').trigger("click");
+                                                if(jQuery('.b2s-network-select-btn[data-network-auth-id="'+data.networkAuthId+'"]').data('meta-type') == 'og' && changedOGImage == true) {
+                                                    if (currentOGImage != "") {
+                                                        jQuery('.b2s-post-item-details-url-image[data-network-auth-id="' + data.networkAuthId + '"]').attr('src', currentOGImage);
+                                                        jQuery('.b2s-image-url-hidden-field[data-network-auth-id="' + data.networkAuthId + '"]').val(currentOGImage);
+                                                        jQuery('.b2s-image-remove-btn[data-network-auth-id="' + data.networkAuthId + '"]').show();
+                                                    } else {
+                                                        jQuery('.b2s-post-item-details-url-image[data-network-auth-id="' + data.networkAuthId + '"]').attr('src', jQuery('#b2sDefaultNoImage').val());
+                                                        jQuery('.b2s-image-url-hidden-field[data-network-auth-id="' + data.networkAuthId + '"]').val(jQuery('#b2sDefaultNoImage').val());
+                                                    }
+                                                } else {
+                                                    jQuery('.b2s-post-item-details-preview-url-reload[data-network-auth-id="' + data.networkAuthId + '"]').trigger("click");
+                                                }
+                                                
                                             }
                                         } else {
                                             jQuery('.b2s-post-item-details-preview-title[data-network-auth-id="' + data.networkAuthId + '"]').prop("readonly", true);
@@ -1545,7 +1567,7 @@ jQuery(document).on('change', '.b2s-post-item-details-release-input-date-select'
                 jQuery('.b2s-post-item-details-item-message-input[data-network-auth-id="' + jQuery(this).attr('data-network-auth-id') + '"]').val(content);
 
             }
-
+            
             checkSchedDateTime(jQuery(this).attr('data-network-auth-id'));
             if (dataNetworkCount == 2) {
                 jQuery('.b2s-post-item-details-release-input-add[data-network-auth-id="' + jQuery(this).attr('data-network-auth-id') + '"][data-network-count="0"]').hide();
@@ -1829,6 +1851,7 @@ jQuery(document).on('click', '.b2s-select-image-modal-open', function () {
 
             jQuery(document).on('click', '.b2s-image-change-meta-network', function () {
                 currentOGImage = jQuery('input[name=image_url]:checked').val();
+                changedOGImage = true;
                 if (jQuery('.b2s-input-hidden[name="action"][value="b2s_edit_save_post"]').length > 0) { //sched or calender view
                     jQuery('.b2s-image-change-this-network').trigger('click');
                 } else { //ship view
@@ -1910,6 +1933,7 @@ jQuery(document).on('click', '.b2s-image-remove-btn', function () {
                     }
                 });
                 currentOGImage = '';
+                changedOGImage = true;
             }
             //customize sched content
             jQuery('.b2s-post-item-details-url-image[data-network-auth-id="' + networkAuthId + '"]').attr('src', defaultImage);
@@ -2108,6 +2132,7 @@ jQuery(document).on('click', '.b2s-image-change-all-network', function () {
     jQuery('#b2s-network-select-image').modal('hide');
 
     currentOGImage = jQuery('input[name=image_url]:checked').val();
+    changedOGImage = true;
     if (typeof currentOGImage !== typeof undefined) {
         var attachmenUrlExt = currentOGImage.substr(currentOGImage.lastIndexOf('.') + 1);
         attachmenUrlExt = attachmenUrlExt.toLowerCase();
@@ -2251,7 +2276,7 @@ jQuery.validator.classRuleSettings.unique = {
     unique: true
 };
 jQuery.validator.addMethod("checkTags", function (value, element, test) {
-    var allowed_tags = ['p', 'h1', 'h2', 'br', 'i', 'b', 'a', 'img'];
+    var allowed_tags = ['p', 'h1', 'h2', 'br', 'i', 'em', 'b', 'a', 'img'];
     var tags = value.match(/(<([^>]+)>)/ig);
     if (tags !== null && tags.length > 0) {
         if (jQuery(element).hasClass('b2s-post-item-details-item-message-input-allow-html')) {
@@ -3425,7 +3450,7 @@ function checkSchedDateTime(dataNetworkAuthId) {
     //utc current time
     var now = new Date();
     //offset between utc und user
-	 var offset = (parseInt(now.getTimezoneOffset() / 60)) * (-1);
+    var offset = (parseInt(now.getTimezoneOffset() / 60)) * (-1);
     //enter hour to user time
     var hour = parseInt(minParts3[0]) + timeZone + offset;
     //calculate datetime in utc

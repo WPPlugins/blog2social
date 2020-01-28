@@ -206,7 +206,7 @@ $selSchedDate = (isset($_GET['schedDate']) && !empty($_GET['schedDate'])) ? date
                         ?>
                     <br>
                     <hr>               
-                    <h4><?php esc_html_e('You wannt to create image posts with any image from your media library?', 'blog2social'); ?></h4>
+                    <h4><?php esc_html_e('You want to create image posts with any image from your media library?', 'blog2social'); ?></h4>
                     <?php esc_html_e('With Blog2Social Premium you can:', 'blog2social') ?>
                     <br>
                     <br>

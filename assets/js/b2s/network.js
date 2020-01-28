@@ -15,15 +15,7 @@ jQuery(window).on("load", function () {
     jQuery('.b2s-network-item-auth-list[data-network-count="true"]').each(function () {
         jQuery('.b2s-network-auth-count-current[data-network-id="' + jQuery(this).attr("data-network-id") + '"').text(jQuery(this).children('li').length - 1);
     });
-    
-    if(jQuery('#b2sHasXingBusinessPage').length > 0) {
-        jQuery('#b2sXingBusinessPageInfo').show();
-    }
-    
 });
-
-
-
 
 function init() {
     var showMeridian = true;
@@ -172,130 +164,11 @@ jQuery(document).on('change', '#b2s-modify-board-and-group-network-selected', fu
     return true;
 });
 
-jQuery(document).on('click', '.b2s-network-item-team-btn-manage', function () {
-    jQuery('#b2s-manage-auth-team-modal').modal('show');
-
-    if (jQuery('#b2sUserVersion').val() < 3) {
-        return false;
-    }
-
-    jQuery('.b2s-move-connection').hide();
-    jQuery('#b2s-move-connection-failed').hide();
-    jQuery('.b2s-connection-assign').hide();
-    jQuery('.b2s-assignment-area').hide();
-    jQuery('.b2s-connection-owner').hide();
-    jQuery('.b2s-assign-error').hide();
-    jQuery('#b2s-no-assign-user').hide();
-    jQuery('.b2s-loading-area-manage-auth-team-modal').show();
-    jQuery('#b2s-assign-info').show();
-
-
-
-    jQuery('#b2sUserAuthId').val(jQuery(this).attr('data-network-auth-id'));
-    jQuery('#b2sOldMandantId').val(jQuery(this).attr('data-network-mandant-id'));
-    jQuery('#b2sNetworkId').val(jQuery(this).attr('data-network-id'));
-    jQuery('#b2sNetworkType').val(jQuery(this).attr('data-network-type'));
-
-    if (jQuery('#b2s-move-connection-select').length) {
-        jQuery('#b2s-move-connection-select').html(jQuery('.b2s-network-mandant-select').html());
-        jQuery("#b2s-move-connection-select option[value='-1']").remove();
-        jQuery("#b2s-move-connection-select option[value='" + jQuery(this).attr('data-network-mandant-id') + "']").remove();
-        if (jQuery(this).attr('data-network-mandant-id') <= 0) {
-            if (jQuery('#b2s-network-select-more-client').length) {
-                var temp_options = jQuery('#b2s-move-connection-select #b2s-network-select-more-client').html();
-                jQuery("#b2s-move-connection-select optiongroup").remove();
-                jQuery("#b2s-move-connection-select").html(temp_options);
-            } else {
-                jQuery('#b2s-move-connection-input').hide();
-                jQuery('#b2s-move-connection-error').show();
-            }
-        } else {
-            if (!jQuery('#b2s-move-connection-select #b2s-network-select-more-client option').length) {
-                var temp_options = jQuery("#b2s-move-connection-select option[value='0']");
-                jQuery("#b2s-move-connection-select optiongroup").remove();
-                jQuery("#b2s-move-connection-select").html(temp_options);
-            }
-        }
-    }
-
-    jQuery.ajax({
-        url: ajaxurl,
-        type: "GET",
-        dataType: "json",
-        cache: false,
-        data: {
-            'action': 'b2s_get_select_mandant_user',
-            'networkAuthId': jQuery(this).attr('data-network-auth-id'),
-            'owner': jQuery(this).attr('data-connection-owner'),
-            'networkId': jQuery('#b2sNetworkId').val(),
-            'networkType': jQuery('#b2sNetworkType').val(),
-            'b2s_security_nonce': jQuery('#b2s_security_nonce').val()
-        },
-        error: function () {
-            jQuery('.b2s-server-connection-fail').show();
-            return false;
-        },
-        success: function (data) {
-            if (data.result == true) {
-                if (typeof data.ownerName != 'undefined') {
-                    jQuery('.b2s-loading-area-manage-auth-team-modal').hide();
-                    jQuery('#b2s-connection-owner-name').text(data.ownerName);
-                    jQuery('.b2s-move-connection').show();
-                    jQuery('.b2s-connection-owner').show();
-                    jQuery('.b2s-assignment-area').show();
-                } else if (typeof data.userSelect != 'undefined' && typeof data.assignList != 'undefined') {
-                    jQuery('.b2s-loading-area-manage-auth-team-modal').hide();
-                    jQuery('#b2s-connection-assign-select').html(data.userSelect);
-                    jQuery('.b2s-network-assign-list').html(data.assignList);
-                    if (jQuery('#b2s-approved-user-list li').length <= 1) {
-                        jQuery('#b2s-approved-user-list').hide();
-                    } else {
-                        jQuery('#b2s-approved-user-list').show();
-                    }
-                    if (jQuery('#b2s-select-assign-user').html() == '') {
-                        jQuery('#b2s-select-assign-user').attr('disabled', true);
-                        jQuery('#b2s-assign-network-user-auth').attr('disabled', true);
-                        jQuery('.b2s-network-assign-option').hide();
-                        jQuery('#b2s-assign-info').hide();
-                        jQuery('#b2s-no-assign-user').show();
-                    } else {
-                        jQuery('#b2s-select-assign-user').removeAttr('disabled');
-                        jQuery('#b2s-assign-network-user-auth').removeAttr('disabled');
-                        jQuery('.b2s-network-assign-option').show();
-                        jQuery('#b2s-no-assign-user').hide();
-                        jQuery('#b2s-assign-info').show();
-                    }
-                    jQuery('.b2s-move-connection').show();
-                    jQuery('.b2s-connection-assign').show();
-                    jQuery('.b2s-assignment-area').show();
-                } else {
-                    jQuery('.b2s-assign-error[data-error-reason="default"]').show();
-                    jQuery('.b2s-connection-assign').show();
-                    jQuery('.b2s-assignment-area').show();
-                }
-
-            } else {
-                if (data.error == 'nonce') {
-                    jQuery('.b2s-nonce-check-fail').show();
-                }
-                jQuery('.b2s-loading-area-manage-auth-team-modal').hide();
-                jQuery('.b2s-assign-error[data-error-reason="default"]').show();
-                jQuery('.b2s-connection-assign').show();
-                jQuery('.b2s-assignment-area').show();
-            }
-            return false;
-        }
-    });
-    return false;
-});
-
 jQuery(document).on('click', '#b2s-move-user-auth-to-profile', function () {
-    jQuery('.b2s-move-connection').hide();
-    jQuery('#b2s-move-connection-failed').hide();
-    jQuery('.b2s-connection-assign').hide();
-    jQuery('.b2s-assignment-area').hide();
+    jQuery('.b2s-network-auth-settings-content').hide();
+    jQuery('.b2s-move-connection-error').hide();
     jQuery('.b2s-assign-error').hide();
-    jQuery('.b2s-loading-area-manage-auth-team-modal').show();
+    jQuery('.b2s-loading-area').show();
 
     var authId = jQuery('#b2sUserAuthId').val();
     var mandantId = jQuery('#b2s-move-connection-select').val();
@@ -313,14 +186,14 @@ jQuery(document).on('click', '#b2s-move-user-auth-to-profile', function () {
             'b2s_security_nonce': jQuery('#b2s_security_nonce').val()
         },
         error: function () {
-            jQuery('.b2s-loading-area-manage-auth-team-modal').hide();
+            jQuery('.b2s-loading-area').hide();
             jQuery('.b2s-server-connection-fail').show();
             return false;
         },
         success: function (data) {
             if (data.result == true) {
-                jQuery('.b2s-loading-area-manage-auth-team-modal').hide();
-                jQuery('#b2s-manage-auth-team-modal').modal('hide');
+                jQuery('.b2s-loading-area').hide();
+                jQuery('#b2s-edit-network-auth-settings').modal('hide');
                 //change show all entry
                 jQuery('.b2s-network-details-container-list[data-mandant-id=-1] .b2s-network-item-auth-list-li[data-network-auth-id=' + authId + ']').attr('data-network-mandant-id', mandantId);
                 jQuery('.b2s-network-details-container-list[data-mandant-id=-1] .b2s-network-item-auth-list-li[data-network-auth-id=' + authId + '] .b2s-network-item-team-btn-manage').attr('data-network-mandant-id', mandantId);
@@ -390,7 +263,9 @@ jQuery(document).on('click', '#b2s-move-user-auth-to-profile', function () {
                 if (data.error == 'nonce') {
                     jQuery('.b2s-nonce-check-fail').show();
                 }
-                jQuery('#b2s-move-connection-failed').show();
+                jQuery('.b2s-loading-area').hide();
+                jQuery('.b2s-network-auth-settings-content').show();
+                jQuery('.b2s-move-connection-error').show();
             }
             return false;
         }
@@ -402,12 +277,12 @@ jQuery(document).on('click', '#b2s-assign-network-user-auth', function () {
     if (jQuery('#b2s-select-assign-user').val() <= 0) {
         return false;
     }
-    jQuery('.b2s-move-connection').hide();
-    jQuery('#b2s-move-connection-failed').hide();
+    jQuery('.b2s-network-auth-settings-content').hide();
+    jQuery('.b2s-move-connection-error').hide();
     jQuery('.b2s-connection-assign').hide();
     jQuery('.b2s-assignment-area').hide();
     jQuery('.b2s-assign-error').hide();
-    jQuery('.b2s-loading-area-manage-auth-team-modal').show();
+    jQuery('.b2s-loading-area').show();
 
     var authId = jQuery('#b2sUserAuthId').val();
     var assignBlogUserId = jQuery('#b2s-select-assign-user').val();
@@ -422,19 +297,20 @@ jQuery(document).on('click', '#b2s-assign-network-user-auth', function () {
             'assignBlogUserId': assignBlogUserId,
             'optionBestTimes': jQuery('#b2s-network-assign-option-best-times').is(':checked'),
             'optionPostingTemplate': jQuery('#b2s-network-assign-option-posting-template').is(':checked'),
+            'optionUrlParameter': jQuery('#b2s-network-assign-option-url-parameter').is(':checked'),
             'b2s_security_nonce': jQuery('#b2s_security_nonce').val()
         },
         error: function () {
-            jQuery('.b2s-loading-area-manage-auth-team-modal').hide();
+            jQuery('.b2s-loading-area').hide();
             jQuery('.b2s-assign-error[data-error-reason="default"]').show();
-            jQuery('.b2s-move-connection').show();
+            jQuery('.b2s-network-auth-settings-content').show();
             jQuery('.b2s-connection-assign').show();
             jQuery('.b2s-assignment-area').show();
             return false;
         },
         success: function (data) {
             if (data.result == true) {
-                jQuery('.b2s-loading-area-manage-auth-team-modal').hide();
+                jQuery('.b2s-loading-area').hide();
                 jQuery('#b2s-approved-user-list').append(data.newListEntry);
                 jQuery('#b2s-approved-user-list').show();
                 jQuery('#b2s-select-assign-user option[value="' + assignBlogUserId + '"]').remove();
@@ -450,9 +326,9 @@ jQuery(document).on('click', '#b2s-assign-network-user-auth', function () {
                 }
                 jQuery('.b2s-assign-error[data-error-reason="' + data.error_reason + '"]').show();
             }
-            jQuery('.b2s-loading-area-manage-auth-team-modal').hide();
-            jQuery('.b2s-move-connection').show();
+            jQuery('.b2s-loading-area').hide();
             jQuery('.b2s-connection-assign').show();
+            jQuery('.b2s-network-auth-settings-content').show();
             jQuery('.b2s-assignment-area').show();
             return false;
         }
@@ -570,6 +446,7 @@ jQuery(document).on('click', '#b2s-delete-network-sched-post', function () {
 
 jQuery(document).on('click', '.b2s-network-item-auth-list-btn-delete', function () {
     jQuery('.b2s-loading-area').show();
+    jQuery('.b2s-network-auth-settings-content').hide();
     jQuery('.b2s-network-auth-info').hide();
     jQuery('#b2s-network-delete-auth').modal('show');
     jQuery('#b2s-delete-network-auth-id').val(jQuery(this).attr('data-network-auth-id'));
@@ -652,7 +529,7 @@ jQuery(document).on('click', '.b2s-btn-network-delete-auth-show-post-btn', funct
 jQuery(document).on('click', '.b2s-btn-network-delete-auth-confirm-btn', function () {
     jQuery('.b2s-network-auth-area').hide();
     jQuery('.b2s-loading-area').show();
-    jQuery('#b2s-manage-auth-team-modal').modal('hide');
+    jQuery('#b2s-edit-network-auth-settings').modal('hide');
     jQuery('#b2s-network-delete-auth').modal('hide');
     jQuery('.b2s-server-connection-fail').hide();
     jQuery.ajax({
@@ -790,10 +667,17 @@ function loginSuccess(networkId, networkType, displayName, networkAuthId, mandan
         typ = new Array('Profil', 'Seite', 'Gruppe');
         days = 'Tage';
     }
+
+    var networkTypeName = typ[networkType];
+    //Tumblr
+    if (networkId == 4) {
+        networkTypeName = 'Blog';
+    }
+
     //NEW
     if (jQuery('.b2s-network-item-auth-list-li[data-network-auth-id="' + networkAuthId + '"]').length == 0) {
         var html = "<li class='b2s-network-item-auth-list-li b2s-label-success-border-left' data-network-auth-id='" + networkAuthId + "' data-network-mandant-id='" + mandandId + "' data-network-id='" + networkId + "' data-network-type='" + networkType + "'>";
-        html += '<div class="pull-left"><span class="b2s-network-item-auth-type">' + typ[networkType] + '</span>: ';
+        html += '<div class="pull-left"><span class="b2s-network-item-auth-type">' + networkTypeName + '</span>: ';
         html += '<span class="b2s-network-item-auth-user-name">' + displayName + '</span>';
         if (mandandId >= 0) {
             var mandantName = jQuery(".b2s-network-mandant-select option:selected").text();
@@ -985,7 +869,7 @@ jQuery(document).on('click', '.b2s-edit-template-btn', function () {
             'b2s_security_nonce': jQuery('#b2s_security_nonce').val()
         },
         error: function () {
-            //TODO Fehlermeldung
+            jQuery('.b2s-server-connection-fail').show();
             return false;
         },
         success: function (data) {
@@ -1309,7 +1193,7 @@ jQuery(document).on('click', '.b2s-auth-network-6-login-btn', function () {
             jQuery('.b2s-loading-area').hide();
             jQuery('.b2s-auth-network-6-login-area').show();
             jQuery('.b2s-auth-network-6-login-btn').show();
-            if(jqXHR.status == 403) {
+            if (jqXHR.status == 403) {
                 jQuery('.b2s-auth-network-6-info[data-info="error_code_403"]').show();
             } else {
                 jQuery('.b2s-auth-network-6-info[data-info="default"]').show();
@@ -1364,7 +1248,7 @@ jQuery(document).on('click', '.b2s-auth-network-6-confirm-btn', function () {
             jQuery('.b2s-loading-area').hide();
             jQuery('.b2s-auth-network-6-login-area').show();
             jQuery('.b2s-auth-network-6-confirm-btn').show();
-            if(jqXHR.status == 403) {
+            if (jqXHR.status == 403) {
                 jQuery('.b2s-auth-network-6-info[data-info="error_code_403"]').show();
             } else {
                 jQuery('.b2s-auth-network-6-info[data-info="default"]').show();
@@ -1446,3 +1330,248 @@ jQuery(".b2s-auth-network-6-reveal").mouseout(function () {
     jQuery("#b2s-auth-network-6-password").replaceWith(jQuery('#b2s-auth-network-6-password').clone().attr('type', 'password'));
 });
 // END Pinterest
+
+//START Network Auth Settings
+jQuery(document).on('click', '.b2s-network-auth-settings-btn', function () {
+    jQuery('#b2s-edit-network-auth-settings').modal('show');
+    if (jQuery('#b2sUserVersion').val() >= 3) {
+
+        jQuery('.b2s-network-auth-settings-content').hide();
+        jQuery('.b2s-loading-area').show();
+
+        jQuery('.b2s-move-connection-error').hide();
+        jQuery('.b2s-connection-assign').hide();
+        jQuery('.b2s-assignment-area').hide();
+        jQuery('.b2s-connection-owner').hide();
+        jQuery('.b2s-assign-error').hide();
+        jQuery('#b2s-no-assign-user').hide();
+        jQuery('#b2s-assign-info').show();
+        jQuery('.b2s-url-parameter-error').hide();
+        jQuery('.b2s-url-parameter-content').show();
+
+        jQuery('#b2sUserAuthId').val(jQuery(this).attr('data-network-auth-id'));
+        jQuery('#b2sOldMandantId').val(jQuery(this).attr('data-network-mandant-id'));
+        jQuery('#b2sNetworkId').val(jQuery(this).attr('data-network-id'));
+        jQuery('#b2sNetworkType').val(jQuery(this).attr('data-network-type'));
+
+        //Move connection to network mandant
+        if (jQuery('#b2s-move-connection-select').length) {
+            jQuery('#b2s-move-connection-select').html(jQuery('.b2s-network-mandant-select').html());
+            jQuery("#b2s-move-connection-select option[value='-1']").remove();
+            jQuery("#b2s-move-connection-select option[value='" + jQuery(this).attr('data-network-mandant-id') + "']").remove();
+            if (jQuery(this).attr('data-network-mandant-id') <= 0) {
+                if (jQuery('#b2s-network-select-more-client').length) {
+                    var temp_options = jQuery('#b2s-move-connection-select #b2s-network-select-more-client').html();
+                    jQuery("#b2s-move-connection-select optiongroup").remove();
+                    jQuery("#b2s-move-connection-select").html(temp_options);
+                } else {
+                    jQuery('#b2s-move-connection-input').hide();
+                    jQuery('#b2s-move-connection-error').show();
+                }
+            } else {
+                if (!jQuery('#b2s-move-connection-select #b2s-network-select-more-client option').length) {
+                    var temp_options = jQuery("#b2s-move-connection-select option[value='0']");
+                    jQuery("#b2s-move-connection-select optiongroup").remove();
+                    jQuery("#b2s-move-connection-select").html(temp_options);
+                }
+            }
+        }
+
+        jQuery.ajax({
+            url: ajaxurl,
+            type: "GET",
+            dataType: "json",
+            cache: false,
+            data: {
+                'action': 'b2s_get_network_auth_settings',
+                'networkAuthId': jQuery(this).attr('data-network-auth-id'),
+                'owner': jQuery(this).attr('data-connection-owner'),
+                'networkId': jQuery(this).attr('data-network-id'),
+                'networkType': jQuery('#b2sNetworkType').val(),
+                'b2s_security_nonce': jQuery('#b2s_security_nonce').val()
+            },
+            error: function () {
+                jQuery('.b2s-server-connection-fail').show();
+                return false;
+            },
+            success: function (data) {
+                if (data.result == true) {
+                    jQuery('.b2s-loading-area').hide();
+                    jQuery('.b2s-network-auth-settings-content').show();
+                    var result = JSON.parse(data.data);
+                    
+                    //URL Parameter
+                    if (typeof result.urlParameter != 'undefined' && result.urlParameter.length > 0) {
+                        jQuery('.b2s-url-parameter-content').html(result.urlParameter);
+                        if (jQuery('.b2s-url-parameter-entry').length <= 0) {
+                            jQuery('.b2s-col-name').hide();
+                        }
+                    } else {
+                        jQuery('.b2s-url-parameter-error[data-error-reason="default"]').show();
+                        jQuery('.b2s-url-parameter-content').hide();
+                    }
+                    
+                    //User Assign
+                    if (typeof result.ownerName != 'undefined') { //Case: network is assigned by other user
+                        jQuery('#b2s-connection-owner-name').text(result.ownerName);
+                        jQuery('.b2s-connection-owner').show();
+                        jQuery('.b2s-assignment-area').show();
+                    } else if (typeof result.userSelect != 'undefined' && typeof result.assignList != 'undefined') { //Case: user is network owner
+                        jQuery('#b2s-connection-assign-select').html(result.userSelect);
+                        jQuery('.b2s-network-assign-list').html(result.assignList);
+                        if (jQuery('#b2s-approved-user-list li').length <= 1) {
+                            jQuery('#b2s-approved-user-list').hide();
+                        } else {
+                            jQuery('#b2s-approved-user-list').show();
+                        }
+                        if (jQuery('#b2s-select-assign-user').html() == '') {
+                            jQuery('#b2s-select-assign-user').attr('disabled', true);
+                            jQuery('#b2s-assign-network-user-auth').attr('disabled', true);
+                            jQuery('.b2s-network-assign-option').hide();
+                            jQuery('#b2s-assign-info').hide();
+                            jQuery('#b2s-no-assign-user').show();
+                        } else {
+                            jQuery('#b2s-select-assign-user').removeAttr('disabled');
+                            jQuery('#b2s-assign-network-user-auth').removeAttr('disabled');
+                            jQuery('.b2s-network-assign-option').show();
+                            jQuery('#b2s-no-assign-user').hide();
+                            jQuery('#b2s-assign-info').show();
+                        }
+                        jQuery('.b2s-connection-assign').show();
+                        jQuery('.b2s-assignment-area').show();
+                        jQuery('.b2s-network-assign-list').show();
+                        jQuery('#b2s-connection-assign-select').show();
+                    } else {
+                        jQuery('.b2s-assign-error[data-error-reason="default"]').show();
+                        jQuery('.b2s-connection-assign').show();
+                        jQuery('.b2s-assignment-area').show();
+                        jQuery('#b2s-assign-network-user-auth').hide();
+                        jQuery('#b2s-assign-info').hide();
+                        jQuery('.b2s-network-assign-option').hide();
+                        jQuery('.b2s-network-assign-list').hide();
+                        jQuery('#b2s-connection-assign-select').hide();
+                    }
+                    
+                } else {
+                    jQuery('#b2s-edit-network-auth-settings').modal('hide');
+                    if(result.error == 'nonce') {
+                        jQuery('.b2s-nonce-check-fail').show();
+                        return false;
+                    }
+                    jQuery('.b2s-server-connection-fail').show();
+                    return false;
+                }
+            }
+        });
+    } else {
+        jQuery('.b2s-loading-area').hide();
+    }
+});
+
+//START URL Parameter
+jQuery(document).on('click', '.b2s-url-parameter-add-btn', function () {
+    jQuery('.b2s-col-name').show();
+    var html = '<li class="b2s-url-parameter-entry row">';
+    html += '<div class="col-md-5"><input class="form-control b2s-link-parameter-name" value=""></div>';
+    html += '<div class="col-md-5"><input class="form-control b2s-link-parameter-value" value=""></div>';
+    html += '<div class="col-md-1"><span aria-hidden="true" class="b2s-url-parameter-remove-btn text-danger">&times;</span></div>';
+    html += '</li>';
+    jQuery('.b2s-url-parameter-list').append(html);
+    if (jQuery('.b2s-url-parameter-entry').length >= 10) {
+        jQuery('.b2s-url-parameter-add-btn').hide();
+    }
+});
+
+jQuery(document).on('click', '.b2s-url-parameter-remove-btn', function () {
+    jQuery(this).closest('li').remove();
+    if (jQuery('.b2s-url-parameter-entry').length <= 0) {
+        jQuery('.b2s-col-name').hide();
+    }
+    jQuery('.b2s-url-parameter-add-btn').show();
+});
+
+jQuery(document).on('click', '.b2s-url-parameter-save-btn', function () {
+    jQuery('.b2s-network-auth-settings-content').hide();
+    jQuery('.b2s-loading-area').show();
+    jQuery('.b2s-url-parameter-error').hide();
+
+    var urlParameter = {};
+    jQuery('.b2s-url-parameter-entry').each(function () {
+        if (jQuery(this).find('.b2s-link-parameter-name').val().length != 0 && jQuery(this).find('.b2s-link-parameter-value').val().length != 0) {
+            urlParameter[jQuery(this).find('.b2s-link-parameter-name').val()] = jQuery(this).find('.b2s-link-parameter-value').val();
+        }
+    });
+
+    var originNetworkAuthId = jQuery(this).attr('data-network-auth-id');
+
+    var networks = [];
+    if (jQuery('.b2s-url-parameter-for-all').is(':checked')) { //get all network connections
+        jQuery('.b2s-network-details-container-list[data-mandant-id="-1"] .b2s-network-item-auth-list-li').each(function () {
+            if (typeof jQuery(this).data('network-auth-id') != 'undefined') {
+                networks.push({
+                    'networkAuthId': jQuery(this).data('network-auth-id'),
+                    'networkId': jQuery(this).data('network-id'),
+                    'networkType': jQuery(this).data('network-type'),
+                    'displayName': jQuery(this).find('.b2s-network-item-auth-user-name').text()
+                });
+            }
+        });
+    } else if (jQuery('.b2s-url-parameter-for-all-network').is(':checked')) { //get all network connections for specific network
+        jQuery('.b2s-network-details-container-list[data-mandant-id="-1"] .b2s-network-item-auth-list-li[data-network-id="' + jQuery(this).data('network-id') + '"]').each(function () {
+            if (typeof jQuery(this).data('network-auth-id') != 'undefined') {
+                networks.push({
+                    'networkAuthId': jQuery(this).data('network-auth-id'),
+                    'networkId': jQuery(this).data('network-id'),
+                    'networkType': jQuery(this).data('network-type'),
+                    'displayName': jQuery(this).find('.b2s-network-item-auth-user-name').text()
+                });
+            }
+        });
+    } else { //only current network connection
+        networks.push({
+            'networkAuthId': originNetworkAuthId,
+            'networkId': jQuery(this).data('network-id'),
+            'networkType': jQuery('.b2s-network-details-container-list[data-mandant-id="-1"] .b2s-network-item-auth-list-li[data-network-auth-id="' + originNetworkAuthId + '"]').data('network-type'),
+            'displayName': jQuery('.b2s-network-details-container-list[data-mandant-id="-1"] .b2s-network-item-auth-list-li[data-network-auth-id="' + originNetworkAuthId + '"]').find('.b2s-network-item-auth-user-name').text()
+        });
+    }
+
+    jQuery.ajax({
+        url: ajaxurl,
+        type: "POST",
+        dataType: "json",
+        cache: false,
+        data: {
+            'action': 'b2s_save_url_parameter',
+            'originNetworkAuthId': originNetworkAuthId,
+            'networks': networks,
+            'networkId': jQuery(this).attr('data-network-id'),
+            'urlParameter': JSON.stringify(urlParameter),
+            'b2s_security_nonce': jQuery('#b2s_security_nonce').val()
+        },
+        error: function () {
+            jQuery('.b2s-server-connection-fail').show();
+            return false;
+        },
+        success: function (data) {
+            jQuery('.b2s-loading-area').hide();
+            jQuery('.b2s-network-auth-settings-content').show();
+            if (data.result == true) {
+                if (data.html.length > 0) {
+                    jQuery('.b2s-url-parameter-content').html(data.html);
+                    if (jQuery('.b2s-url-parameter-entry').length <= 0) {
+                        jQuery('.b2s-col-name').hide();
+                    }
+                }
+            } else {
+                if (data.error == 'nonce') {
+                    jQuery('.b2s-nonce-check-fail').show();
+                } else {
+                    jQuery('.b2s-url-parameter-error[data-error-reason="save"]').show();
+                }
+            }
+        }
+    });
+});
+//END URL Parameter
+//END Network Auth Settings

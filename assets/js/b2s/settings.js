@@ -29,6 +29,8 @@ jQuery(window).on("load", function () {
 
     //TOS Twitter 032018 - none multiple Accounts - User select once
     checkNetworkTos(2);
+    
+    jQuery('#b2s-auto-post-profil-dropdown').trigger('change');
 
 });
 
@@ -98,11 +100,11 @@ function checkNetworkTos(networkId) {
     var len = jQuery('.b2s-network-tos-check[data-network-id="' + networkId + '"]:checked').length;
     if (len > 1) {
         jQuery('.b2s-network-tos-auto-post-import-warning').show();
-        jQuery('#b2s-auto-post-import-settings-btn').attr('disabled', 'disabled');
+        jQuery('#b2s-auto-post-settings-btn').attr('disabled', 'disabled');
         return false;
     } else {
         jQuery('.b2s-network-tos-auto-post-import-warning').hide();
-        jQuery('#b2s-auto-post-import-settings-btn').attr('disabled', false);
+        jQuery('#b2s-auto-post-settings-btn').attr('disabled', false);
         return true;
     }
 }
@@ -189,13 +191,14 @@ jQuery(document).on('click', '.b2s-save-settings-pro-info', function () {
     return false;
 });
 
-jQuery(document).on('click', '#b2s-user-network-settings-short-url', function () {
+jQuery(document).on('click', '.b2s-user-network-settings-short-url', function () {
     jQuery('.b2s-settings-user-success').hide();
     jQuery('.b2s-settings-user-error').hide();
     jQuery('.b2s-server-connection-fail').hide();
-
-    if (jQuery('#b2s-user-network-shortener-state[data-provider-id="0"]').val() == "0") {
-        jQuery('.b2s-shortener-account-connect-btn[data-provider-id="0"]').trigger('click');
+    
+    var provider_id = jQuery(this).data('provider-id');
+    if (jQuery('.b2s-user-network-shortener-state[data-provider-id="'+provider_id+'"]').val() == "0") {
+        jQuery('.b2s-shortener-account-connect-btn[data-provider-id="'+provider_id+'"]').trigger('click');
     } else {
         jQuery(".b2s-user-settings-area").hide();
         jQuery(".b2s-loading-area").show();
@@ -207,7 +210,7 @@ jQuery(document).on('click', '#b2s-user-network-settings-short-url', function ()
             cache: false,
             data: {
                 'action': 'b2s_user_network_settings',
-                'short_url': jQuery('#b2s-user-network-settings-short-url').val(),
+                'short_url': jQuery('.b2s-user-network-settings-short-url[data-provider-id="'+provider_id+'"]').val(),
                 'b2s_security_nonce': jQuery('#b2s_security_nonce').val()
             },
             error: function () {
@@ -219,11 +222,10 @@ jQuery(document).on('click', '#b2s-user-network-settings-short-url', function ()
                 jQuery(".b2s-user-settings-area").show();
                 if (data.result == true) {
                     jQuery('.b2s-settings-user-success').show();
-                    jQuery('#b2s-user-network-settings-short-url').val(data.content);
-                    if (jQuery("#b2s-user-network-settings-short-url").is(":checked")) {
-                        jQuery('#b2s-user-network-settings-short-url').prop('checked', false);
+                    if (jQuery('.b2s-user-network-settings-short-url[data-provider-id="'+provider_id+'"]').is(":checked")) {
+                        jQuery('.b2s-user-network-settings-short-url[data-provider-id="'+provider_id+'"]').prop('checked', false);
                     } else {
-                        jQuery('#b2s-user-network-settings-short-url').prop('checked', true);
+                        jQuery('.b2s-user-network-settings-short-url[data-provider-id="'+provider_id+'"]').prop('checked', true);
                     }
                 } else {
                     if(data.error == 'nonce') {
@@ -265,10 +267,12 @@ jQuery(document).on('click', '.b2s-shortener-account-delete-btn', function () {
             jQuery(".b2s-user-settings-area").show();
             if (data.result == true) {
                 jQuery('.b2s-user-network-shortener-account-detail[data-provider-id="' + provider_id + '"]').hide();
-                jQuery('.b2s-shortener-account-connect-btn[data-provider-id="' + provider_id + '"]').css('display', 'inline-block');
-                jQuery('#b2s-user-network-settings-short-url').prop('checked', false);
-                jQuery('#b2s-user-network-settings-short-url').val("1");
-                jQuery('#b2s-user-network-shortener-state[data-provider-id="0"]').val("0");
+                jQuery('.b2s-user-network-shortener-connect[data-provider-id="' + provider_id + '"]').css('display', 'inline-block');
+                if(jQuery('.b2s-user-network-settings-short-url[data-provider-id="'+provider_id+'"]').prop('checked') == true) {
+                    jQuery('.b2s-user-network-settings-short-url[data-provider-id="'+provider_id+'"]').prop('checked', false);
+                    jQuery('.b2s-user-network-settings-short-url[data-provider-id="-1"]').prop('checked', true);
+                }
+                jQuery('.b2s-user-network-shortener-state[data-provider-id="'+provider_id+'"]').val("0");
             } else {
                 if(data.error == 'nonce') {
                     jQuery('.b2s-nonce-check-fail').show();
@@ -621,11 +625,11 @@ window.addEventListener('message', function (e) {
 
 function loginSuccessShortener(providerId, displayName) {
     jQuery('.b2s-user-network-shortener-account-detail[data-provider-id="' + providerId + '"]').css('display', 'inline-block');
-    jQuery('#b2s-shortener-account-display-name[data-provider-id="' + providerId + '"]').html(displayName);
+    jQuery('.b2s-shortener-account-display-name[data-provider-id="' + providerId + '"]').html(displayName);
     jQuery('.b2s-shortener-account-connect-btn[data-provider-id="' + providerId + '"]').hide();
-    jQuery('#b2s-user-network-settings-short-url').prop("checked", true);
-    jQuery('#b2s-user-network-settings-short-url').val("0");
-    jQuery('#b2s-user-network-shortener-state[data-provider-id="0"]').val("1");
+    jQuery('.b2s-user-network-settings-short-url[data-provider-id="' + providerId + '"]').prop("checked", true);
+    jQuery('.b2s-user-network-settings-short-url[data-provider-id="' + providerId + '"]').val("0");
+    jQuery('.b2s-user-network-shortener-state[data-provider-id="'+providerId+'"]').val("1");
 }
 
 jQuery(document).on('click', '.b2sInfoTimeZoneModalBtn', function () {
@@ -648,4 +652,89 @@ jQuery(document).on('click', '.b2sInfoAutoPosterMModalBtn', function () {
 });
 jQuery(document).on('click', '.b2sInfoAutoPosterAModalBtn', function () {
     jQuery('#b2sInfoAutoPosterAModal').modal('show');
+});
+jQuery(document).on('click', '.b2sTwitterInfoModalBtn', function () {
+    jQuery('#b2sTwitterInfoModal').modal('show');
+});
+
+jQuery(document).on('change', '.b2s-auto-post-area-toggle', function() {
+    if(jQuery(this).is(':checked')) {
+        jQuery('.b2s-auto-post-area[data-area-type="'+jQuery(this).data('area-type')+'"]').show();
+    } else {
+        jQuery('.b2s-auto-post-area[data-area-type="'+jQuery(this).data('area-type')+'"]').hide();
+    }
+});
+
+jQuery(document).on('change', '#b2s-auto-post-profil-dropdown', function () {
+    jQuery('.b2s-auto-post-error[data-error-reason="no-auth-in-mandant"]').hide();
+    var tos = false;
+    if (jQuery('#b2s-auto-post-profil-data-' + jQuery(this).val()).val() == "") {
+        tos = true;
+    } else {
+        //TOS Twitter Check
+        var len = jQuery('#b2s-auto-post-profil-dropdown-twitter').children('option[data-mandant-id="' + jQuery(this).val() + '"]').length;
+        if (len >= 1) {
+            jQuery('.b2s-auto-post-twitter-profile').show();
+            jQuery('#b2s-auto-post-profil-dropdown-twitter').prop('disabled', false);
+            jQuery('#b2s-auto-post-profil-dropdown-twitter').show();
+            jQuery('#b2s-auto-post-profil-dropdown-twitter option').attr("disabled", "disabled");
+            jQuery('#b2s-auto-post-profil-dropdown-twitter option[data-mandant-id="' + jQuery(this).val() + '"]').attr("disabled", false);
+            jQuery('#b2s-auto-post-profil-dropdown-twitter option[data-mandant-id="' + jQuery(this).val() + '"]:first').attr("selected", "selected");
+        } else {
+            tos = true;
+        }
+
+    }
+    //TOS Twitter 032018
+    if (tos) {
+        jQuery('.b2s-auto-post-twitter-profile').hide();
+        jQuery('#b2s-auto-post-profil-dropdown-twitter').prop('disabled', 'disabled');
+        jQuery('#b2s-auto-post-profil-dropdown-twitter').hide();
+    }
+});
+
+jQuery(document).on('click', '#b2s-auto-post-settings-btn', function() {
+    var submit = true;
+    if(jQuery('.b2s-auto-post-area-toggle[data-area-type="manuell"]').is(':checked')) {
+        var publish = jQuery('.b2s-post-type-item-publish').is(':checked');
+        var update = jQuery('.b2s-post-type-item-update').is(':checked');
+        if(publish == false && update == false) {
+            submit = false;
+            jQuery('.b2s-auto-post-error[data-error-reason="no-post-type"]').show();
+            jQuery('.b2s-post-type-item-publish').css('border-color', 'red');
+            jQuery('.b2s-post-type-item-update').css('border-color', 'red');
+        }
+        if(jQuery('#b2s-auto-post-profil-data-'+jQuery('#b2s-auto-post-profil-dropdown').val()).val() == "") {
+            submit = false;
+            jQuery('.b2s-auto-post-error[data-error-reason="no-auth-in-mandant"]').show();
+        }
+    }
+    
+    if(jQuery('.b2s-auto-post-area-toggle[data-area-type="import"]').is(':checked')) {
+        if(jQuery('.b2s-network-tos-check').is(':checked') == false) {
+            submit = false;
+            jQuery('.b2s-auto-post-error[data-error-reason="import-no-auth"]').show();
+            jQuery('.b2s-network-tos-check').css('border-color', 'red');
+        }
+    }
+    
+    if(submit) {
+        jQuery('#b2s-user-network-settings-auto-post-own').submit();
+    }
+});
+
+jQuery(document).on('change', '.b2s-post-type-item-publish', function() {
+    jQuery('.b2s-auto-post-error[data-error-reason="no-post-type"]').hide();
+    jQuery('.b2s-post-type-item-publish').css('border-color', '');
+    jQuery('.b2s-post-type-item-update').css('border-color', '');
+});
+jQuery(document).on('change', '.b2s-post-type-item-update', function() {
+    jQuery('.b2s-auto-post-error[data-error-reason="no-post-type"]').hide();
+    jQuery('.b2s-post-type-item-publish').css('border-color', '');
+    jQuery('.b2s-post-type-item-update').css('border-color', '');
+});
+
+jQuery(document).on('change', '.b2s-network-tos-check', function() {
+    jQuery('.b2s-auto-post-error[data-error-reason="import-no-auth"]').hide();
+    jQuery('.b2s-network-tos-check').css('border-color', '');
 });

@@ -277,6 +277,8 @@ class B2S_Util {
         //$prepareContent = preg_replace('/(?:[ \t]*(?:\n|\r\n?)){3,}/', "\n\n", $prepareContent);
 
         if ($allowHtml !== false) {
+            $prepareContent = preg_replace("/(<[\/]*)strong(>)/", "$1b$2", $prepareContent);
+            $prepareContent = preg_replace("/(<[\/]*)em(>)/", "$1i$2", $prepareContent);
             $tempContent = nl2br(preg_replace('/(?:[ \t]*(?:\n|\r\n?)){3,}/', "\n", trim(strip_tags($prepareContent, $allowHtml))));
             if (preg_match_all('%<img.*?src=[\"\'](.*?)[\"\'].*?/>%', $tempContent, $matches)) {
                 foreach ($matches[1] as $key => $imgUrl) {
@@ -406,7 +408,7 @@ class B2S_Util {
 
     public static function getExcerpt($text, $count = 400, $max = false, $add = false) {
         //Bug: Converting json + PHP Extension
-        if (function_exists('mb_strlen') && function_exists('mb_substr') && function_exists('mb_stripos')) {
+        if (function_exists('mb_strlen') && function_exists('mb_substr') && function_exists('mb_stripos') && function_exists('mb_strripos')) {
             if (mb_strlen($text, 'UTF-8') < $count) {
                 return trim($text);
             }
@@ -578,6 +580,18 @@ class B2S_Util {
         $offset = $this_tz->getOffset($now);
 
         return (float) $offset / 3600;
+    }
+    
+    public static function addUrlParameter($url = '', $parameter = array()) {
+        $add = '&';
+        if(!parse_url($url, PHP_URL_QUERY)) {
+            $add = '?';
+        }
+        foreach ($parameter as $key => $value) {
+            $url .= $add . $key . '=' . $value;
+            $add = '&';
+        }
+        return $url;
     }
 
 }

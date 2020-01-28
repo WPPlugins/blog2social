@@ -53,23 +53,23 @@ class B2S_Meta {
     }
 
     //other plugins remove
-    /*public function _remove() {
-        $this->options = get_option('B2S_PLUGIN_GENERAL_OPTIONS');
-        //Remove other plugin meta tags
-        if ((isset($this->options['og_active']) && (int) $this->options['og_active'] == 1) || (isset($this->options['card_active']) && (int) $this->options['card_active'] == 1)) {
-            //Remove Social Warfare tags open graph tags (Sorry Social Warfare guys - You do a great job)
-            add_filter('sw_meta_tags', '__return_false', 99);
-            if ((isset($this->options['og_active']) && (int) $this->options['og_active'] == 1)) {
-                add_filter('mashsb_opengraph_meta', '__return_false', 99);
-                if (class_exists('JetPack')) {
-                    add_filter('jetpack_enable_opengraph', '__return_false', 99);
-                }
-            }
-            if ((isset($this->options['card_active']) && (int) $this->options['card_active'] == 1)) {
-                add_filter('mashsb_twittercard_meta', '__return_false', 99);
-            }
-        }
-    }*/
+    /* public function _remove() {
+      $this->options = get_option('B2S_PLUGIN_GENERAL_OPTIONS');
+      //Remove other plugin meta tags
+      if ((isset($this->options['og_active']) && (int) $this->options['og_active'] == 1) || (isset($this->options['card_active']) && (int) $this->options['card_active'] == 1)) {
+      //Remove Social Warfare tags open graph tags (Sorry Social Warfare guys - You do a great job)
+      add_filter('sw_meta_tags', '__return_false', 99);
+      if ((isset($this->options['og_active']) && (int) $this->options['og_active'] == 1)) {
+      add_filter('mashsb_opengraph_meta', '__return_false', 99);
+      if (class_exists('JetPack')) {
+      add_filter('jetpack_enable_opengraph', '__return_false', 99);
+      }
+      }
+      if ((isset($this->options['card_active']) && (int) $this->options['card_active'] == 1)) {
+      add_filter('mashsb_twittercard_meta', '__return_false', 99);
+      }
+      }
+      } */
 
     public function getOgMeta() {
         if ($this->print) {
@@ -78,6 +78,7 @@ class B2S_Meta {
         $this->getTitle();
         $this->getDesc();
         $this->getUrl();
+        //$this->getPublishDate();
         $this->getImage();
         //$this->getSocialAuthor();
         if ($this->print) {
@@ -130,6 +131,12 @@ class B2S_Meta {
             return $title;
         }
     }
+
+    //case Linkedin
+    /*private function getPublishDate() {
+        $date = date('c');
+        echo '<meta name="publish_date" property="og:publish_date" content="' . esc_attr(apply_filters('b2s_og_meta_publish_date', $date)) . '" />' . "\n";
+    }*/
 
     private function getDesc($type = 'og') {
         if (is_singular()) {

@@ -197,7 +197,8 @@ function b2sSortFormSubmit(sched_dates) {
     jQuery('.b2s-loading-area').show();
     jQuery('.b2s-sort-result-area').hide();
     jQuery('.b2s-sort-result-item-area').html("").hide();
-    jQuery('.b2s-sort-pagination-area').html("").hide();
+    jQuery('.b2s-sort-pagination-content').html("");
+    jQuery('.b2s-sort-pagination-area').hide();
 
     var currentType = jQuery('#b2sType').val();
     if (currentType != "undefined") {
@@ -223,6 +224,8 @@ function b2sSortFormSubmit(sched_dates) {
         'b2sSortPostShareStatus': jQuery('#b2sSortPostShareStatus').val(),
         'b2sSortPostPublishDate': jQuery('#b2sSortPostPublishDate').val(),
         'b2sUserLang': jQuery('#b2sUserLang').val(),
+        'b2sPostsPerPage': jQuery('#b2sPostsPerPage').val(),
+        'b2sSortPostSharedBy': jQuery('#b2sSortPostSharedBy').val(),
         'b2s_security_nonce': jQuery('#b2s_security_nonce').val()
     };
 
@@ -258,7 +261,10 @@ function b2sSortFormSubmit(sched_dates) {
                 jQuery('.b2s-loading-area').hide();
                 jQuery('.b2s-sort-result-area').show();
                 jQuery('.b2s-sort-result-item-area').html(data.content).show();
-                jQuery('.b2s-sort-pagination-area').html(data.pagination).show();
+                if(data.pagination != '') {
+                    jQuery('.b2s-sort-pagination-content').html(data.pagination);
+                    jQuery('.b2s-sort-pagination-area').show();
+                }
 
                 //extern - Routing from dashboard
                 if (jQuery('#b2sPostBlogId').val() !== undefined) {
@@ -878,7 +884,7 @@ function checkSchedDateTime() {
     //utc current time
     var now = new Date();
     //offset between utc und user
-	var offset = (parseInt(now.getTimezoneOffset() / 60)) * (-1);
+    var offset = (parseInt(now.getTimezoneOffset() / 60)) * (-1);
     //enter hour to user time
     var hour = parseInt(minParts3[0]) + timeZone + offset;
     //calculate datetime in utc
@@ -1004,4 +1010,11 @@ jQuery(document).on('click', '.b2sFavoriteStar', function () {
         }
     });
     
+});
+
+jQuery(document).on('click', '.b2s-post-per-page', function() {
+    jQuery('#b2sPostsPerPage').val(jQuery(this).data('post-per-page'));
+    jQuery('.b2s-post-per-page').addClass('btn-default').removeClass('btn-primary');
+    jQuery(this).removeClass('btn-default').addClass('btn-primary');
+    jQuery('#b2s-sort-submit-btn').trigger('click');
 });

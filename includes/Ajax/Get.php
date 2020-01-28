@@ -20,7 +20,6 @@ class Ajax_Get {
         add_action('wp_ajax_b2s_sched_post_data', array($this, 'getSchedPostData'));
         add_action('wp_ajax_b2s_approve_post_data', array($this, 'getApprovePostData'));
         add_action('wp_ajax_b2s_ship_navbar_item', array($this, 'getNavbarItem'));
-        add_action('wp_ajax_b2s_post_meta_box', array($this, 'getPostMetaBox'));
         add_action('wp_ajax_b2s_scrape_url', array($this, 'scrapeUrl'));
         add_action('wp_ajax_b2s_get_settings_sched_time_default', array($this, 'getSettingsSchedTimeDefault'));
         add_action('wp_ajax_b2s_get_settings_sched_time_user', array($this, 'getUserTimeSettings'));
@@ -40,10 +39,12 @@ class Ajax_Get {
         add_action('wp_ajax_b2s_get_edit_template', array($this, 'getEditTemplateForm'));
         add_action('wp_ajax_b2s_check_draft_exists', array($this, 'checkDraftExists'));
         add_action('wp_ajax_b2s_get_curation_ship_details', array($this, 'getCurationShipDetails'));
+        add_action('wp_ajax_b2s_get_network_auth_settings', array($this, 'getNetworkAuthSettings'));
+        add_action('wp_ajax_b2s_update_post_box', array($this, 'updatePostBox'));
     }
 
     public function getBlogPostStatus() {
-        if (isset($_GET['b2s_security_nonce']) && (int) wp_verify_nonce($_GET['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
+        if (isset($_GET['b2s_security_nonce']) && (int) wp_verify_nonce($_GET['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             $status = ((int) $_GET['post_id'] > 0) ? get_post_status((int) $_GET['post_id']) : '';
             echo json_encode($status);
             wp_die();
@@ -54,7 +55,7 @@ class Ajax_Get {
     }
 
     public function scrapeUrl() {
-        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
+        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             if (isset($_POST['url']) && !empty($_POST['url'])) {
                 $data = B2S_Util::scrapeUrl(esc_url($_POST['url']));
                 $scrapeError = ($data !== false) ? false : true;
@@ -85,7 +86,7 @@ class Ajax_Get {
     }
 
     public function getSortData() {
-        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
+        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             require_once (B2S_PLUGIN_DIR . 'includes/B2S/Post/Item.php');
             require_once (B2S_PLUGIN_DIR . 'includes/Util.php');
             /* Sort */
@@ -107,8 +108,24 @@ class Ajax_Get {
             $b2sSelectSchedDate = isset($_POST['b2sSchedDate']) ? (preg_match("#^[0-9\-.\]]+$#", trim($_POST['b2sSchedDate'])) ? trim($_POST['b2sSchedDate']) : "") : "";
             $b2sUserLang = isset($_POST['b2sUserLang']) ? trim(sanitize_text_field($_POST['b2sUserLang'])) : strtolower(substr(B2S_LANGUAGE, 0, 2));
             $b2sResultsPerPage = (isset($_POST['b2sPostsPerPage']) && (int) $_POST['b2sPostsPerPage'] > 0) ? (int) $_POST['b2sPostsPerPage'] : B2S_PLUGIN_POSTPERPAGE;
+            $b2sSortPostSharedBy = (isset($_POST['b2sSortPostSharedBy']) && (int) $_POST['b2sSortPostSharedBy'] > 0) ? (int) $_POST['b2sSortPostSharedBy'] : 0;
+
+            require_once(B2S_PLUGIN_DIR . 'includes/Options.php');
+            $options = new B2S_Options((int) B2S_PLUGIN_BLOG_USER_ID);
+            $optionPostFilters = $options->_getOption('post_filters');
+            $optionPostFilters['searchPostTitle'] = $b2sSortPostTitle;
+            $optionPostFilters['searchAuthorId'] = $b2sSortPostAuthor;
+            $optionPostFilters['searchPostStatus'] = $b2sSortPostStatus;
+            $optionPostFilters['searchPostShareStatus'] = $b2sSortPostShareStatus;
+            $optionPostFilters['searchSchedDate'] = $b2sSortPostSchedDate;
+            $optionPostFilters['searchPostCat'] = $b2sSortPostCat;
+            $optionPostFilters['searchPostType'] = $b2sSortPostType;
+            $optionPostFilters['postsPerPage'] = $b2sResultsPerPage;
+            $optionPostFilters['searchPostSharedById'] = $b2sSortPostSharedBy;
+            $optionPostFilters = $options->_setOption('post_filters', $optionPostFilters);
+
             if (!empty($b2sType) && in_array($b2sType, array('all', 'sched', 'publish', 'notice', 'approve', 'draft', 'draft-post', 'favorites'))) {
-                $postItem = new B2S_Post_Item($b2sType, $b2sSortPostTitle, $b2sSortPostAuthor, $b2sSortPostStatus, $b2sSortPostShareStatus, $b2sSortPostPublishDate, $b2sSortPostSchedDate, $b2sShowByDate, $b2sShowByNetwork, $b2sUserAuthId, $b2sPostBlogId, $b2sPagination, $b2sSortPostCat, $b2sSortPostType, $b2sUserLang, $b2sResultsPerPage);
+                $postItem = new B2S_Post_Item($b2sType, $b2sSortPostTitle, $b2sSortPostAuthor, $b2sSortPostStatus, $b2sSortPostShareStatus, $b2sSortPostPublishDate, $b2sSortPostSchedDate, $b2sShowByDate, $b2sShowByNetwork, $b2sUserAuthId, $b2sPostBlogId, $b2sPagination, $b2sSortPostCat, $b2sSortPostType, $b2sUserLang, $b2sResultsPerPage, $b2sSortPostSharedBy);
                 $result = array('result' => true, 'content' => $postItem->getItemHtml($b2sSelectSchedDate), 'schedDates' => json_encode($postItem->getCalendarSchedDate()));
                 if ($b2sShowPagination) {
                     $result['pagination'] = $postItem->getPaginationHtml();
@@ -125,7 +142,7 @@ class Ajax_Get {
     }
 
     public function getNetworkBoardAndGroup() {
-        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
+        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             if (isset($_POST['networkId']) && !empty($_POST['networkId']) && isset($_POST['networkAuthId']) && !empty($_POST['networkAuthId'])) {
                 $result = json_decode(B2S_Api_Post::post(B2S_PLUGIN_API_ENDPOINT, array('action' => 'getNetworkBoardAndGroup', 'token' => B2S_PLUGIN_TOKEN, 'networkAuthId' => (int) $_POST['networkAuthId'], 'networkId' => (int) $_POST['networkId'], 'lang' => substr(B2S_LANGUAGE, 0, 2))));
                 if (is_object($result) && !empty($result) && isset($result->data) && !empty($result->data) && isset($result->result) && (int) $result->result == 1) {
@@ -143,7 +160,7 @@ class Ajax_Get {
     }
 
     public function getFaqEntries() {
-        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
+        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             $result = json_decode(B2S_Api_Post::post(B2S_PLUGIN_API_ENDPOINT, array('action' => 'getFaqEntries', 'lang' => substr(B2S_LANGUAGE, 0, 2), 'token' => B2S_PLUGIN_TOKEN)));
             if (isset($result->result) && isset($result->content) && !empty($result->content)) {
                 echo json_encode(array('result' => true, 'content' => B2S_Notice::getFaqEntriesHtml($result->content)));
@@ -157,29 +174,8 @@ class Ajax_Get {
         }
     }
 
-    public function getPostMetaBox() {
-        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
-            $result = json_decode(B2S_Api_Post::post(B2S_PLUGIN_API_ENDPOINT, array('action' => 'getProfileUserAuth', 'token' => B2S_PLUGIN_TOKEN)));
-            if (isset($result->result) && (int) $result->result == 1 && isset($result->data) && !empty($result->data) && isset($result->data->mandant) && isset($result->data->auth) && !empty($result->data->mandant)) {
-                if (!empty($result->data->auth)) {
-                    $postBox = new B2S_PostBox();
-                    echo json_encode(array('result' => true, 'content' => $postBox->getPostBoxAutoHtml($result->data->mandant, $result->data->auth)));
-                    wp_die();
-                } else {
-                    echo json_encode(array('result' => false, 'content' => 'no_auth'));
-                    wp_die();
-                }
-            }
-            echo json_encode(array('result' => false, 'content' => ''));
-            wp_die();
-        } else {
-            echo json_encode(array('result' => false, 'error' => 'nonce'));
-            wp_die();
-        }
-    }
-
     public function getShipItemFullText() {
-        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
+        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             if (isset($_POST['postId']) && (int) $_POST['postId'] > 0 && isset($_POST['networkAuthId']) && (int) $_POST['networkAuthId'] > 0) {
                 $userLang = isset($_POST['userLang']) ? trim(sanitize_text_field($_POST['userLang'])) : strtolower(substr(B2S_LANGUAGE, 0, 2));
                 $data = get_post((int) $_POST['postId']);
@@ -200,7 +196,7 @@ class Ajax_Get {
     }
 
     public function getShipItem() {
-        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
+        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             if (isset($_POST['postId']) && (int) $_POST['postId'] > 0 && isset($_POST['networkAuthId']) && (int) $_POST['networkAuthId'] > 0) {
                 //TOS XING Group
                 if ((int) $_POST['networkId'] == 19 && isset($_POST['networkTosGroupId']) && !empty($_POST['networkTosGroupId'])) {
@@ -228,7 +224,7 @@ class Ajax_Get {
                 if (isset($_POST['b2sIsDraft']) && (int) $_POST['b2sIsDraft'] == 1) {
                     global $wpdb;
                     if ($wpdb->get_var("SHOW TABLES LIKE '{$wpdb->prefix}b2s_posts_drafts'") == $wpdb->prefix . 'b2s_posts_drafts') {
-                        $sql = $wpdb->prepare("SELECT data FROM `{$wpdb->prefix}b2s_posts_drafts` WHERE `blog_user_id` = %d AND `post_id` = %d", (int) B2S_PLUGIN_BLOG_USER_ID, (int) $_POST['postId']);
+                        $sql = $wpdb->prepare("SELECT data FROM `{$wpdb->prefix}b2s_posts_drafts` WHERE `blog_user_id` = %d AND `post_id` = %d AND `save_origin` = %d", (int) B2S_PLUGIN_BLOG_USER_ID, (int) $_POST['postId'], 0);
                         $sqlResult = $wpdb->get_row($sql);
                         $drafts = (isset($sqlResult->data) && !empty($sqlResult->data)) ? unserialize($sqlResult->data) : false;
                         if ($drafts !== false && isset($drafts['b2s']) && !empty($drafts['b2s']) && array_key_exists($_POST['networkAuthId'], $drafts['b2s'])) {
@@ -257,7 +253,7 @@ class Ajax_Get {
     }
 
     public function getPublishPostData() {
-        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
+        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             if ((int) $_POST['postId']) {
                 require_once (B2S_PLUGIN_DIR . 'includes/B2S/Post/Item.php');
                 require_once (B2S_PLUGIN_DIR . 'includes/Util.php');
@@ -279,7 +275,7 @@ class Ajax_Get {
     }
 
     public function getApprovePostData() {
-        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
+        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             if ((int) $_POST['postId']) {
                 require_once (B2S_PLUGIN_DIR . 'includes/B2S/Post/Item.php');
                 require_once (B2S_PLUGIN_DIR . 'includes/Util.php');
@@ -300,7 +296,7 @@ class Ajax_Get {
     }
 
     public function getSchedPostsByUserAuth() {
-        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
+        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             if (isset($_POST['networkAuthId']) && (int) $_POST['networkAuthId'] > 0) {
                 require_once (B2S_PLUGIN_DIR . 'includes/B2S/Network/Item.php');
                 $networkData = new B2S_Network_Item(false);
@@ -313,7 +309,7 @@ class Ajax_Get {
                 $data = array('action' => 'getTeamAssignUserAuth', 'token' => B2S_PLUGIN_TOKEN, 'networkAuthId' => (int) $_POST['networkAuthId'], 'blogUser' => $blogUserToken);
                 $networkAuthAssignment = json_decode(B2S_Api_Post::post(B2S_PLUGIN_API_ENDPOINT, $data, 30), true);
                 $count = $networkData->getCountSchedPostsByUserAuth((int) $_POST['networkAuthId']);
-                if ($networkAuthAssignment['result'] == true) {
+                if (isset($networkAuthAssignment['result']) && $networkAuthAssignment['result'] !== false && isset($networkAuthAssignment['assignList']) && is_array($networkAuthAssignment['assignList'])) {
                     $assignCount = 0;
                     $assignList = array();
                     foreach ($networkAuthAssignment['assignList'] as $k => $v) {
@@ -341,7 +337,7 @@ class Ajax_Get {
     }
 
     public function getSchedPostData() {
-        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
+        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             if (isset($_POST['postId']) && (int) $_POST['postId'] > 0) {
                 require_once (B2S_PLUGIN_DIR . 'includes/B2S/Post/Item.php');
                 require_once (B2S_PLUGIN_DIR . 'includes/Util.php');
@@ -364,7 +360,7 @@ class Ajax_Get {
     }
 
     public function getNavbarItem() {
-        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
+        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             if (isset($_POST['networkId']) && isset($_POST['networkAuthId']) && isset($_POST['networkType']) && isset($_POST['displayName']) && isset($_POST['mandandId'])) {
                 require_once (B2S_PLUGIN_DIR . '/includes/B2S/Ship/Navbar.php');
                 global $wpdb;
@@ -396,7 +392,7 @@ class Ajax_Get {
     }
 
     public function getSettingsSchedTimeDefault() {
-        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
+        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             $userTimes = B2S_Tools::getRandomBestTimeSettings();
             if (!empty($userTimes) && is_array($userTimes)) {
                 echo json_encode(array('result' => true, 'times' => $userTimes));
@@ -412,7 +408,7 @@ class Ajax_Get {
 
     //NEW V5.1.0
     public function getUserTimeSettings() {
-        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
+        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             $lang = substr(B2S_LANGUAGE, 0, 2);
             $options = new B2S_Options(get_current_user_id());
             $userSchedData = $options->_getOption('auth_sched_time');
@@ -453,7 +449,7 @@ class Ajax_Get {
     }
 
     public function getShipItemReloadUrl() {
-        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
+        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             if (isset($_POST['networkId']) && (int) $_POST['networkId'] > 0 && isset($_POST['networkAuthId']) && (int) $_POST['networkAuthId'] > 0 && isset($_POST['url']) && !empty($_POST['url'])) {
                 if (isset($_POST['postId']) && (int) $_POST['postId'] > 0 && isset($_POST['defaultUrl']) && $_POST['defaultUrl'] == $_POST['url'] && (!isset($_POST['postType']) || $_POST['postType'] != 'ex')) {
                     $postData = get_post((int) $_POST['postId']);
@@ -466,7 +462,7 @@ class Ajax_Get {
                 } else {
                     $metaInfo = B2S_Util::getMetaTags(0, esc_url($_POST['url']), (int) $_POST['networkId']);
                 }
-                echo json_encode(array('result' => true, 'networkId' => (int) $_POST['networkId'], 'networkAuthId' => (int) $_POST['networkAuthId'], 'title' => isset($metaInfo['title']) ? esc_attr($metaInfo['title']) : '', 'description' => isset($metaInfo['description']) ? esc_attr($metaInfo['description']) : '', 'image' => isset($metaInfo['image']) ? esc_attr($metaInfo['image']) : ''));
+                echo json_encode(array('result' => true, 'networkId' => (int) $_POST['networkId'], 'networkAuthId' => (int) $_POST['networkAuthId'], 'title' => isset($metaInfo['title']) ? $metaInfo['title'] : '', 'description' => isset($metaInfo['description']) ? $metaInfo['description'] : '', 'image' => isset($metaInfo['image']) ? esc_attr($metaInfo['image']) : ''));
                 wp_die();
             }
             echo json_encode(array('result' => false));
@@ -478,7 +474,7 @@ class Ajax_Get {
     }
 
     public function getCalendarEvents() {
-        if (isset($_GET['b2s_security_nonce']) && (int) wp_verify_nonce($_GET['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
+        if (isset($_GET['b2s_security_nonce']) && (int) wp_verify_nonce($_GET['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             require_once (B2S_PLUGIN_DIR . 'includes/B2S/Calendar/Filter.php');
             require_once (B2S_PLUGIN_DIR . 'includes/B2S/Ship/Image.php');
             require_once (B2S_PLUGIN_DIR . 'includes/B2S/Settings/Item.php');
@@ -505,7 +501,7 @@ class Ajax_Get {
     }
 
     public function getCalendarFilterNetworkAuth() {
-        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
+        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             require_once (B2S_PLUGIN_DIR . 'includes/B2S/Calendar/Filter.php');
             $network_id = (isset($_POST['network_id']) && (int) $_POST['network_id'] >= 1) ? (int) $_POST['network_id'] : 0; // 0=all
             if ($network_id != 0) {
@@ -524,7 +520,7 @@ class Ajax_Get {
     }
 
     public function getPostEditModal() {
-        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
+        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             require_once (B2S_PLUGIN_DIR . 'includes/B2S/Calendar/Filter.php');
             if (isset($_POST['id']) && (int) $_POST['id'] > 0) {
                 $item = B2S_Calendar_Filter::getById((int) $_POST['id']);
@@ -556,7 +552,7 @@ class Ajax_Get {
     }
 
     public function getImageModal() {
-        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
+        if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             require_once (B2S_PLUGIN_DIR . 'includes/B2S/Ship/Image.php');
             if (isset($_POST['id']) && (int) $_POST['id'] > 0) {
                 $postData = get_post((int) $_POST['id']);
@@ -575,7 +571,7 @@ class Ajax_Get {
     }
 
     public function getMultiWidgetContent() {
-        if (isset($_GET['b2s_security_nonce']) && (int) wp_verify_nonce($_GET['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
+        if (isset($_GET['b2s_security_nonce']) && (int) wp_verify_nonce($_GET['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             $option = get_option("B2S_MULTI_WIDGET");
             if ($option !== false) {
                 if (is_array($option) && isset($option['timestamp']) && isset($option['content']) && !empty($option['content']) && $option['timestamp'] > date('Y-m-d H:i:s', strtotime("-1 hours"))) {
@@ -593,7 +589,7 @@ class Ajax_Get {
     }
 
     public function getStats() {
-        if (isset($_GET['b2s_security_nonce']) && (int) wp_verify_nonce($_GET['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
+        if (isset($_GET['b2s_security_nonce']) && (int) wp_verify_nonce($_GET['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             require_once (B2S_PLUGIN_DIR . 'includes/B2S/Stats.php');
             $stats = new B2S_Stats();
             if (isset($_GET['from']) && !empty($_GET['from']) && preg_match("#^[0-9\-.\]]+$#", $_GET['from'])) {
@@ -608,7 +604,7 @@ class Ajax_Get {
     }
 
     public function b2sSupportSystemRequirements() {
-        if (isset($_GET['b2s_security_nonce']) && (int) wp_verify_nonce($_GET['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
+        if (isset($_GET['b2s_security_nonce']) && (int) wp_verify_nonce($_GET['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             if (!current_user_can('administrator')) {
                 echo json_encode(array('result' => false, 'error' => 'admin'));
                 wp_die();
@@ -631,7 +627,7 @@ class Ajax_Get {
     }
 
     public function searchUser() {
-        if (isset($_GET['b2s_security_nonce']) && (int) wp_verify_nonce($_GET['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
+        if (isset($_GET['b2s_security_nonce']) && (int) wp_verify_nonce($_GET['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             if (isset($_GET['search_user']) && !empty($_GET['search_user'])) {
                 $options = B2S_Tools::searchUser(sanitize_text_field($_GET['search_user']));
                 echo json_encode(array('result' => true, 'options' => $options));
@@ -646,7 +642,7 @@ class Ajax_Get {
     }
 
     public function getSelectMandantUser() {
-        if (isset($_GET['b2s_security_nonce']) && (int) wp_verify_nonce($_GET['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
+        if (isset($_GET['b2s_security_nonce']) && (int) wp_verify_nonce($_GET['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             if (isset($_GET['owner']) && (int) $_GET['owner'] > 0) {
                 $owner = stripslashes(get_user_by('id', $_GET['owner'])->display_name);
                 $owner = (empty($owner) || $owner == false) ? esc_html("Unknown username", "blog2social") : esc_html($owner);
@@ -660,12 +656,11 @@ class Ajax_Get {
                     require_once (B2S_PLUGIN_DIR . 'includes/B2S/Network/Item.php');
                     $networkItem = new B2S_Network_Item();
                     $networkAuthAssignment = $networkItem->getNetworkAuthAssignment($networkAuthId, $networkId, $networkType);
-                    if ($networkAuthAssignment['result'] !== false) {
-                        $userSelect = $networkAuthAssignment['userSelect'];
-                        $assignList = $networkAuthAssignment['assignList'];
-
-                        echo json_encode(array('result' => true, 'userSelect' => $userSelect, 'assignList' => $assignList));
-                        wp_die();
+                    if (isset($networkAuthAssignment['result']) && $networkAuthAssignment['result'] !== false) {
+                        if (isset($networkAuthAssignment['assignList']) && isset($networkAuthAssignment['userSelect'])) {
+                            echo json_encode(array('result' => true, 'userSelect' => $networkAuthAssignment['userSelect'], 'assignList' => $networkAuthAssignment['assignList']));
+                            wp_die();
+                        }
                     }
                 }
             }
@@ -678,7 +673,7 @@ class Ajax_Get {
     }
 
     public function getEditTemplateForm() {
-        if (isset($_GET['b2s_security_nonce']) && (int) wp_verify_nonce($_GET['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
+        if (isset($_GET['b2s_security_nonce']) && (int) wp_verify_nonce($_GET['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             if (isset($_GET['networkId']) && (int) $_GET['networkId'] > 0) {
                 require_once (B2S_PLUGIN_DIR . 'includes/B2S/Network/Item.php');
                 $networkItem = new B2S_Network_Item(false);
@@ -697,11 +692,11 @@ class Ajax_Get {
     }
 
     public function checkDraftExists() {
-        if (isset($_GET['b2s_security_nonce']) && (int) wp_verify_nonce($_GET['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
+        if (isset($_GET['b2s_security_nonce']) && (int) wp_verify_nonce($_GET['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             if (isset($_GET['postId']) && (int) $_GET['postId'] > 0) {
                 global $wpdb;
                 if ($wpdb->get_var("SHOW TABLES LIKE '{$wpdb->prefix}b2s_posts_drafts'") == $wpdb->prefix . 'b2s_posts_drafts') {
-                    $sqlCheckDraft = $wpdb->prepare("SELECT `id` FROM `{$wpdb->prefix}b2s_posts_drafts` WHERE `blog_user_id` = %d AND `post_id` = %d", B2S_PLUGIN_BLOG_USER_ID, (int) $_GET['postId']);
+                    $sqlCheckDraft = $wpdb->prepare("SELECT `id` FROM `{$wpdb->prefix}b2s_posts_drafts` WHERE `blog_user_id` = %d AND `post_id` = %d AND `save_origin` = %d", B2S_PLUGIN_BLOG_USER_ID, (int) $_GET['postId'], 0);
                     $draftEntry = $wpdb->get_var($sqlCheckDraft);
                     if ($draftEntry !== NULL && (int) $draftEntry > 0) {
                         echo json_encode(array('result' => true));
@@ -716,9 +711,9 @@ class Ajax_Get {
             wp_die();
         }
     }
-    
+
     public function getCurationShipDetails() {
-        if (isset($_GET['b2s_security_nonce']) && (int) wp_verify_nonce($_GET['b2s_security_nonce'], 'b2s_security_nonce') === 1) {
+        if (isset($_GET['b2s_security_nonce']) && (int) wp_verify_nonce($_GET['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             require_once (B2S_PLUGIN_DIR . 'includes/B2S/Curation/View.php');
             $curation = new B2S_Curation_View();
             $result = json_decode(B2S_Api_Post::post(B2S_PLUGIN_API_ENDPOINT, array('action' => 'getProfileUserAuth', 'token' => B2S_PLUGIN_TOKEN)));
@@ -728,6 +723,57 @@ class Ajax_Get {
             }
             echo json_encode(array('result' => false, 'preview' => $preview, 'scrapeError' => $scrapeError, 'error' => 'NO_AUTH'));
             wp_die();
+        } else {
+            echo json_encode(array('result' => false, 'error' => 'nonce'));
+            wp_die();
+        }
+    }
+
+    public function getNetworkAuthSettings() {
+        if (isset($_GET['b2s_security_nonce']) && (int) wp_verify_nonce($_GET['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
+            $result = array();
+            require_once (B2S_PLUGIN_DIR . 'includes/B2S/Network/Item.php');
+            $networkItem = new B2S_Network_Item();
+            if (isset($_GET['owner']) && (int) $_GET['owner'] > 0) {
+                $owner = stripslashes(get_user_by('id', $_GET['owner'])->display_name);
+                $owner = (empty($owner) || $owner == false) ? esc_html("Unknown username", "blog2social") : esc_html($owner);
+                $result['ownerName'] = $owner;
+            } else {
+                $networkAuthId = (isset($_GET['networkAuthId']) && (int) $_GET['networkAuthId'] > 0) ? (int) $_GET['networkAuthId'] : 0;
+                $networkId = (isset($_GET['networkId']) && (int) $_GET['networkId'] > 0) ? (int) $_GET['networkId'] : 0;
+                $networkType = (isset($_GET['networkType']) && (int) $_GET['networkType'] >= 0) ? (int) $_GET['networkType'] : 0;
+                if ($networkAuthId > 0 && $networkId > 0) {
+                    $networkAuthAssignment = $networkItem->getNetworkAuthAssignment($networkAuthId, $networkId, $networkType);
+                    if (isset($networkAuthAssignment['result']) && $networkAuthAssignment['result'] !== false) {
+                        if (isset($networkAuthAssignment['assignList']) && isset($networkAuthAssignment['userSelect'])) {
+                            $result['userSelect'] = $networkAuthAssignment['userSelect'];
+                            $result['assignList'] = $networkAuthAssignment['assignList'];
+                        }
+                    }
+                }
+            }
+
+            if (isset($_GET['networkAuthId']) && (int) $_GET['networkAuthId'] > 0) {
+                $result['urlParameter'] = $networkItem->getUrlParameterSettings($_GET['networkAuthId'], $_GET['networkId']);
+            }
+
+            echo json_encode(array('result' => true, 'data' => json_encode($result)));
+            wp_die();
+        } else {
+            echo json_encode(array('result' => false, 'error' => 'nonce'));
+            wp_die();
+        }
+    }
+    
+    public function updatePostBox() {
+        if (isset($_GET['b2s_security_nonce']) && (int) wp_verify_nonce($_GET['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
+            if(isset($_GET['post_id']) && (int) $_GET['post_id'] > 0) {
+                require_once (B2S_PLUGIN_DIR . 'includes/B2S/PostBox.php');
+                $postBox = new B2S_PostBox();
+                $updateInfo = $postBox->updateInfo((int) $_GET['post_id']);
+                echo json_encode(array('result' => true, 'active' => $updateInfo['active'], 'lastPostDate' => $updateInfo['lastPostDate'], 'shareCount' => $updateInfo['shareCount']));
+                wp_die();
+            }
         } else {
             echo json_encode(array('result' => false, 'error' => 'nonce'));
             wp_die();

@@ -29,7 +29,7 @@ jQuery(window).on("load", function () {
             jQuery('.b2s-image-id-hidden-field').val(image_id);
             jQuery('.b2s-image-remove-btn').show();
         }
-    }
+    }    
 });
 
 jQuery(document).on('click', '.b2s-btn-curation-continue', function () {
@@ -182,7 +182,7 @@ function scrapeDetails(url) {
                 if (typeof comment != "undefined" && comment != "") {
                     jQuery('#b2s-post-curation-comment').val(comment);
                 }
-
+                loadDraftShipData();
             } else {
                 if(data.error == 'nonce') {
                     jQuery('.b2s-nonce-check-fail').show();
@@ -614,6 +614,7 @@ jQuery(document).on('click', '.b2s-curation-format-image', function() {
                         jQuery('.b2s-loading-area').hide();
                         jQuery('.b2s-curation-image-area').show();
                         jQuery('.b2s-curation-settings-area').show();
+                        loadDraftShipData();
                         return false;
                     } else {
                         jQuery('.b2s-loading-area').hide();
@@ -795,3 +796,28 @@ jQuery(document).on('click', '.b2s-re-share-btn', function() {
         jQuery('.b2s-curation-image-area').show();
     }
 });
+
+function loadDraftShipData() {
+    var url_string = window.location.href;
+    var url_param = new URL(url_string);
+    var ship_type = url_param.searchParams.get("ship_type");
+    var ship_date = url_param.searchParams.get("ship_date");
+    var profile_select = url_param.searchParams.get("profile_select");
+    var twitter_select = url_param.searchParams.get("twitter_select");
+    if (typeof ship_type != "undefined" && ship_type != "" && ship_type != null && ship_type > 0) {
+        jQuery('#b2s-post-curation-ship-type').val(ship_type);
+        jQuery('#b2s-post-curation-ship-type').trigger('change');
+        if (typeof ship_date != "undefined" && ship_date != "" && ship_date != null) {
+            jQuery('#b2s-post-curation-ship-date').val(ship_date);
+            jQuery('#b2s-post-curation-ship-date').trigger('change');
+        }
+    }
+    if (typeof profile_select != "undefined" && profile_select != "" && profile_select != null) {
+        jQuery('#b2s-post-curation-profile-select').val(profile_select);
+        jQuery('#b2s-post-curation-profile-select').trigger('change');
+        if (typeof twitter_select != "undefined" && twitter_select != "" && twitter_select != null && twitter_select > 0) {
+            jQuery('#b2s-post-curation-twitter-select').val(twitter_select);
+            jQuery('#b2s-post-curation-twitter-select').trigger('change');
+        }
+    }
+}

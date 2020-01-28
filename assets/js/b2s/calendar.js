@@ -644,7 +644,7 @@ function checkSchedDateTime(dataNetworkAuthId) {
     //utc current time
     var now = new Date();
     //offset between utc und user
-	var offset = (parseInt(now.getTimezoneOffset() / 60)) * (-1);
+    var offset = (parseInt(now.getTimezoneOffset() / 60)) * (-1);
     //enter hour to user time
     var hour = parseInt(minParts3[0]) + timeZone + offset;
     //calculate datetime in utc

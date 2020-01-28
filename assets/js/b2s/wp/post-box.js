@@ -4,6 +4,60 @@ jQuery(document).on('heartbeat-send', function (e, data) {
 });
 
 jQuery(window).on("load", function () {
+
+    //add Logo
+    jQuery('#b2s-post-meta-box-auto').children('h2').children('span').before('<span style="padding: 10px 0 10px 25px; background: url(' + "'" + jQuery('#b2s-logo-url').val() + "'" + ') no-repeat left center;"></span>');
+    jQuery('#b2s-post-box-calendar-header').children('h2').children('span').before('<span style="padding: 10px 0 10px 25px; background: url(' + "'" + jQuery('#b2s-logo-url').val() + "'" + ') no-repeat left center;"></span>');
+
+    //Editor Gutenberg
+    //ref https://developer.wordpress.org/block-editor/data/data-core-editor/
+    if (wp && wp.data && wp.data.select && wp.data.subscribe) {
+        var originalModifiedDate = new Date(wp.data.select('core/editor').getCurrentPostAttribute("modified"));
+        wp.data.subscribe(function () {
+            var isAutosavingPost = wp.data.select('core/editor').isAutosavingPost();
+            var isSavingPost = wp.data.select('core/editor').isSavingPost();
+            if (!isAutosavingPost && isSavingPost) {
+                var currentModifiedDate = new Date(wp.data.select('core/editor').getCurrentPostAttribute("modified"));
+                if ((originalModifiedDate.getTime() < currentModifiedDate.getTime())) {
+                    originalModifiedDate = currentModifiedDate;
+
+                    //update infobox
+                    jQuery.ajax({
+                        url: ajaxurl,
+                        type: "GET",
+                        dataType: "json",
+                        cache: false,
+                        data: {
+                            'action': 'b2s_update_post_box',
+                            'post_id': jQuery('#post_ID').val(),
+                            'b2s_security_nonce': jQuery('#b2s_security_nonce').val()
+                        },
+                        error: function () {
+                            return false;
+                        },
+                        success: function (data) {
+                            if (data.result == true) {
+                                if (typeof data.shareCount != 'undefined') {
+                                    jQuery('.b2s-meta-box-share-count').html(data.shareCount);
+                                }
+                                if (typeof data.lastPostDate != 'undefined') {
+                                    jQuery('.b2s-meta-box-last-post-date').html(data.lastPostDate);
+                                }
+                                if (typeof data.active != 'undefined') {
+                                    if(data.active == true) {
+                                        jQuery('.b2s-enable-auto-post').prop('checked', true).trigger('change');
+                                    } else {
+                                        jQuery('.b2s-enable-auto-post').prop('checked', false).trigger('change');
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+        });
+    }
+
     //Gutenberg V5.0.0
     jQuery('#b2s-post-meta-box-auto').removeClass('hide-if-js');
     //--
@@ -22,62 +76,14 @@ jQuery(window).on("load", function () {
     //TOS Twitter 032018
     jQuery('#b2s-network-tos-warning').show();
 
-    if (jQuery('#b2s-post-meta-box-time-dropdown-publish').is(':checked')) {
+    if (jQuery('#b2s-enable-auto-post').is(':checked')) {
         jQuery('#b2s-post-box-calendar-header').show();
         if (jQuery('#b2s-post-meta-box-version').val() == "0" && jQuery(this).val() == "publish") {
-            jQuery('#b2s-post-meta-box-time-dropdown-publish').prop('checked', false);
-        } else {
-            if (jQuery('#b2s-post-meta-box-profil-dropdown').length == 0) {
-                jQuery('.b2s-loading-area').show();
-                jQuery.ajax({
-                    url: ajaxurl,
-                    type: "POST",
-                    dataType: "json",
-                    cache: false,
-                    data: {
-                        'action': 'b2s_post_meta_box',
-                        'b2s_security_nonce': jQuery('#b2s_security_nonce').val()
-                    },
-                    error: function () {
-                        jQuery('.b2s-loading-area').hide();
-                        jQuery('#b2s-server-connection-fail').show();
-                        return false;
-                    },
-                    success: function (data) {
-                        jQuery('.b2s-loading-area').hide();
-                        if (data.result == true) {
-                            if (data.content != '') {
-                                jQuery('.b2s-loading-area').after(data.content);
-                                var today = new Date();
-                                if (today.getMinutes() >= 30) {
-                                    today.setHours(today.getHours() + 1);
-                                    today.setMinutes(0);
-                                } else {
-                                    today.setMinutes(30);
-                                }
-                                var setTodayDate = today.getFullYear() + '-' + (padDate(today.getMonth() + 1)) + '-' + padDate(today.getDate()) + ' ' + formatAMPM(today);
-                                if (jQuery('#b2sUserLang').val() == 'de') {
-                                    setTodayDate = padDate(today.getDate()) + '.' + (padDate(today.getMonth() + 1)) + '.' + today.getFullYear() + ' ' + padDate(today.getHours()) + ':' + padDate(today.getMinutes());
-                                }
-                                jQuery('#b2s-post-meta-box-sched-date-picker').val(setTodayDate);
-                                jQuery('#b2s-post-meta-box-sched-date-picker').b2sdatepicker({'autoClose': true, 'toggleSelected': false, 'minutesStep': 15, 'minDate': today, 'startDate': today, 'todayButton': today, 'position': 'top left'});
-                                jQuery('#b2s-post-meta-box-profil-dropdown [value="' + jQuery('#b2s-user-last-selected-profile-id').val() + '"]').prop('selected', true).trigger('change');
-
-                            } else {
-                                jQuery('#b2s-server-connection-fail').show();
-                            }
-                            wp.heartbeat.connectNow();
-                        } else {
-                            if (data.error == 'nonce') {
-                                jQuery('.b2s-nonce-check-fail').show();
-                            }
-                            jQuery('#b2s-server-connection-fail').show();
-                        }
-                    }
-                });
-            }
+            jQuery('#b2s-enable-auto-post').prop('checked', false);
         }
     }
+    
+    jQuery('#b2s-post-meta-box-profil-dropdown').trigger('change');
 });
 
 
@@ -191,89 +197,20 @@ jQuery(document).on('click', '#b2s-post-box-calendar-btn', function () {
 
 
 
-jQuery(document).on('click', '#b2s-post-meta-box-time-dropdown-publish', function () {
+jQuery(document).on('click', '#b2s-enable-auto-post', function () {
     jQuery('#b2s-post-box-calendar-header').show();
     if (jQuery('#b2s-post-meta-box-version').val() == "0" && jQuery(this).val() == "publish") {
-        jQuery('#b2s-post-meta-box-time-dropdown-publish').prop('checked', false);
+        jQuery('#b2s-enable-auto-post').prop('checked', false);
         jQuery('#b2s-post-meta-box-note-trial').show();
     } else {
         jQuery('#b2s-post-meta-box-note-trial').hide();
-        if (jQuery('#b2s-post-meta-box-profil-dropdown').length == 0) {
-            jQuery('.b2s-loading-area').show();
-            jQuery.ajax({
-                url: ajaxurl,
-                type: "POST",
-                dataType: "json",
-                cache: false,
-                data: {
-                    'action': 'b2s_post_meta_box',
-                    'b2s_security_nonce': jQuery('#b2s_security_nonce').val()
-                },
-                error: function () {
-                    jQuery('.b2s-loading-area').hide();
-                    jQuery('#b2s-server-connection-fail').show();
-                    jQuery('#b2s-post-meta-box-time-dropdown-publish').prop('checked', false);
-                    return false;
-                },
-                success: function (data) {
-                    jQuery('.b2s-loading-area').hide();
-                    if (data.result == true) {
-                        if (data.content != '') {
-                            jQuery('.b2s-loading-area').after(data.content);
-                            var today = new Date();
-                            if (today.getMinutes() >= 30) {
-                                today.setHours(today.getHours() + 1);
-                                today.setMinutes(0);
-                            } else {
-                                today.setMinutes(30);
-                            }
-                            var setTodayDate = today.getFullYear() + '-' + (padDate(today.getMonth() + 1)) + '-' + padDate(today.getDate()) + ' ' + formatAMPM(today);
-                            if (jQuery('#b2sUserLang').val() == 'de') {
-                                setTodayDate = padDate(today.getDate()) + '.' + (padDate(today.getMonth() + 1)) + '.' + today.getFullYear() + ' ' + padDate(today.getHours()) + ':' + padDate(today.getMinutes());
-                            }
-                            jQuery('#b2s-post-meta-box-sched-date-picker').val(setTodayDate);
-                            jQuery('#b2s-post-meta-box-sched-date-picker').b2sdatepicker({'autoClose': true, 'toggleSelected': false, 'minutesStep': 15, 'minDate': today, 'startDate': today, 'todayButton': today, 'position': 'top left'});
-                            jQuery('#b2s-post-meta-box-profil-dropdown [value="' + jQuery('#b2s-user-last-selected-profile-id').val() + '"]').prop('selected', true).trigger('change');
-
-                        } else {
-                            jQuery('#b2s-server-connection-fail').show();
-                            jQuery('#b2s-post-meta-box-time-dropdown-publish').prop('checked', false);
-                        }
-                        wp.heartbeat.connectNow();
-                    } else {
-                        if (data.error == 'nonce') {
-                            jQuery('.b2s-nonce-check-fail').show();
-                        }
-                        if (data.content == 'no_auth') {
-                            jQuery('#b2s-post-meta-box-state-no-auth').show();
-                        } else {
-                            jQuery('#b2s-server-connection-fail').show();
-                        }
-                        jQuery('#b2s-post-meta-box-time-dropdown-publish').prop('checked', false);
-                    }
-                }
-            });
-        }
     }
 });
 
 jQuery(document).on('change', '.b2s-post-meta-box-sched-select', function () {
-    if (jQuery(this).val() >= '1') {
-        if (jQuery('#b2s-post-meta-box-version').val() > 1) {
-            if (jQuery(this).val() == '1') {
-                jQuery('.b2s-post-meta-box-sched-best-time').hide();
-                jQuery('.b2s-post-meta-box-sched-once').show();
-            } else if (jQuery(this).val() == '2') {
-                jQuery('.b2s-post-meta-box-sched-once').hide();
-                jQuery('.b2s-post-meta-box-sched-best-time').show();
-            }
-        } else {
-            jQuery(this).val('0');
-            jQuery('#b2s-post-meta-box-note-premium').show();
-        }
-    } else {
-        jQuery('.b2s-post-meta-box-sched-once').hide();
-        jQuery('.b2s-post-meta-box-sched-best-time').hide();
+    if (jQuery(this).val() >= '1' && jQuery('#b2s-post-meta-box-version').val() <= 1) {
+        jQuery(this).val('0');
+        jQuery('#b2s-post-meta-box-note-premium').show();
     }
 });
 
@@ -293,7 +230,7 @@ jQuery(document).on('click', '#publish', function () {
                     'b2s_security_nonce': jQuery('#b2s_security_nonce').val()
                 },
                 success: function (data) {
-                    if(data.error == 'nonce') {
+                    if (data.error == 'nonce') {
                         jQuery('.b2s-nonce-check-fail').show();
                     }
                 }
@@ -318,7 +255,7 @@ jQuery(document).on('click', '.editor-post-publish-button', function () {
                     'b2s_security_nonce': jQuery('#b2s_security_nonce').val()
                 },
                 success: function (data) {
-                    if(data.error == 'nonce') {
+                    if (data.error == 'nonce') {
                         jQuery('.b2s-nonce-check-fail').show();
                     }
                 }
@@ -395,7 +332,22 @@ function formatAMPM(date) {
     return strTime;
 }
 
+jQuery(document).on('click', '.b2s-options-btn', function () {
+    if (jQuery('.b2s-options').is(':visible')) {
+        jQuery('.b2s-options').hide();
+        jQuery('.b2s-options-btn > .glyphicon').removeClass('glyphicon-chevron-up').addClass('glyphicon-chevron-down');
+    } else {
+        jQuery('.b2s-options').show();
+        jQuery('.b2s-options-btn > .glyphicon').removeClass('glyphicon-chevron-down').addClass('glyphicon-chevron-up');
+    }
+});
 
-
-
-
+jQuery(document).on('change', '.b2s-enable-auto-post', function () {
+    if (jQuery(this).is(':checked')) {
+        jQuery('.b2s-post-meta-box-active').show();
+        jQuery('.b2s-post-meta-box-inactive').hide();
+    } else {
+        jQuery('.b2s-post-meta-box-active').hide();
+        jQuery('.b2s-post-meta-box-inactive').show();
+    }
+});

@@ -203,140 +203,6 @@ $networkData = $networkItem->getData();
     </div>
 </div>
 
-<div class="modal fade" id="b2s-manage-auth-team-modal" tabindex="-1" role="dialog" aria-labelledby="b2s-manage-auth-team-modal" aria-hidden="true" data-backdrop="false">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="b2s-modal-close close" data-modal-name="#b2s-manage-auth-team-modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                <h4 id="b2s-manage-auth-team-modal-title" class="modal-title"><?php
-                    esc_html_e("Advanced Connection Preferences", "blog2social");
-                    if (B2S_PLUGIN_USER_VERSION < 3) {
-                        echo ' <span class="label label-success">BUSINESS</span>';
-                    }
-                    ?></h4>
-            </div>
-            <div class="row b2s-loading-area-manage-auth-team-modal width-100" style="display: none;">
-                <br>
-                <div class="b2s-loader-impulse b2s-loader-impulse-md"></div>
-                <div class="clearfix"></div>
-                <?php esc_html_e('Loading...', 'blog2social') ?>
-            </div>
-            <div class="modal-body">
-                <?php if (B2S_PLUGIN_USER_VERSION >= 3) { ?>
-                    <div class="b2s-move-connection" style="display: none;">
-                        <div class="row">
-                            <div class="col-md-12 b2s-text-bold">
-                                <span><?php esc_html_e('Move the connection to another network collection.', 'blog2social'); ?></span>
-                            </div>
-                        </div>
-                        <div class="row" id="b2s-move-connection-failed" style="display: none;">
-                            <div class="col-md-12">
-                                <div class="alert alert-danger"><?php esc_html_e("An error occured. Please contact our support.", 'blog2social'); ?></div>
-                            </div>
-                        </div>
-                        <div class="row b2s-margin-top-8" id="b2s-move-connection-input">
-                            <div class="col-md-8">
-                                <select class="form-control b2s-select" id="b2s-move-connection-select"></select>
-                            </div>
-                            <div class="col-md-4"><button class="btn btn-primary btn-sm" id="b2s-move-user-auth-to-profile"><?php esc_html_e('move', 'blog2social'); ?></button></div>
-                            <input type="hidden" value="" id="b2sUserAuthId">
-                            <input type="hidden" value="" id="b2sOldMandantId">
-                            <input type="hidden" value="" id="b2sNetworkId">
-                            <input type="hidden" value="" id="b2sNetworkType">
-                        </div>
-                        <div class="row b2s-margin-top-8" id="b2s-move-connection-error" style="display: none;">
-                            <div class="col-md-12">
-                                <div class="alert alert-warning"><?php esc_html_e('You need at least one network collection', 'blog2social'); ?></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="b2s-assignment-area" style="display:none;">
-                        <br>
-                        <hr>
-                        <div class="row">
-                            <div class="col-md-12 b2s-margin-bottom-8 b2s-text-bold">
-                                <span><?php esc_html_e('Assign the connection to other blog users', 'blog2social'); ?></span>
-                            </div>
-                        </div>
-                        <div class="row b2s-connection-assign" style="display: none;">
-                            <div class="col-md-12 b2s-assign-error" data-error-reason="default" style="display: none;">
-                                <div class="alert alert-danger"> <span class="glyphicon glyphicon-remove glyphicon-danger"> <?php esc_html_e("An error occured. Please contact our support.", 'blog2social'); ?></div>
-                            </div>
-                            <div class="col-md-12 b2s-assign-error" data-error-reason="internal_server_error" style="display: none;">
-                                <div class="alert alert-danger"> <span class="glyphicon glyphicon-remove glyphicon-danger"> <?php esc_html_e("An error occured. Please contact our support.", 'blog2social'); ?></div>
-                            </div>
-                            <div class="col-md-12 b2s-assign-error" data-error-reason="invalid_data" style="display: none;">
-                                <div class="alert alert-danger"> <span class="glyphicon glyphicon-remove glyphicon-danger"> <?php esc_html_e("An error occured. Please contact our support.", 'blog2social'); ?></div>
-                            </div>
-                            <div class="col-md-12 b2s-assign-error" data-error-reason="token_no_business" style="display: none;">
-                                <div class="alert alert-danger"> <span class="glyphicon glyphicon-remove glyphicon-danger"> <?php esc_html_e("You don't have a Business License", 'blog2social'); ?></div>
-                            </div>
-                            <div class="col-md-12 b2s-assign-error" data-error-reason="assign_token_no_business" style="display: none;">
-                                <div class="alert alert-danger"> <span class="glyphicon glyphicon-remove glyphicon-danger"> <?php esc_html_e("This user don't have a Business License, or it is not the same", 'blog2social'); ?></div>
-                            </div>
-                            <div class="col-md-12 b2s-assign-error" data-error-reason="network_auth_exists" style="display: none;">
-                                <div class="alert alert-danger"> <span class="glyphicon glyphicon-remove glyphicon-danger"> <?php esc_html_e("The connection has already been assigned to this user.", 'blog2social'); ?></div>
-                            </div>
-                            <div class="col-md-12 b2s-assign-error" data-error-reason="network_auth_not_exists" style="display: none;">
-                                <div class="alert alert-danger"> <span class="glyphicon glyphicon-remove glyphicon-danger"> <?php esc_html_e("The connection dose not exist", 'blog2social'); ?></div>
-                            </div>
-                            <div class="col-md-12 b2s-assign-error" data-error-reason="network_auth_assign_exists" style="display: none;">
-                                <div class="alert alert-danger"> <span class="glyphicon glyphicon-remove glyphicon-danger"> <?php esc_html_e("This connection has already been assigned to this user.", 'blog2social'); ?></div>
-                            </div>
-                            <div class="col-md-12" id="b2s-assign-info">
-                                <div class="alert alert-warning"><span class="glyphicon glyphicon-warning-sign glyphicon-warning"></span> <?php esc_html_e('You can only share the connection with blog users who use the same license as you.', 'blog2social'); ?></div>
-                            </div>
-                            <div class="col-md-12" id="b2s-no-assign-user" style="display: none;">
-                                <div class="alert alert-warning"> <span class="glyphicon glyphicon-warning-sign glyphicon-warning"></span> <?php esc_html_e('There are no other users to whom the connection can be assigned.', 'blog2social'); ?></div>
-                            </div>
-                            <div class="col-md-8" id="b2s-connection-assign-select"></div>
-                            <div class="col-md-4"><button class="btn btn-primary btn-sm" id="b2s-assign-network-user-auth"><?php esc_html_e('assign', 'blog2social'); ?></button></div>
-                            <div class="col-md-12 b2s-network-assign-option"><input type="checkbox" id="b2s-network-assign-option-best-times"><label for="b2s-network-assign-option-best-times"><?php esc_html_e('Apply best time settings', 'blog2social') ?></label></div>
-                            <div class="col-md-12 b2s-network-assign-option"><input type="checkbox" id="b2s-network-assign-option-posting-template"><label for="b2s-network-assign-option-posting-template"><?php esc_html_e('Apply post template settings', 'blog2social') ?></label></div>
-                            <div class="col-md-12 b2s-network-assign-list"></div>
-                        </div>
-                        <div class="row b2s-connection-owner" style="display: none;">
-                            <div class="col-sm-12">
-                                <div class="alert alert-info"> <span class="glyphicon glyphicon-warning-sign glyphicon-info"></span> <?php esc_html_e('This connection was assigned by') ?> </span><span id="b2s-connection-owner-name"></span></div>
-                            </div>
-                        </div>
-                    </div>
-                <?php } else { ?>
-                    <div class="alert alert-info">
-                        <?php esc_html_e('Upgrade to Blog2Social Business to easily bundle your connections into network collection and assign your social media connections to other blog users. You can update and delete the connections as well as select forums or boards. Other users will be able to use the social media connection you assigned to them to post and schedule to your social media profile, page or group.', 'blog2social'); ?>
-                        <a target="_blank" href="<?php echo esc_url(B2S_Tools::getSupportLink('affiliate')); ?>" class="b2s-bold b2s-text-underline"><?php esc_html_e('Upgrade to Blog2Social Business', 'blog2social'); ?></a>
-                    </div>
-                    <div class="b2s-btn-disabled">
-                        <div class="b2s-move-connection">
-                            <div class="row">
-                                <div class="col-md-12 b2s-text-bold">
-                                    <span><?php esc_html_e('Move the connection to another network collection.', 'blog2social'); ?></span>
-                                </div>
-                            </div>
-                            <div class="row b2s-margin-top-8" id="b2s-move-connection-input">
-                                <div class="col-md-8">
-                                    <select class="form-control b2s-select"><option><?php esc_html_e('My Profile', 'blog2social'); ?></option></select>
-                                </div>
-                                <div class="col-md-4"><button class="btn btn-primary btn-sm"><?php esc_html_e('move', 'blog2social'); ?></button></div>
-                            </div>
-                        </div>
-                        <div class="row b2s-connection-assign">
-                            <br>
-                            <hr>
-                            <div class="col-md-12 b2s-margin-bottom-8 b2s-text-bold">
-                                <span><?php esc_html_e('Assign the connection to other blog users', 'blog2social'); ?></span>
-                            </div>
-                            <div class="col-md-8"><select class="form-control b2s-select"><option><?php echo esc_html($displayName); ?></option></select></div>
-                            <div class="col-md-4"><button class="btn btn-primary btn-sm"><?php esc_html_e('assign', 'blog2social'); ?></button></div>
-                        </div>
-                    </div>
-                <?php } ?>
-            </div>
-            <div class="modal-footer b2s-manage-auth-team-modal-footer"></div>
-        </div>
-    </div>
-</div>
-
 <div class="modal fade" id="b2s-edit-template" tabindex="-1" role="dialog" aria-labelledby="b2s-edit-template" aria-hidden="true" data-backdrop="false">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -346,7 +212,7 @@ $networkData = $networkItem->getData();
                 <img class="pull-left hidden-xs b2s-img-network b2s-edit-template-network-img" id="b2s-edit-template-network-img-2" alt="Twitter" src="<?php echo plugins_url('/assets/images/portale/2_flat.png', B2S_PLUGIN_FILE); ?>" style="display: none;">
                 <img class="pull-left hidden-xs b2s-img-network b2s-edit-template-network-img" id="b2s-edit-template-network-img-3" alt="LinkedIn" src="<?php echo plugins_url('/assets/images/portale/3_flat.png', B2S_PLUGIN_FILE); ?>" style="display: none;">
                 <img class="pull-left hidden-xs b2s-img-network b2s-edit-template-network-img" id="b2s-edit-template-network-img-12" alt="Instagram" src="<?php echo plugins_url('/assets/images/portale/12_flat.png', B2S_PLUGIN_FILE); ?>" style="display: none;">
-                <h4 class="modal-title b2s-edit-template-title"><?php esc_html_e('Edit Post Template', 'blog2social') ?></h4> <?php echo ((B2S_PLUGIN_USER_VERSION == 0) ? '<span class="label label-success">'.esc_html__('SMART', 'blog2social').'</span>' : '') ?>
+                <h4 class="modal-title b2s-edit-template-title"><?php esc_html_e('Edit Post Template', 'blog2social') ?></h4> <?php echo ((B2S_PLUGIN_USER_VERSION == 0) ? '<span class="label label-success">' . esc_html__('SMART', 'blog2social') . '</span>' : '') ?>
             </div>
             <div class="row b2s-loading-area width-100">
                 <br>
@@ -370,10 +236,10 @@ $networkData = $networkItem->getData();
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="b2s-modal-close close" data-modal-name="#b2sInfoNoCache" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title"><?php esc_html_e('Instant Caching for Facebook Link Posts', 'blog2social') ?></h4>
+                <h4 class="modal-title"><?php esc_html_e('Instant Caching for Link Posts', 'blog2social') ?></h4>
             </div>
             <div class="modal-body">
-                <?php esc_html_e('Please enable this feature, if you are using varnish caching (HTTP accelerator to relieve your website). Blog2Social will add a "no-cache=1" parameter to the post URL of your Facebook link posts to ensure that Facebook always pulls the current meta data of your blog post.', 'blog2social') ?>
+                <?php esc_html_e('Please enable this feature, if you are using varnish caching (HTTP accelerator to relieve your website). Blog2Social will add a "no-cache=1" parameter to the post URL of your link posts to ensure that the network always pulls the current meta data of your blog post.', 'blog2social') ?>
             </div>
         </div>
     </div>
@@ -492,8 +358,8 @@ $networkData = $networkItem->getData();
                         <select class="form-control" id="b2s-auth-network-6-location">
                             <?php
                             $pinterestCountryList = B2S_Tools::getCountryListByNetwork(6);
-                            foreach ($pinterestCountryList as $key => $name){
-                                echo '<option value="'.$key.'"'.(($key == '') ? ' selected="selected"' : '').'>'.$name['name'].'</option>';
+                            foreach ($pinterestCountryList as $key => $name) {
+                                echo '<option value="' . $key . '"' . (($key == '') ? ' selected="selected"' : '') . '>' . $name['name'] . '</option>';
                             }
                             ?>
                         </select>
@@ -515,6 +381,163 @@ $networkData = $networkItem->getData();
                 <input type="hidden" id="b2s-auth-network-6-auth-id">
                 <input type="hidden" id="b2s-auth-network-6-mandant-id">
             </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="b2s-edit-network-auth-settings" tabindex="-1" role="dialog" aria-labelledby="b2s-edit-network-auth-settings" aria-hidden="true" data-backdrop="false">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="b2s-modal-close close" data-modal-name="#b2s-edit-network-auth-settings" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title b2s-edit-network-auth-settings-title"><?php esc_html_e('Advanced Network Settings', 'blog2social') ?></h4>
+            </div>
+            <div class="row b2s-loading-area width-100">
+                <br>
+                <div class="b2s-loader-impulse b2s-loader-impulse-md"></div>
+                <div class="clearfix"></div>
+                <?php esc_html_e('Loading...', 'blog2social') ?>
+            </div>
+            <div class="modal-body">
+                <div class="b2s-network-auth-settings-content">
+                    <?php if (B2S_PLUGIN_USER_VERSION >= 3) { ?>
+                        <div class="row">
+                            <div class="col-md-12 b2s-text-bold"><h4><?php esc_html_e('URL Parameters', 'blog2social') ?></h4></div>
+                            <div class="col-md-12"><div class="alert alert-danger b2s-url-parameter-error" data-error-reason="save" style="display:none;"><span class="glyphicon glyphicon-remove glyphicon-danger"></span> <?php esc_html_e('The parameters could not be saved. Please try again.', 'blog2social') ?></div></div>
+                            <div class="col-md-12"><div class="alert alert-danger b2s-url-parameter-error" data-error-reason="default" style="display:none;"><span class="glyphicon glyphicon-remove glyphicon-danger"></span> <?php esc_html_e('An error occured. Please contact our support.', 'blog2social') ?></div></div>
+                            <div class="col-md-12 del-padding-left b2s-url-parameter-content"></div>
+                        </div>
+                        <hr>
+                        <div class="b2s-move-connection">
+                            <div class="row">
+                                <div class="col-md-12 b2s-text-bold">
+                                    <h4><?php esc_html_e('Network collection', 'blog2social'); ?></h4>
+                                </div>
+                                <div class="col-md-12 b2s-text-bold">
+                                    <span><?php esc_html_e('Move the connection to another network collection.', 'blog2social'); ?></span>
+                                </div>
+                            </div>
+                            <div class="row b2s-move-connection-error" style="display: none;">
+                                <div class="col-md-12">
+                                    <div class="alert alert-danger"><span class="glyphicon glyphicon-remove glyphicon-danger"></span> <?php esc_html_e("An error occured. Please contact our support.", 'blog2social'); ?></div>
+                                </div>
+                            </div>
+                            <div class="row b2s-margin-top-8" id="b2s-move-connection-input">
+                                <div class="col-md-8">
+                                    <select class="form-control b2s-select" id="b2s-move-connection-select"></select>
+                                </div>
+                                <div class="col-md-4"><button class="btn btn-primary btn-sm" id="b2s-move-user-auth-to-profile"><?php esc_html_e('move', 'blog2social'); ?></button></div>
+                                <input type="hidden" value="" id="b2sUserAuthId">
+                                <input type="hidden" value="" id="b2sOldMandantId">
+                                <input type="hidden" value="" id="b2sNetworkId">
+                                <input type="hidden" value="" id="b2sNetworkType">
+                            </div>
+                            <div class="row b2s-margin-top-8" id="b2s-move-connection-error" style="display: none;">
+                                <div class="col-md-12">
+                                    <div class="alert alert-warning"><span class="glyphicon glyphicon-warning-sign glyphicon-warning"></span> <?php esc_html_e('You need at least one network collection', 'blog2social'); ?></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="b2s-assignment-area" style="display:none;">
+                            <br>
+                            <hr>
+                            <div class="row">
+                                <div class="col-md-12 b2s-text-bold">
+                                    <h4><?php esc_html_e('Team Management', 'blog2social'); ?></h4>
+                                </div>
+                                <div class="col-md-12 b2s-margin-bottom-8 b2s-text-bold">
+                                    <span><?php esc_html_e('Assign the connection to other blog users', 'blog2social'); ?></span>
+                                </div>
+                            </div>
+                            <div class="row b2s-connection-assign" style="display: none;">
+                                <div class="col-md-12 b2s-assign-error" data-error-reason="default" style="display: none;">
+                                    <div class="alert alert-danger"><span class="glyphicon glyphicon-remove glyphicon-danger"></span> <?php esc_html_e("An error occured. Please contact our support.", 'blog2social'); ?></div>
+                                </div>
+                                <div class="col-md-12 b2s-assign-error" data-error-reason="internal_server_error" style="display: none;">
+                                    <div class="alert alert-danger"><span class="glyphicon glyphicon-remove glyphicon-danger"></span> <?php esc_html_e("An error occured. Please contact our support.", 'blog2social'); ?></div>
+                                </div>
+                                <div class="col-md-12 b2s-assign-error" data-error-reason="invalid_data" style="display: none;">
+                                    <div class="alert alert-danger"><span class="glyphicon glyphicon-remove glyphicon-danger"></span> <?php esc_html_e("An error occured. Please contact our support.", 'blog2social'); ?></div>
+                                </div>
+                                <div class="col-md-12 b2s-assign-error" data-error-reason="token_no_business" style="display: none;">
+                                    <div class="alert alert-danger"><span class="glyphicon glyphicon-remove glyphicon-danger"></span> <?php esc_html_e("You don't have a Business License", 'blog2social'); ?></div>
+                                </div>
+                                <div class="col-md-12 b2s-assign-error" data-error-reason="assign_token_no_business" style="display: none;">
+                                    <div class="alert alert-danger"><span class="glyphicon glyphicon-remove glyphicon-danger"></span> <?php esc_html_e("This user don't have a Business License, or it is not the same", 'blog2social'); ?></div>
+                                </div>
+                                <div class="col-md-12 b2s-assign-error" data-error-reason="network_auth_exists" style="display: none;">
+                                    <div class="alert alert-danger"><span class="glyphicon glyphicon-remove glyphicon-danger"></span> <?php esc_html_e("The connection has already been assigned to this user.", 'blog2social'); ?></div>
+                                </div>
+                                <div class="col-md-12 b2s-assign-error" data-error-reason="network_auth_not_exists" style="display: none;">
+                                    <div class="alert alert-danger"><span class="glyphicon glyphicon-remove glyphicon-danger"></span> <?php esc_html_e("The connection dose not exist", 'blog2social'); ?></div>
+                                </div>
+                                <div class="col-md-12 b2s-assign-error" data-error-reason="network_auth_assign_exists" style="display: none;">
+                                    <div class="alert alert-danger"><span class="glyphicon glyphicon-remove glyphicon-danger"></span> <?php esc_html_e("This connection has already been assigned to this user.", 'blog2social'); ?></div>
+                                </div>
+                                <div class="col-md-12" id="b2s-assign-info">
+                                    <div class="alert alert-warning"><span class="glyphicon glyphicon-warning-sign glyphicon-warning"></span> <?php esc_html_e('You can only share the connection with blog users who use the same license as you.', 'blog2social'); ?></div>
+                                </div>
+                                <div class="col-md-12" id="b2s-no-assign-user" style="display: none;">
+                                    <div class="alert alert-warning"><span class="glyphicon glyphicon-warning-sign glyphicon-warning"></span> <?php esc_html_e('There are no other users to whom the connection can be assigned.', 'blog2social'); ?></div>
+                                </div>
+                                <div class="col-md-8" id="b2s-connection-assign-select"></div>
+                                <div class="col-md-4"><button class="btn btn-primary btn-sm" id="b2s-assign-network-user-auth"><?php esc_html_e('assign', 'blog2social'); ?></button></div>
+                                <div class="col-md-12 b2s-network-assign-option"><input type="checkbox" id="b2s-network-assign-option-best-times"><label for="b2s-network-assign-option-best-times"> <?php esc_html_e('Apply best time settings', 'blog2social') ?></label></div>
+                                <div class="col-md-12 b2s-network-assign-option"><input type="checkbox" id="b2s-network-assign-option-posting-template"><label for="b2s-network-assign-option-posting-template"> <?php esc_html_e('Apply post template settings', 'blog2social') ?></label></div>
+                                <div class="col-md-12 b2s-network-assign-option"><input type="checkbox" id="b2s-network-assign-option-url-parameter"><label for="b2s-network-assign-option-url-parameter"> <?php esc_html_e('Apply URL Parameters', 'blog2social') ?></label></div>
+                                <div class="col-md-12 b2s-network-assign-list"></div>
+                            </div>
+                            <div class="row b2s-connection-owner" style="display: none;">
+                                <div class="col-sm-12">
+                                    <div class="alert alert-info"><span class="glyphicon glyphicon-warning-sign glyphicon-info"></span> <?php esc_html_e('This connection was assigned by') ?> </span><span id="b2s-connection-owner-name"></span></div>
+                                </div>
+                            </div>
+                        </div>
+                    <?php } else { ?>
+                        <div class="alert alert-info">
+                            <?php esc_html_e('Upgrade to Blog2Social Business to easily bundle your connections into network collection and assign your social media connections to other blog users. You can update and delete the connections as well as select forums or boards. Other users will be able to use the social media connection you assigned to them to post and schedule to your social media profile, page or group.', 'blog2social'); ?>
+                            <a target="_blank" href="<?php echo esc_url(B2S_Tools::getSupportLink('affiliate')); ?>" class="b2s-bold b2s-text-underline"><?php esc_html_e('Upgrade to Blog2Social Business', 'blog2social'); ?></a>
+                        </div>
+                        <div class="row b2s-btn-disabled">
+                            <div class="col-md-12 b2s-text-bold"><h4><?php esc_html_e('URL Parameters', 'blog2social') ?></h4></div>
+                            <div class="col-md-12 b2s-text-bold"><span><?php echo sprintf(__('Define parameters that will be added to link posts on this network e.g. to create tracking links with UTM paramters. <a target="_blank" href="%s">More information</a>', 'blog2social'), esc_url(B2S_Tools::getSupportLink('url_parameter'))) ?></span></div>
+                            <div class="col-md-12 del-padding-left b2s-url-parameter-content"></div>
+                        </div>
+                        <hr>
+                        <div class="b2s-btn-disabled">
+                            <div class="b2s-move-connection">
+                                <div class="row">
+                                    <div class="col-md-12 b2s-text-bold">
+                                        <h4><?php esc_html_e('Network collection', 'blog2social'); ?></h4>
+                                    </div>
+                                    <div class="col-md-12 b2s-text-bold">
+                                        <span><?php esc_html_e('Move the connection to another network collection.', 'blog2social'); ?></span>
+                                    </div>
+                                </div>
+                                <div class="row b2s-margin-top-8" id="b2s-move-connection-input">
+                                    <div class="col-md-8">
+                                        <select class="form-control b2s-select"><option><?php esc_html_e('My Profile', 'blog2social'); ?></option></select>
+                                    </div>
+                                    <div class="col-md-4"><button class="btn btn-primary btn-sm"><?php esc_html_e('move', 'blog2social'); ?></button></div>
+                                </div>
+                            </div>
+                            <div class="row b2s-connection-assign">
+                                <br>
+                                <hr>
+                                <div class="col-md-12 b2s-text-bold">
+                                    <h4><?php esc_html_e('Team Management', 'blog2social'); ?></h4>
+                                </div>
+                                <div class="col-md-12 b2s-margin-bottom-8 b2s-text-bold">
+                                    <span><?php esc_html_e('Assign the connection to other blog users', 'blog2social'); ?></span>
+                                </div>
+                                <div class="col-md-8"><select class="form-control b2s-select"><option><?php echo esc_html($displayName); ?></option></select></div>
+                                <div class="col-md-4"><button class="btn btn-primary btn-sm"><?php esc_html_e('assign', 'blog2social'); ?></button></div>
+                            </div>
+                        </div>
+                    <?php } ?>
+                </div>
+            </div>
+            <div class="modal-footer b2s-edit-network-auth-settings-footer"></div>
         </div>
     </div>
 </div>

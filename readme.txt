@@ -4,8 +4,8 @@ Requires PHP: 5.5.3
 Tags: auto post, auto publish, social media scheduling, social media calendar, social media automation, social media share, auto-publish, scheduling, social media post, social url share, social network share, share tweet, share links, share this, sharethis, social tools, admin, api, auto share to, autopost, auto-Posting, auto-schedule, auto-schedule social media posts, automatic social sharing plugin, blog marketing, blog2social, blogger, buffer, crossposting, cross-promotion, cross-promoting, bloglovin, bloglovin auto post, facebook, facebook auto post, facebook pages, google auto post, google plus, google plus pages, instagram, instagram auto post, jetpack, jetpack sharing, linkedin, linkedin auto post, medium, medium auto post, multiposting, path, pinterest, re-post, scheduling, scheduling plugin, social media, social media auto publish, social media automation, social media button, social media manager, social media plugin, social media post, social media publishing, social media share, social media scheduling tool, social media sharing, social media tool, social network auto publish, social network icon, social network widget, socialmedia, timing, torial, torial auto post, tumblr, twitter, twitter auto post, xing, xing auto post, xing groups, xing gruppen, xing personal profiles, xing company profiles, xing business pages, xing pages, xing seiten, auto post scheduler, repost, social media management, facebook fan page auto post, facebook profile auto post, social auto post, social autoposting, flickr, flickr auto posting, linkedin, linkedin auto posting, linkedin profile, facebook group, facebook gruppen, reddit, reddit auto posting, reddit auto post, social media calendar, editorial calendar, calendar plugin, Social Media Automatisierung, Social Media Management, Kalender, Planungs Kalender, Social Media Kalender, Content Marketing
 Donate link: https://paypal.me/adenion
 Requires at least: 4.7.0
-Tested up to: 5.3.2
-Stable tag: 6.0.0
+Tested up to: 5.3
+Stable tag: 6.1.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,12 +13,12 @@ Autopost, schedule and share blog posts and contents on social media, pages & gr
 
 == Description ==
 **Social Media Auto-Posting and Scheduling Plugin for WordPress Sites and Blogs.** 
-Autopost, cross-promote, schedule and automatically share your blog posts to social networks such as **Facebook, Twitter, Google My Business, LinkedIn, XING, Instagram, Pinterest, Flickr, Reddit, VK.com, Medium, Tumblr, Torial, Diigo and Bloglovin.**
+Autopost, cross-promote, schedule and automatically share your blog posts to social networks such as **Facebook, Twitter, Google My Business, LinkedIn, XING, Instagram, Pinterest, Imgur, Flickr, Reddit, VK.com, Medium, Tumblr, Torial, Diigo and Bloglovin.**
 Blog2Social automatically creates social media posts for your content and auto-posts at the best times for each network. Save time and pain of manually sharing and promoting your site on social media.
 
 _Compatible with WooCommerce, Gutenberg Editor, Hummingbird & Bitly._
 
-* Version 6.0: New Image Posts, Imgur, Animated Gifs and Emojis
+* Version 6.1: Revised Autoposter, URL Parameters and Rebrandly
 
 Download Blog2Social today to make your social media marketing for your WordPress site or blog easier than ever. Blog2Social is a freemium plugin, with a free comprehensive basic version and premium plans offering more advanced features. To ensure compliance with the high quality standards of the new networks’ API rules and community guidelines, some functions of the auto-poster are premium features and not part of the free version. 
 The Blog2Social free version offers you a wide range of features. ([See what’s included in the free version](https://wordpress.org/plugins/blog2social/#faq "Blog2Social Free Features")). 
@@ -62,7 +62,7 @@ All these features are included in Blog2Social free. If you want to take your so
 Try Blog2Social Premium with [free 30-day-trial](https://www.blog2social.com/en/plugin/wordpress/premium-trial/ "Try Blog2Social Premium for free") (without any obligations, no automatic subscription). 
 
 
-8 REASONS FOR CHOOSING BLOG2SOCIAL PREMIUM
+9 REASONS FOR CHOOSING BLOG2SOCIAL PREMIUM
 
 **#1 Easy Social Media Scheduling** –  Auto-Post and Auto-Schedule your posts with a pre-defined best time schedule for each social network or define your own best times.
 
@@ -99,9 +99,14 @@ Save valuable time by managing your complete **social media content right from y
 Blog2Social automatically adds Open Graph and Twitter Card tags to your blog posts to **optimize the shareability of your blog post on social networks.** Edit these tags to your liking to adjust how your link preview looks on social media networks.
 
 
-**#8 There is much more to discover** – Try Blog2Social to check out all the features
+**#8 Tracking with URL parameters** – Monitor and measure your marketing success in Google Analytics
 
-Use the **integrated Bitly shortener** to track the performance of your links. **Re-share** old posts or post & schedule **Retweets for Twitter.** Discover many more features:
+Add **UTM parameters** to URLs to enable **tracking of your social media campaigns via Google Analytics**.  You can also add **other URL parameters**, for example, for Adobe Analytics or IBM Cognos Analytics.
+
+
+**#9 There is much more to discover** – Try Blog2Social to check out all the features
+
+Use the **Bitly or Rebrandly shortener** to track the performance of your links. **Re-share** old posts or post & schedule **Retweets for Twitter.** Discover many more features:
 **Download Blog2Social and [start your free 30-day-Premium-trial](https://www.blog2social.com/en/plugin/wordpress/premium-trial/ "Start your free Blog2Social Premium Trial")** 
 
 
@@ -177,14 +182,15 @@ You don’t need to cancel anything. There is no automatic subscription. The tri
 
 = What are the benefits of a Premium subscription plan? =
 
-Blog2Social premium takes your social media marketing to the next level. Benefit from more features for a smarter and faster social media scheduling and automation such as:
+Blog2Social premium takes your social media marketing to the next level. Benefit from more features for smarter and faster social media scheduling and automation such as:
 
 * Schedule, share and re-share your posts automatically with the Best Time Manager, select recurring intervals and set your own scheduling schemes.
 * Auto-Posting: Set your social media marketing on auto-pilot and share your posts fully automated.
 * Tailor and optimize your social media post: Select individual post formats (link or image post) and images for each post by using any image from your library.
 * Customize post templates to save your individual layout setting as default and share your social media posts faster with individually tailored posts on each social network.
-* Connect more accounts per network, add more users 
-* Business networks: Get more options for LinkedIn, XING, VK, and Google My Business 
+* Connect more accounts per network, add more users. 
+* Business networks: Get more options for LinkedIn, XING, VK, and Google My Business. 
+* Add URL parameters to track your marketing efforts. 
 * Get priority support per email and by phone.
 * ...and many more Premium features: [See all the Premium features on our pricing page](https://www.blog2social.com/en/pricing/ "All Blog2Social Premium features") 
 
@@ -207,6 +213,8 @@ To get started with the basics of Blog2Social and maybe find some useful tips an
 7. Keep track of your shared posts and scheduling plan with the Social Media Calendar.
 
 == Changelog ==
+= 6.1.0 = 
+Usability Optimization, Rebrandly integration, url parameter settings
 = 6.0.0 = 
 New Image Posts, Imgur, Animated Gifs and Emojis
 = 5.9.0 = 
@@ -255,52 +263,10 @@ Usability Optimization
 Usability Optimization
 = 5.0.0 =
 Content Curation with links, WooCommerce compatibility, gutenberg editor compatibility
-= 4.9.2 =
-Usability Optimization
-= 4.9.1 =
-Usability Optimization, adapting to the facebook sharing process
-= 4.9.0 =
-Usability Optimization, shortener bitly, new network google my business
-= 4.8.3 =
-Bugfix: compatible with custom backend templates and modal scripts
-= 4.8.2 =
-Bugfix: twitter scheduling prozess
-= 4.8.1 =
-Bugfix: facebook individualize image and content in scheduling prozess
-= 4.8.0 =
-Usability Optimization, twitter retweet, more individualize image and content by scheduling 
-= 4.7.0 =
-Usability Optimization
-= 4.6.0 =
-Usability Optimization, facebook member groups, new network vkontakte, more flexible scheduling
-= 4.5.1 =
-Usability Optimization, varnish caching compatible
-= 4.5.0 =
-Usability Optimization, new calendar features, more easier and flexible schedueling
-= 4.4.0 =
-Usability Optimization, auto post imported content, Instagram image post format
-= 4.3.3 =
-Bugfix: Calendar date time function
-= 4.3.2 =
-Bugfix: Loading process
-= 4.3.1 =
-Bugfix: Social meta tags
-= 4.3.0 =
-Add Social Meta tags settings for linkpost. Scheduling calendar.
-= 4.2.2 =
-Bugfix: image upload
-= 4.2.1 =
-General Usabilitiy and Performance Optimization.
-= 4.2.0 =
-General Usabilitiy and Performance Optimization.
-= 4.1.1 =
-Usabilitiy and Performance Optimization. Bugfix: Heartbeat
-= 4.1.0 =
-Usabilitiy and Performance Optimization. Select link format or image format individual per posts
-= 4.0.0 =
-Usabilitiy and Performance Optimization. NEW: Select individual images per post. Select link format or image format for your posts. Select your own time zone for scheduling posts. Emoji support.
 
 == Upgrade Notice ==
+= 6.1.0 = 
+Usability Optimization, Rebrandly integration, url parameter settings
 = 6.0.0 = 
 New Image Posts, Imgur, Animated Gifs and Emojis
 = 5.9.0 = 
@@ -349,47 +315,3 @@ Usability Optimization
 Usability Optimization
 = 5.0.0 =
 Content Curation with links, WooCommerce compatibility, gutenberg editor compatibility
-= 4.9.2 =
-Usability Optimization
-= 4.9.1 =
-Usability Optimization, adapting to the facebook sharing process
-= 4.9.0 =
-Usability Optimization, shortener bitly, new network google my business
-= 4.8.3 =
-Bugfix: compatible with custom backend templates and modal scripts
-= 4.8.2 =
-Bugfix: twitter scheduling prozess
-= 4.8.1 =
-Bugfix: facebook individualize image and content in scheduling prozess
-= 4.8.0 =
-Usability Optimization, twitter retweet, more individualize image and content by scheduling
-= 4.7.0 =
-Usability Optimization
-= 4.6.0 =
-Usability Optimization, facebook member groups, new network vkontakte, more flexible schedueling
-= 4.5.1 =
-Usability Optimization, varnish caching compatible
-= 4.5.0 =
-Usability Optimization, new calendar features, more easier and flexible schedueling
-= 4.4.0 =
-Usability Optimization, auto post imported content, Instagram image post format
-= 4.3.3 =
-Bugfix: Calendar date time function
-= 4.3.2 =
-Bugfix: Loading process
-= 4.3.1 =
-Bugfix: Social meta tags
-= 4.3.0 =
-Add Social Meta tags settings for linkpost. Scheduling calendar.
-= 4.2.2 =
-Bugfix: image upload
-= 4.2.1 =
-General Usabilitiy and Performance Optimization.
-= 4.2.0 =
-General Usabilitiy and Performance Optimization.
-= 4.1.1 =
-Usabilitiy and Performance Optimization. Bugfix: Heartbeat
-= 4.1.0 =
-Usabilitiy and Performance Optimization. Select link format or image format individual per posts
-= 4.0.0 =
-Usabilitiy and Performance Optimization. NEW: Select individual images per post. Select link format or image format for your posts. Select your own time zone for scheduling posts. Emoji support.

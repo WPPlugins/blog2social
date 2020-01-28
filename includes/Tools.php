@@ -216,7 +216,16 @@ class B2S_Tools {
         }    
         if($type == 'xing_business'){
             return ($lang == 'en') ? 'https://www.blog2social.com/en/faq/index.php?action=artikel&cat=2&id=146&artlang=en' : 'https://www.blog2social.com/de/faq/index.php?action=artikel&cat=11&id=122&artlang=de';
-        }    
+        }
+        if($type == 'auto_post_manuell'){
+            return ($lang == 'en') ? 'https://www.blog2social.com/en/faq/index.php?action=artikel&cat=3&id=72&artlang=en' : 'https://www.blog2social.com/de/faq/content/3/79/de/wie-kann-ich-meine-blogbeitraege-automatisiert-und-zeitgesteuert-auf-social-media-planen-social-media-auto_poster.html';
+        }
+        if($type == 'auto_post_import'){
+            return ($lang == 'en') ? 'https://www.blog2social.com/en/faq/index.php?action=artikel&lang=en&cat=3&id=116&artlang=en' : 'https://www.blog2social.com/de/faq/index.php?action=artikel&cat=3&id=116&artlang=de';
+        }
+        if($type == 'url_parameter'){
+            return ($lang == 'en') ? 'https://www.blog2social.com/en/faq/index.php?action=artikel&lang=en&cat=3&id=116&artlang=en' : 'https://www.blog2social.com/de/faq/index.php?action=artikel&cat=3&id=116&artlang=de';
+        }
     }
 
     public static function getAffiliateId() {
@@ -257,12 +266,16 @@ class B2S_Tools {
         $userResult = $getUser->get_results();
         $options = '<option value="0"></option>';
         if (!empty($userResult) && is_array($userResult)) {
+            $b2sVersionType = unserialize(B2S_PLUGIN_VERSION_TYPE);
             foreach ($userResult as $k => $user) {
                 if (isset($user->data->ID) && isset($user->data->display_name) && isset($user->data->user_email)) {
                     $userDetails = get_option('B2S_PLUGIN_USER_VERSION_' . $user->data->ID);
                     $ver = "";
                     if (isset($userDetails['B2S_PLUGIN_USER_VERSION']) && (int) $userDetails['B2S_PLUGIN_USER_VERSION'] > 0) {
-                        $ver = " (Blog2Social " . esc_html__('License', 'blog2social') . ": " . unserialize(B2S_PLUGIN_VERSION_TYPE)[$userDetails['B2S_PLUGIN_USER_VERSION']] . ")";
+                        $userVersion = $userDetails['B2S_PLUGIN_USER_VERSION'];
+                        if(is_array($b2sVersionType) && isset($b2sVersionType[$userVersion]) && !empty($b2sVersionType[$userVersion])){
+                            $ver = " (Blog2Social " . esc_html__('License', 'blog2social') . ": " . $b2sVersionType[$userVersion] . ")";
+                        }
                     }
                     $options .= '<option value="' . $user->data->ID . '" ' . (($user->data->ID == $selectId) ? "selected" : "") . '>' . esc_attr($user->data->display_name) . " (" . esc_attr($user->data->user_email) . ")" . $ver . '</option>';
                 }

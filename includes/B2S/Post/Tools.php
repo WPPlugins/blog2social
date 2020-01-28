@@ -29,7 +29,7 @@ class B2S_Post_Tools {
             $row = $wpdb->get_row($sql);
             if (isset($row->id) && (int) $row->id == $v) {
                 if ((int) $row->post_for_approve == 1) {
-                    $wpdb->update('b2s_posts', array('hide' => 1), array('id' => $v));
+                    $wpdb->update($wpdb->prefix.'b2s_posts', array('hide' => 1), array('id' => $v));
                 } else {
                     //TOS Crossposting delete entry
                     if ($row->network_id != null && $row->network_type != null && (int) $row->sched_details_id > 0) {

@@ -57,7 +57,7 @@ class B2S_Loader {
             12 => array(0 => array('short_text' => array('active' => 0, 'range_min' => 240, 'range_max' => 400, 'excerpt_range_min' => 240, 'excerpt_range_max' => 400, 'limit' => 2000), 'content' => '{CONTENT}', 'format' => 1)),
             19 => array(0 => array('short_text' => array('active' => 0, 'range_min' => 239, 'range_max' => 320, 'excerpt_range_min' => 239, 'excerpt_range_max' => 320, 'limit' => 420), 'content' => '{CONTENT}', 'format' => 0),
                 1 => array('short_text' => array('active' => 0, 'range_min' => 239, 'range_max' => 320, 'excerpt_range_min' => 239, 'excerpt_range_max' => 320, 'limit' => 420), 'content' => '{CONTENT}', 'format' => 1),
-                2 => array('short_text' => array('active' => 0, 'range_min' => 239, 'range_max' => 320, 'excerpt_range_min' => 239, 'excerpt_range_max' => 320, 'limit' => 420), 'content' => '{CONTENT}', 'format' => 1))
+                2 => array('short_text' => array('active' => 0, 'range_min' => 239, 'range_max' => 320, 'excerpt_range_min' => 239, 'excerpt_range_max' => 320, 'limit' => 10000), 'content' => '{CONTENT}', 'format' => 1))
         )));
         define('B2S_PLUGIN_SYSTEMREQUIREMENT_WORDPRESSVERSION', '4.7.0');
         define('B2S_PLUGIN_SYSTEMREQUIREMENT_PHPVERSION', '5.5.3');
@@ -73,7 +73,8 @@ class B2S_Loader {
         define('B2S_PLUGIN_PAGE_SLUG', serialize(array('blog2social', 'blog2social-post', 'blog2social-calendar', 'blog2social-curation', 'blog2social-network', 'blog2social-settings', 'prg-post', 'blog2social-support', 'blog2social-premium', 'blog2social-sched', 'blog2social-approve', 'blog2social-publish', 'blog2social-notice', 'blog2social-ship', 'blog2social-curation-draft', 'blog2social-draft-post', 'prg-login', 'prg-ship')));
         define('B2S_PLUGIN_NETWORK_NOT_ALLOW_GIF', json_encode(array(16, 18)));
         define('B2S_PLUGIN_NETWORK_ANIMATE_GIF', json_encode(array(1 => array(0 => false, 1 => true), 2 => array(0 => false, 1 => true), 3 => array(0 => true, 1 => true), 4 => array(0 => true), 6 => array(0 => true), 7 => array(0 => false), 11 => array(0 => true), 12 => array(0 => false, 1 => false), 14 => array(0 => true), 15 => array(0 => false), 17 => array(0 => false), 19 => array(0 => true, 1 => true), 21 => array(0 => true))));
-        define('B2S_PLUGIN_NETWORK_META_TAGS', json_encode(array('og' => array(1, 3, 15, 19), 'twitter' => array(2))));
+        define('B2S_PLUGIN_NETWORK_META_TAGS', json_encode(array('og' => array(1, 3, 15, 19, 17), 'twitter' => array(2))));
+        define('B2S_PLUGIN_SHORTENER', serialize(array(0 => esc_html__('Bitly', 'blog2social'), 1 => esc_html__('Rebrandly', 'blog2social'))));
 
         add_filter('heartbeat_received', array(B2S_Heartbeat::getInstance(), 'init'), 10, 2);
         add_action('wp_logout', array($this, 'releaseLocks'));
@@ -287,14 +288,19 @@ class B2S_Loader {
                                     $sched_date = date('Y-m-d H:i:s', strtotime($time, strtotime($current_user_datetime)));
                                     $sched_date_utc = date('Y-m-d H:i:s', strtotime($time, strtotime($current_utc_datetime)));
 
-                                    $optionNoCache = $options->_getOption('link_no_cache');
+                                    $linkNoCache = $options->_getOption("link_no_cache");
+                                    if($linkNoCache == false || !is_array($linkNoCache)) {
+                                        $fb_linkNoCache = (((int) $linkNoCache > 0) ? 1 : 0);
+                                        $linkNoCache = array(1 => $fb_linkNoCache, 3 => 1);
+                                        $options->_setOption("link_no_cache", $linkNoCache);
+                                    }
                                     $optionUserHashTag = $options->_getOption('user_allow_hashtag');
                                     $allowHashTag = ($optionUserHashTag === false || $optionUserHashTag == 1) ? true : false;
 
                                     $defaultPostData = array('default_titel' => $title,
                                         'image_url' => ($image_url !== false) ? trim(urldecode($image_url)) : '',
                                         'lang' => trim(strtolower(substr(B2S_LANGUAGE, 0, 2))),
-                                        'no_cache' => (($optionNoCache === false || $optionNoCache == 0) ? 0 : 1), //default inactive , 1=active 0=not
+                                        'no_cache' => 0, //default inactive , 1=active 0=not
                                         'board' => '', 'group' => '', 'url' => $url, 'user_timezone' => $userTimeZoneOffset);
 
                                     $defaultBlogPostData = array('post_id' => (int) $post->ID, 'blog_user_id' => (int) $post->post_author, 'user_timezone' => $userTimeZoneOffset, 'sched_type' => $sched_type, 'sched_date' => $sched_date, 'sched_date_utc' => $sched_date_utc);
@@ -309,6 +315,11 @@ class B2S_Loader {
                                         //TOS GMB Limit 10 per Day
                                         if ((int) $networkDetails[0]->network_id == 18 && $count > 10) {
                                             continue;
+                                        }
+                                        if ((int) $networkDetails[0]->network_id == 1 || (int) $networkDetails[0]->network_id == 3) {
+                                            if(is_array($linkNoCache) && isset($linkNoCache[$networkDetails[0]->network_id]) && (int) $linkNoCache[$networkDetails[0]->network_id] > 0) {
+                                                $defaultPostData['no_cache'] = $linkNoCache[$networkDetails[0]->network_id];
+                                            }
                                         }
                                         if (is_array($networkDetails) && isset($networkDetails[0]->network_id) && isset($networkDetails[0]->network_type) && isset($networkDetails[0]->network_display_name)) {
                                             //TOS Twitter 032018 - none multiple Accounts - User select once
@@ -385,8 +396,8 @@ class B2S_Loader {
             $post_types = get_post_types(array('public' => true));
             if (is_array($post_types) && !empty($post_types)) {
                 foreach ($post_types as $post_type) {
-                    add_meta_box('b2s-post-meta-box-auto', '<span style="padding: 10px 0 10px 25px; background: url(\'' . plugins_url('/assets/images/b2s_icon.png', B2S_PLUGIN_FILE) . '\') no-repeat left center;"></span>' . __('Auto-Post on Social Media', 'blog2social'), array($this, 'b2s_view_post_box'), $post_type, 'side', 'high');
-                    add_meta_box('b2s-post-box-calendar-header', '<span style="padding: 10px 0 10px 25px; background: url(\'' . plugins_url('/assets/images/b2s_icon.png', B2S_PLUGIN_FILE) . '\') no-repeat left center;"></span>' . __('Social Media Content Calendar', 'blog2social'), array($this, 'b2s_view_post_box_calendar'), $post_type, 'normal', 'high');
+                    add_meta_box('b2s-post-meta-box-auto', esc_html__('Blog2Social: Autoposter', 'blog2social'), array($this, 'b2s_view_post_box'), $post_type, 'side', 'high');
+                    add_meta_box('b2s-post-box-calendar-header', esc_html__('Blog2Social: Social Media Content Calendar', 'blog2social'), array($this, 'b2s_view_post_box_calendar'), $post_type, 'normal', 'high');
                 }
             }
         }
@@ -424,6 +435,23 @@ class B2S_Loader {
         if (!isset($_POST['wphb-clear-cache'])) {  // WP-Hummingbird  BTN clear cache - protection
             if (!isset($_POST['wp-preview']) || (isset($_POST['wp-preview']) && $_POST['wp-preview'] != 'dopreview')) {
                 if (isset($_POST['post_ID']) && (int) $_POST['post_ID'] > 0) {
+                    
+                    //delete scheds (don't delete, if network group changed)
+                    if(!isset($_POST['b2s-profile-selected']) || $_POST['b2s-profile-selected'] < 0 || !isset($_POST['b2s-post-meta-box-profil-dropdown']) || (int) $_POST['b2s-post-meta-box-profil-dropdown'] == (int) $_POST['b2s-profile-selected']) {
+                        global $wpdb;
+                        $getSchedData = $wpdb->prepare("SELECT b.id as b2sPostId,d.network_id as networkId,d.network_type as networkType,d.network_auth_id as networkAuthId,d.network_display_name as networkUserName FROM {$wpdb->prefix}b2s_posts b LEFT JOIN {$wpdb->prefix}b2s_posts_network_details d ON (d.id = b.network_details_id) WHERE b.post_id = %d AND b.sched_type = %d AND b.publish_date = %s AND b.hide = %d", (int) $_POST['post_ID'], 3, "0000-00-00 00:00:00", 0);
+                        $schedDataResult = $wpdb->get_results($getSchedData);
+                        $delete_scheds = array();
+                        foreach ($schedDataResult as $k => $value) {
+                            array_push($delete_scheds, $value->b2sPostId);
+                        }
+                        if (!empty($delete_scheds)) {
+                            require_once (B2S_PLUGIN_DIR . '/includes/B2S/Post/Tools.php');
+                            B2S_Post_Tools::deleteUserSchedPost($delete_scheds);
+                        }
+                    }
+                    
+                    
                     //Gutenberg WP V5.0 - B2S V5.1.0 optimization
                     if (!isset($_POST['post_title']) || !isset($_POST['content'])) {
                         $content = get_post((int) $_POST['post_ID']);
@@ -470,188 +498,225 @@ class B2S_Loader {
                         $meta->updateMeta((int) $_POST['post_ID']);
                     }
 
-                    if (isset($_POST['post_ID']) && isset($_POST['user_ID']) && (int) $_POST['post_ID'] > 0 && (int) $_POST['user_ID'] > 0 && !defined("B2S_SAVE_META_BOX_AUTO_SHARE") && !wp_is_post_autosave($_POST['post_ID']) && isset($_POST['b2s-meta-box-nonce']) && wp_verify_nonce($_POST['b2s-meta-box-nonce'], 'b2s-meta-box-nonce-post-area') && isset($_POST['post_status']) && isset($_POST['b2s-post-meta-box-time-dropdown'])) {
-                        if (strtolower($_POST['b2s-post-meta-box-time-dropdown']) == 'publish') {
-                            if ((strtolower($_POST['post_status']) == "publish" || strtolower($_POST['post_status']) == "future") && isset($_POST['b2s-post-meta-box-profil-dropdown'])) {
-                                $profilId = (int) $_POST['b2s-post-meta-box-profil-dropdown'];
-                                if (isset($_POST['b2s-post-meta-box-profil-data-' . $profilId]) && !empty($_POST['b2s-post-meta-box-profil-data-' . $profilId])) {
-                                    $networkData = json_decode(base64_decode($_POST['b2s-post-meta-box-profil-data-' . $profilId]));
-                                    if ($networkData !== false && is_array($networkData) && !empty($networkData)) {
-                                        $user_timezone = isset($_POST['b2s-user-timezone']) ? (int) $_POST['b2s-user-timezone'] : 0;
-                                        $current_utc_date = gmdate('Y-m-d H:i:s');
-                                        $current_user_date = date('Y-m-d H:i:s', strtotime(B2S_Util::getUTCForDate($current_utc_date, $user_timezone)));
+                    if (isset($_POST['post_ID']) && isset($_POST['user_ID']) && (int) $_POST['post_ID'] > 0 && (int) $_POST['user_ID'] > 0 && !defined("B2S_SAVE_META_BOX_AUTO_SHARE") && !wp_is_post_autosave($_POST['post_ID']) && isset($_POST['b2s-meta-box-nonce']) && wp_verify_nonce($_POST['b2s-meta-box-nonce'], 'b2s-meta-box-nonce-post-area') && isset($_POST['post_status'])) {
+                        if (isset($_POST['b2s-enable-auto-post'])) {
+                            if ((int) $_POST['b2s-enable-auto-post'] == 1) {
+                                if ((strtolower($_POST['post_status']) == "publish" || strtolower($_POST['post_status']) == "future") && isset($_POST['b2s-post-meta-box-profil-dropdown'])) {
+                                    $profilId = (int) $_POST['b2s-post-meta-box-profil-dropdown'];
+                                    
+                                    //save network settings and besttimes if different than default
+                                    $postOptions = new B2S_Options($_POST['post_ID'], 'B2S_PLUGIN_POST_OPTIONS');
+                                    $newPostOption = $postOptions->_getOption('auto_post_manuell');
+                                    if($newPostOption == false || !is_array($newPostOption)) {
+                                        $newPostOption = array();
+                                    }
+                                    $tempOption = array();
+                                    if(isset($_POST['b2s-profile-default']) && $profilId != (int) $_POST['b2s-profile-default']) {
+                                        $tempOption['profile'] = $profilId;
+                                    } else {
+                                        unset($tempOption['profile']);
+                                    }
+                                    if(isset($_POST['b2s-post-meta-box-profil-dropdown-twitter']) && (int) $_POST['b2s-post-meta-box-profil-dropdown-twitter'] > 0 && isset($_POST['b2s-twitter-default']) && (int) $_POST['b2s-post-meta-box-profil-dropdown-twitter'] != (int) $_POST['b2s-twitter-default']) {
+                                        $tempOption['twitter'] = (int) $_POST['b2s-post-meta-box-profil-dropdown-twitter']; 
+                                    } else {
+                                        unset($tempOption['twitter']);
+                                    }
+                                    if(isset($_POST['b2s-post-meta-box-sched-select']) && isset($_POST['b2s-best-times-default']) && (int) $_POST['b2s-post-meta-box-sched-select'] != (int) $_POST['b2s-best-times-default']) {
+                                        $tempOption['best_times'] = (int) $_POST['b2s-post-meta-box-sched-select'];
+                                    } else {
+                                        unset($tempOption['best_times']);
+                                    }
+                                    $newPostOption[B2S_PLUGIN_BLOG_USER_ID] = $tempOption;
+                                    $postOptions->_setOption('auto_post_manuell', $newPostOption);
+                                    
+                                    if (isset($_POST['b2s-post-meta-box-profil-data-' . $profilId]) && !empty($_POST['b2s-post-meta-box-profil-data-' . $profilId])) {
+                                        $networkData = json_decode(base64_decode($_POST['b2s-post-meta-box-profil-data-' . $profilId]));
+                                        if ($networkData !== false && is_array($networkData) && !empty($networkData)) {
+                                            $user_timezone = isset($_POST['b2s-user-timezone']) ? (int) $_POST['b2s-user-timezone'] : 0;
+                                            $current_utc_date = gmdate('Y-m-d H:i:s');
+                                            $current_user_date = date('Y-m-d H:i:s', strtotime(B2S_Util::getUTCForDate($current_utc_date, $user_timezone)));
 
 //WP User Sched Post + B2S Share NOW FRIST SAVE
-                                        $post_date = '';
-                                        if (isset($_POST['post_date']) && !empty($_POST['post_date'])) {
-                                            $post_date = date('Y-m-d H:i:s', strtotime($_POST['post_date']));
-                                        }
+                                            $post_date = '';
+                                            if (isset($_POST['post_date']) && !empty($_POST['post_date'])) {
+                                                $post_date = date('Y-m-d H:i:s', strtotime($_POST['post_date']));
+                                            }
 
 //WP User Sched Post + B2S Share NOW  SECOND SAVE
-                                        if (empty($post_date) && strtolower($_POST['post_status']) == "future") {
-                                            if (isset($_POST['mm']) && isset($_POST['jj']) && isset($_POST['aa']) && isset($_POST['hh']) && isset($_POST['mn']) && isset($_POST['ss'])) {
-                                                $wp_user_sched_post_date = $_POST['aa'] . '-' . $_POST['mm'] . '-' . $_POST['jj'] . ' ' . $_POST['hh'] . ':' . $_POST['mn'] . ':' . $_POST['ss'];
-                                            } else {
-                                                //V5.0.0 Gutenberg Editor
-                                                $wp_user_sched_post_date = get_the_date('Y-m-d H:i:s', $_POST['post_ID']);
+                                            if (empty($post_date) && strtolower($_POST['post_status']) == "future") {
+                                                if (isset($_POST['mm']) && isset($_POST['jj']) && isset($_POST['aa']) && isset($_POST['hh']) && isset($_POST['mn']) && isset($_POST['ss'])) {
+                                                    $wp_user_sched_post_date = $_POST['aa'] . '-' . $_POST['mm'] . '-' . $_POST['jj'] . ' ' . $_POST['hh'] . ':' . $_POST['mn'] . ':' . $_POST['ss'];
+                                                } else {
+                                                    //V5.0.0 Gutenberg Editor
+                                                    $wp_user_sched_post_date = get_the_date('Y-m-d H:i:s', $_POST['post_ID']);
+                                                }
+                                                $post_date = date('Y-m-d H:i:s', strtotime($wp_user_sched_post_date));
                                             }
-                                            $post_date = date('Y-m-d H:i:s', strtotime($wp_user_sched_post_date));
-                                        }
 
 //ShareNow
-                                        $sched_type = 3;
-                                        $sched_date = $current_user_date;
-                                        $sched_date_utc = date('Y-m-d H:i:s', strtotime("-30 seconds", strtotime($current_utc_date)));
-                                        $myTimeSettings = false;
+                                            $sched_type = 3;
+                                            $sched_date = $current_user_date;
+                                            $sched_date_utc = date('Y-m-d H:i:s', strtotime("-30 seconds", strtotime($current_utc_date)));
+                                            $myTimeSettings = false;
 
 //allow for User Post Date (Schedule)
-                                        if (!empty($post_date) && $current_user_date <= $post_date) {
-                                            $sched_type = 2;
-                                            $sched_date = date('Y-m-d H:i:59', strtotime($post_date));
-                                            $sched_date_utc = date('Y-m-d H:i:s', strtotime(B2S_Util::getUTCForDate($sched_date, $user_timezone * (-1))));
-                                        }
-
-//Schedule post once
-                                        if (isset($_POST['b2s-post-meta-box-sched-select']) && $_POST['b2s-post-meta-box-sched-select'] == 1) {
-                                            $user_sched_date = (isset($_POST['b2s-post-meta-box-sched-date']) && strtotime($_POST['b2s-post-meta-box-sched-date']) !== false) ? date('Y-m-d H:i:s', strtotime($_POST['b2s-post-meta-box-sched-date'])) : date('Y-m-d H:i:00', current_time('timestamp'));
-//Check User Schedule Date in past!
-                                            if ($user_sched_date >= $sched_date) {
+                                            if (!empty($post_date) && $current_user_date <= $post_date) {
                                                 $sched_type = 2;
-                                                $sched_date = $user_sched_date;
+                                                $sched_date = date('Y-m-d H:i:59', strtotime($post_date));
                                                 $sched_date_utc = date('Y-m-d H:i:s', strtotime(B2S_Util::getUTCForDate($sched_date, $user_timezone * (-1))));
                                             }
-                                        } else if (isset($_POST['b2s-post-meta-box-sched-select']) && $_POST['b2s-post-meta-box-sched-select'] == 2) {
-//allow for my Time Settings
-                                            if (isset($_POST['b2s-post-meta-box-best-time-settings'])) {
-                                                $sched_type = 2;
-                                                $myTimeSettings = unserialize(stripslashes($_POST['b2s-post-meta-box-best-time-settings']));
-                                                if ($myTimeSettings !== false && is_array($myTimeSettings) && isset($myTimeSettings['times']) && isset($myTimeSettings['type'])) {
-                                                    $myTimeSettings = $myTimeSettings;
-                                                }
-                                            }
-                                        }
 
-                                        delete_option('B2S_PLUGIN_POST_CONTENT_' . (int) $_POST['post_ID']);
-                                        $image_url = wp_get_attachment_url(get_post_thumbnail_id((int) $_POST['post_ID']));
-                                        //WooCommerce keyword support
-                                        if (get_post_type((int) $_POST['post_ID']) == 'product' && taxonomy_exists('product_tag')) {
-                                            $keywords = get_the_terms((int) $_POST['post_ID'], 'product_tag');
-                                        } else {
-                                            $keywords = get_the_tags((int) $_POST['post_ID']);
-                                        }
-                                        $url = get_permalink($_POST['post_ID']);
-                                        $title = isset($_POST['post_title']) ? B2S_Util::getTitleByLanguage(strip_tags($_POST['post_title']), strtolower($b2sPostLang)) : '';
-                                        $content = (isset($_POST['content']) && !empty($_POST['content'])) ? trim($_POST['content']) : '';
-                                        $excerpt = (isset($_POST['excerpt']) && !empty($_POST['excerpt'])) ? trim($_POST['excerpt']) : get_the_excerpt((int) $_POST['post_ID']);
-
-                                        $options = new B2S_Options((int) $_POST['user_ID']);
-                                        $optionPostFormat = $options->_getOption('post_template');
-                                        $optionNoCache = $options->_getOption('link_no_cache');
-                                        $optionUserHashTag = $options->_getOption('user_allow_hashtag');
-                                        $allowHashTag = ($optionUserHashTag === false || $optionUserHashTag == 1) ? true : false;
-
-                                        $defaultPostData = array('default_titel' => $title,
-                                            'image_url' => ($image_url !== false) ? trim(urldecode($image_url)) : '',
-                                            'lang' => trim(strtolower(substr(B2S_LANGUAGE, 0, 2))),
-                                            'no_cache' => (($optionNoCache === false || $optionNoCache == 0) ? 0 : 1), //default inactive , 1=active 0=not
-                                            'board' => '', 'group' => '', 'url' => $url, 'user_timezone' => $user_timezone); // 'publish_date' => $sched_date, OLD FOR Share Now?
-
-                                        $defaultBlogPostData = array('post_id' => (int) $_POST['post_ID'], 'blog_user_id' => (int) $_POST['user_ID'], 'user_timezone' => $user_timezone, 'sched_type' => $sched_type, 'sched_date' => $sched_date, 'sched_date_utc' => $sched_date_utc);
-
-                                        $autoShare = new B2S_AutoPost((int) $_POST['post_ID'], $defaultBlogPostData, $current_user_date, $myTimeSettings, $title, $content, $excerpt, $url, $image_url, $keywords, $b2sPostLang, $optionPostFormat, $allowHashTag);
-                                        define('B2S_SAVE_META_BOX_AUTO_SHARE', (int) $_POST['post_ID']);
-                                        if (isset($_POST['b2s-user-last-selected-profile-id']) && (int) $_POST['b2s-user-last-selected-profile-id'] != (int) $_POST['b2s-post-meta-box-profil-dropdown'] && (int) $_POST['b2s-post-meta-box-profil-dropdown'] != 0) {
-                                            update_option('B2S_PLUGIN_SAVE_META_BOX_AUTO_SHARE_PROFILE_USER_' . (int) $_POST['user_ID'], (int) $_POST['b2s-post-meta-box-profil-dropdown'], false);
-                                        }
-
-                                        $metaOg = false;
-                                        $metaCard = false;
-                                        $tosCrossPosting = unserialize(B2S_PLUGIN_NETWORK_CROSSPOSTING_LIMIT);
-
-
-                                        //>V5.6.0 Scheduling lookup existing posts - delete entries (hook_action) - merge with current networkData & insert
-                                        if ($sched_type == 2) {
-                                            global $wpdb;
-                                            $getSchedData = $wpdb->prepare("SELECT b.id as b2sPostId,d.network_id as networkId,d.network_type as networkType,d.network_auth_id as networkAuthId,d.network_display_name as networkUserName FROM {$wpdb->prefix}b2s_posts b LEFT JOIN {$wpdb->prefix}b2s_posts_network_details d ON (d.id = b.network_details_id) WHERE b.post_id = %d AND b.sched_type = %d AND b.publish_date = %s AND b.hide = %d", (int) $_POST['post_ID'], 2, "0000-00-00 00:00:00", 0);
-                                            $schedDataResult = $wpdb->get_results($getSchedData);
-                                            $delete_scheds = array();
-                                            foreach ($schedDataResult as $k => $value) {
-                                                $isNew = true;
-                                                foreach ($networkData as $j => $currvalue) {
-                                                    if ($value->networkAuthId == $currvalue->networkAuthId) {
-                                                        $isNew = false;
+//Schedule post for best times
+                                            if (isset($_POST['b2s-post-meta-box-sched-select']) && $_POST['b2s-post-meta-box-sched-select'] == 1) {
+                                                if (isset($_POST['b2s-post-meta-box-best-time-settings'])) {
+                                                    $sched_type = 2;
+                                                    $myTimeSettings = unserialize(stripslashes($_POST['b2s-post-meta-box-best-time-settings']));
+                                                    if ($myTimeSettings !== false && is_array($myTimeSettings) && isset($myTimeSettings['times']) && isset($myTimeSettings['type'])) {
+                                                        $myTimeSettings = $myTimeSettings;
                                                     }
                                                 }
-                                                if ($isNew) {
-                                                    array_push($networkData, $value);
-                                                }
-                                                array_push($delete_scheds, $value->b2sPostId);
                                             }
-                                            if (!empty($delete_scheds)) {
-                                                require_once (B2S_PLUGIN_DIR . '/includes/B2S/Post/Tools.php');
-                                                B2S_Post_Tools::deleteUserSchedPost($delete_scheds);
+
+                                            delete_option('B2S_PLUGIN_POST_CONTENT_' . (int) $_POST['post_ID']);
+                                            $image_url = wp_get_attachment_url(get_post_thumbnail_id((int) $_POST['post_ID']));
+                                            //WooCommerce keyword support
+                                            if (get_post_type((int) $_POST['post_ID']) == 'product' && taxonomy_exists('product_tag')) {
+                                                $keywords = get_the_terms((int) $_POST['post_ID'], 'product_tag');
+                                            } else {
+                                                $keywords = get_the_tags((int) $_POST['post_ID']);
                                             }
-                                        }
+                                            $url = get_permalink($_POST['post_ID']);
+                                            $title = isset($_POST['post_title']) ? B2S_Util::getTitleByLanguage(strip_tags($_POST['post_title']), strtolower($b2sPostLang)) : '';
+                                            $content = (isset($_POST['content']) && !empty($_POST['content'])) ? trim($_POST['content']) : '';
+                                            $excerpt = (isset($_POST['excerpt']) && !empty($_POST['excerpt'])) ? trim($_POST['excerpt']) : get_the_excerpt((int) $_POST['post_ID']);
 
+                                            $options = new B2S_Options((int) $_POST['user_ID']);
+                                            $optionPostFormat = $options->_getOption('post_template');
+                                            $linkNoCache = $options->_getOption("link_no_cache");
+                                            if($linkNoCache == false || !is_array($linkNoCache)) {
+                                                $fb_linkNoCache = (((int) $linkNoCache > 0) ? 1 : 0);
+                                                $linkNoCache = array(1 => $fb_linkNoCache, 3 => 1);
+                                                $options->_setOption("link_no_cache", $linkNoCache);
+                                            }
+                                            $optionUserHashTag = $options->_getOption('user_allow_hashtag');
+                                            $allowHashTag = ($optionUserHashTag === false || $optionUserHashTag == 1) ? true : false;
 
-                                        //TOS Twitter 032018 - none multiple Accounts - User select once
-                                        $selectedTwitterProfile = (isset($_POST['b2s-post-meta-box-profil-dropdown-twitter']) && !empty($_POST['b2s-post-meta-box-profil-dropdown-twitter'])) ? (int) $_POST['b2s-post-meta-box-profil-dropdown-twitter'] : '';
-                                        foreach ($networkData as $k => $value) {
-                                            if (isset($value->networkAuthId) && (int) $value->networkAuthId > 0 && isset($value->networkId) && (int) $value->networkId > 0 && isset($value->networkType)) {
-                                                //TOS Twitter 032018 - none multiple Accounts - User select once
-                                                if ((int) $value->networkId != 2 || ((int) $value->networkId == 2 && (empty($selectedTwitterProfile) || ((int) $selectedTwitterProfile == (int) $value->networkAuthId)))) {
+                                            $defaultPostData = array('default_titel' => $title,
+                                                'image_url' => ($image_url !== false) ? trim(urldecode($image_url)) : '',
+                                                'lang' => trim(strtolower(substr(B2S_LANGUAGE, 0, 2))),
+                                                'no_cache' => 0, //default inactive , 1=active 0=not
+                                                'board' => '', 'group' => '', 'url' => $url, 'user_timezone' => $user_timezone); // 'publish_date' => $sched_date, OLD FOR Share Now?
 
-                                                    //TOS Crossposting ignore
-                                                    //Filter: TOS Crossposting ignore
-                                                    if (isset($tosCrossPosting[$value->networkId][$value->networkType])) {
-                                                        continue;
+                                            $defaultBlogPostData = array('post_id' => (int) $_POST['post_ID'], 'blog_user_id' => (int) $_POST['user_ID'], 'user_timezone' => $user_timezone, 'sched_type' => $sched_type, 'sched_date' => $sched_date, 'sched_date_utc' => $sched_date_utc);
+
+                                            $autoShare = new B2S_AutoPost((int) $_POST['post_ID'], $defaultBlogPostData, $current_user_date, $myTimeSettings, $title, $content, $excerpt, $url, $image_url, $keywords, $b2sPostLang, $optionPostFormat, $allowHashTag);
+                                            define('B2S_SAVE_META_BOX_AUTO_SHARE', (int) $_POST['post_ID']);
+                                            if (isset($_POST['b2s-user-last-selected-profile-id']) && (int) $_POST['b2s-user-last-selected-profile-id'] != (int) $_POST['b2s-post-meta-box-profil-dropdown'] && (int) $_POST['b2s-post-meta-box-profil-dropdown'] != 0) {
+                                                update_option('B2S_PLUGIN_SAVE_META_BOX_AUTO_SHARE_PROFILE_USER_' . (int) $_POST['user_ID'], (int) $_POST['b2s-post-meta-box-profil-dropdown'], false);
+                                            }
+
+                                            $metaOg = false;
+                                            $metaCard = false;
+                                            $tosCrossPosting = unserialize(B2S_PLUGIN_NETWORK_CROSSPOSTING_LIMIT);
+
+                                            //TOS Twitter 032018 - none multiple Accounts - User select once
+                                            $selectedTwitterProfile = (isset($_POST['b2s-post-meta-box-profil-dropdown-twitter']) && !empty($_POST['b2s-post-meta-box-profil-dropdown-twitter'])) ? (int) $_POST['b2s-post-meta-box-profil-dropdown-twitter'] : '';
+                                            foreach ($networkData as $k => $value) {
+                                                if ((int) $value->networkId == 1 || (int) $value->networkId == 3) {
+                                                    if(is_array($linkNoCache) && isset($linkNoCache[$value->networkId]) && (int) $linkNoCache[$value->networkId] > 0) {
+                                                        $defaultPostData['no_cache'] = $linkNoCache[$value->networkId];
                                                     }
+                                                }
+                                                if (isset($value->networkAuthId) && (int) $value->networkAuthId > 0 && isset($value->networkId) && (int) $value->networkId > 0 && isset($value->networkType)) {
+                                                    //TOS Twitter 032018 - none multiple Accounts - User select once
+                                                    if ((int) $value->networkId != 2 || ((int) $value->networkId == 2 && (empty($selectedTwitterProfile) || ((int) $selectedTwitterProfile == (int) $value->networkAuthId)))) {
 
-                                                    $res = $autoShare->prepareShareData($value->networkAuthId, $value->networkId, $value->networkType);
-                                                    if ($res !== false && is_array($res)) {
-                                                        $res = array_merge($res, $defaultPostData);
-                                                        $shareApprove = (isset($value->instant_sharing) && (int) $value->instant_sharing == 1) ? 1 : 0;
-                                                        $autoShare->saveShareData($res, $value->networkId, $value->networkType, $value->networkAuthId, $shareApprove, strip_tags($value->networkUserName));
+                                                        //TOS Crossposting ignore
+                                                        //Filter: TOS Crossposting ignore
+                                                        if (isset($tosCrossPosting[$value->networkId][$value->networkType])) {
+                                                            continue;
+                                                        }
 
-                                                        //Start - Change/Set MetaTags
-                                                        //TODO Check Enable Feature
-                                                        if ((int) $value->networkId == 1 && $metaOg == false && (int) $_POST['post_ID'] > 0 && isset($res['post_format']) && (int) $res['post_format'] == 0) {  //LinkPost
-                                                            $metaOg = true;
-                                                            $meta = B2S_Meta::getInstance();
-                                                            $meta->getMeta((int) $_POST['post_ID']);
-                                                            if (isset($res['image_url']) && !empty($res['image_url'])) {
-                                                                $meta->setMeta('og_image', trim(esc_url($res['image_url'])));
-                                                                $meta->updateMeta((int) $_POST['post_ID']);
+                                                        $res = $autoShare->prepareShareData($value->networkAuthId, $value->networkId, $value->networkType);
+                                                        if ($res !== false && is_array($res)) {
+                                                            $res = array_merge($res, $defaultPostData);
+                                                            $shareApprove = (isset($value->instant_sharing) && (int) $value->instant_sharing == 1) ? 1 : 0;
+                                                            $autoShare->saveShareData($res, $value->networkId, $value->networkType, $value->networkAuthId, $shareApprove, strip_tags($value->networkUserName));
+
+                                                            //Start - Change/Set MetaTags
+                                                            //TODO Check Enable Feature
+                                                            if ((int) $value->networkId == 1 && $metaOg == false && (int) $_POST['post_ID'] > 0 && isset($res['post_format']) && (int) $res['post_format'] == 0) {  //LinkPost
+                                                                $metaOg = true;
+                                                                $meta = B2S_Meta::getInstance();
+                                                                $meta->getMeta((int) $_POST['post_ID']);
+                                                                if (isset($res['image_url']) && !empty($res['image_url'])) {
+                                                                    $meta->setMeta('og_image', trim(esc_url($res['image_url'])));
+                                                                    $meta->updateMeta((int) $_POST['post_ID']);
+                                                                }
                                                             }
-                                                        }
-                                                        if ((int) $value->networkId == 2 && $metaCard == false && (int) $_POST['post_ID'] > 0 && isset($res['post_format']) && (int) $res['post_format'] == 0) {  //LinkPost
-                                                            $metaCard = true;
-                                                            $meta = B2S_Meta::getInstance();
-                                                            $meta->getMeta((int) $_POST['post_ID']);
-                                                            if (isset($res['image_url']) && !empty($res['image_url'])) {
-                                                                $meta->setMeta('card_image', trim(esc_url($res['image_url'])));
-                                                                $meta->updateMeta((int) $_POST['post_ID']);
+                                                            if ((int) $value->networkId == 2 && $metaCard == false && (int) $_POST['post_ID'] > 0 && isset($res['post_format']) && (int) $res['post_format'] == 0) {  //LinkPost
+                                                                $metaCard = true;
+                                                                $meta = B2S_Meta::getInstance();
+                                                                $meta->getMeta((int) $_POST['post_ID']);
+                                                                if (isset($res['image_url']) && !empty($res['image_url'])) {
+                                                                    $meta->setMeta('card_image', trim(esc_url($res['image_url'])));
+                                                                    $meta->updateMeta((int) $_POST['post_ID']);
+                                                                }
                                                             }
-                                                        }
 //END MetaTags
+                                                        }
                                                     }
                                                 }
                                             }
-                                        }
-                                        if ($sched_type != 3) {
-                                            if (isset($_POST['b2s-user-lang']) && !empty($_POST['b2s-user-lang'])) {
-                                                $dateFormat = ($_POST['b2s-user-lang'] == 'de') ? 'd.m.Y' : 'Y-m-d';
-                                                $_POST['b2s_update_publish_date'] = date($dateFormat, strtotime($sched_date));
+                                            if ($sched_type != 3) {
+                                                if (isset($_POST['b2s-user-lang']) && !empty($_POST['b2s-user-lang'])) {
+                                                    $dateFormat = ($_POST['b2s-user-lang'] == 'de') ? 'd.m.Y' : 'Y-m-d';
+                                                    $_POST['b2s_update_publish_date'] = date($dateFormat, strtotime($sched_date));
+                                                }
                                             }
+                                            
+                                            add_filter('redirect_post_location', array($this, 'b2s_add_param_auto_share_meta_box'));
                                         }
-                                        add_filter('redirect_post_location', array($this, 'b2s_add_param_auto_share_meta_box'));
+                                    } else {
+                                        add_filter('redirect_post_location', array($this, 'b2s_add_param_auto_share_error_data_meta_box'));
                                     }
                                 } else {
-                                    add_filter('redirect_post_location', array($this, 'b2s_add_param_auto_share_error_data_meta_box'));
+                                    if (strtolower($_POST['post_status']) == "publish" || strtolower($_POST['post_status']) == "future") {
+                                        add_filter('redirect_post_location', array($this, 'b2s_add_param_auto_share_error_meta_box'));
+                                    }
                                 }
-                            } else {
-                                if (strtolower($_POST['post_status']) == "publish" || strtolower($_POST['post_status']) == "future") {
-                                    add_filter('redirect_post_location', array($this, 'b2s_add_param_auto_share_error_meta_box'));
+                            }
+                        } elseif(isset($_POST['post_status']) && strtolower($_POST['post_status']) == "future") {
+                            //update existing posts, if shed date before future date
+                            $user_timezone = isset($_POST['b2s-user-timezone']) ? (int) $_POST['b2s-user-timezone'] : 0;
+                            $current_utc_date = gmdate('Y-m-d H:i:s');
+                            $current_user_date = date('Y-m-d H:i:s', strtotime(B2S_Util::getUTCForDate($current_utc_date, $user_timezone)));
+                            
+                            $post_date = '';
+                            if (isset($_POST['post_date']) && !empty($_POST['post_date'])) {
+                                $post_date = date('Y-m-d H:i:s', strtotime($_POST['post_date']));
+                            }
+                            
+                            if (empty($post_date)) {
+                                if (isset($_POST['mm']) && isset($_POST['jj']) && isset($_POST['aa']) && isset($_POST['hh']) && isset($_POST['mn']) && isset($_POST['ss'])) {
+                                    $wp_user_sched_post_date = $_POST['aa'] . '-' . $_POST['mm'] . '-' . $_POST['jj'] . ' ' . $_POST['hh'] . ':' . $_POST['mn'] . ':' . $_POST['ss'];
+                                } else {
+                                    //V5.0.0 Gutenberg Editor
+                                    $wp_user_sched_post_date = get_the_date('Y-m-d H:i:s', $_POST['post_ID']);
+                                }
+                                $post_date = date('Y-m-d H:i:s', strtotime($wp_user_sched_post_date));
+                            }
+                            
+                            $sched_date = date('Y-m-d H:i:59', strtotime($post_date));
+                            $sched_date_utc = date('Y-m-d H:i:s', strtotime(B2S_Util::getUTCForDate($sched_date, $user_timezone * (-1))));
+                            
+                            global $wpdb;
+                            $getSchedData = $wpdb->prepare("SELECT b.sched_date_utc, b.id as b2sPostId,d.network_id as networkId,d.network_type as networkType,d.network_auth_id as networkAuthId,d.network_display_name as networkUserName FROM {$wpdb->prefix}b2s_posts b LEFT JOIN {$wpdb->prefix}b2s_posts_network_details d ON (d.id = b.network_details_id) WHERE b.post_id = %d AND b.sched_type = %d AND b.publish_date = %s AND b.hide = %d", (int) $_POST['post_ID'], 2, "0000-00-00 00:00:00", 0);
+                            $schedDataResult = $wpdb->get_results($getSchedData);
+                            foreach ($schedDataResult as $k => $value) {
+                                if($value->sched_date_utc <= $sched_date_utc) {
+                                    require_once (B2S_PLUGIN_DIR . '/includes/B2S/Post/Tools.php');
+                                    B2S_Post_Tools::updateUserSchedTimePost($value->b2sPostId, substr($sched_date, 0, 10), substr($sched_date, 11), $user_timezone);
                                 }
                             }
                         }
@@ -692,7 +757,7 @@ class B2S_Loader {
                 }
             }
             if ((int) $b2sAction == 2) {
-                echo '<div class="error"><p>' . esc_html__('Please, make sure that your post are publish on this blog on this moment. Then you can auto post your post with Blog2social.', 'blog2social') . '</p></div>';
+                echo '<div class="error"><p>' . esc_html__('Please make sure that your post, page or custom post type is published or scheduled to be published on this blog before you try to post it with Blog2Social. Published WP posts will be shared with your chosen permalink, scheduled WP posts will be shared with the posting id link.', 'blog2social') . '</p></div>';
             }
             if ((int) $b2sAction == 3) {
                 echo '<div class="error"><p>' . esc_html__('There are no social network accounts assigned to your selected network collection. Please assign at least one social network account or select another network collection.', 'blog2social') . '</p></div>';
@@ -778,7 +843,7 @@ class B2S_Loader {
             'BLOGPOST_NOT_PUBLISHED' => esc_html__('Your blog post was not available for the network at the time of publication.', 'blog2social'),
             'EXISTS_RELAY' => esc_html__('You have already retweeted this post.', 'blog2social'),
             'DEPRECATED_NETWORK_8' => esc_html__('This XING API is no longer supported by XING. Please connect your XING accounts with the new XING interface to reschedule your posts.', 'blog2social'),
-            'IMAGE_FOR_CURATION' => esc_html__('The network requires a image.', 'blog2social'), // special for content curation V.5.0.0
+            'IMAGE_FOR_CURATION' => esc_html__('An image is required to post on this social network.', 'blog2social'), // special for content curation V.5.0.0
             'LINK_FOR_CURATION' => esc_html__('To share social media posts on Reddit or Diigo, a link is required.', 'blog2social'), // special for content curation V.6.0.0
             'IMAGE_NETWORK' => esc_html__('Your post could not be posted, because your image can not be processed by the network.', 'blog2social'),
             'TEXT_NOT_PUBLISHED_12' => sprintf(__('Instagram published your post without text. Please see <a target="_blank" href="%s">FAQ</a>', 'blog2social'), esc_url(B2S_Tools::getSupportLink('instagram_without_text'))),
@@ -1548,9 +1613,24 @@ class B2S_Loader {
             `network_type` TINYINT NOT NULL,
             `network_auth_id` int(11) NOT NULL,
             `network_display_name` varchar(100) NOT NULL,
+            `data` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
             PRIMARY KEY (`id`)
             ) DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci AUTO_INCREMENT=1 ;";
         $wpdb->query($sqlCreateUserNetworkDetails);
+        
+        //since 6.1.0 add settings
+        $b2sNetworkDetailsCols = $wpdb->get_results('SHOW COLUMNS FROM ' . $wpdb->prefix . 'b2s_posts_network_details');
+        if (is_array($b2sNetworkDetailsCols) && isset($b2sNetworkDetailsCols[0])) {
+            $b2sNetworkDetailsColsData = array();
+            foreach ($b2sNetworkDetailsCols as $key => $value) {
+                if (isset($value->Field) && !empty($value->Field)) {
+                    $b2sNetworkDetailsColsData[] = $value->Field;
+                }
+            }
+            if (!in_array("data", $b2sNetworkDetailsColsData)) {
+                $wpdb->query("ALTER TABLE {$wpdb->prefix}b2s_posts_network_details ADD data text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+            }
+        }
 
         $sqlCreateUserContact = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}b2s_user_contact`(
           `id` int(5) NOT  NULL  AUTO_INCREMENT ,
@@ -1591,11 +1671,26 @@ class B2S_Loader {
             `last_save_date` DATETIME NOT NULL DEFAULT '0000-00-00 00:00:00',
             `blog_user_id` int(11) NOT NULL,
             `post_id` int(11) NOT NULL,
+            `save_origin` tinyint(4) NOT NULL DEFAULT 0,
             `data` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
             PRIMARY KEY (`id`),
             INDEX `blog_user_id` (`blog_user_id`), INDEX `post_id` (`post_id`)
             ) DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci AUTO_INCREMENT=1;";
         $wpdb->query($sqlCreateDrafts);
+        
+        //since V6.1.0
+        $b2sPostsDraftsCols = $wpdb->get_results('SHOW COLUMNS FROM ' . $wpdb->prefix . 'b2s_posts_drafts');
+        if (is_array($b2sPostsDraftsCols) && isset($b2sPostsDraftsCols[0])) {
+            $b2sPostsDraftsColsData = array();
+            foreach ($b2sPostsDraftsCols as $key => $value) {
+                if (isset($value->Field) && !empty($value->Field)) {
+                    $b2sPostsDraftsColsData[] = $value->Field;
+                }
+            }
+            if (!in_array("save_origin", $b2sPostsDraftsColsData)) {
+                $wpdb->query("ALTER TABLE {$wpdb->prefix}b2s_posts_drafts ADD save_origin TINYINT NOT NULL DEFAULT 0");
+            }
+        }
 
         $sqlCreateFavorites = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}b2s_posts_favorites` (
             `id` int(11) NOT NULL AUTO_INCREMENT,

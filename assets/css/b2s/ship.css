@@ -565,7 +565,7 @@ input[type="checkbox"], input[type="radio"] {
 
 /*Custom Network Layout*/
 
-.fb-url-image, .xing-url-image, .linkedin-url-image, .tw-url-image, .b2s-image-border{
+.fb-url-image, .xing-url-image, .linkedin-url-image, .tw-url-image, .b2s-url-image, .b2s-image-border{
     margin-right: 10px;
     margin-bottom: 20px;
     border: 1px dashed #bdbfc2;
@@ -637,10 +637,15 @@ input[type="checkbox"], input[type="radio"] {
 
 
 .tw-url-title{
-    font-size: 1.2em !important;
-    font-weight: 600;
-    text-overflow: ellipsis;
-    color: inherit !important;
+    font-size: 18px !important;
+    font-weight: 500;
+    line-height: 22px;
+    margin-top: 12px !important;
+    margin-bottom: 8px !important;
+    max-height: 110px;
+    overflow: hidden;
+    word-wrap: break-word;
+    font-family: Georgia,serif;
 }
 
 .tw-url-desc{

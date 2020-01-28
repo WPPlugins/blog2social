@@ -12,17 +12,24 @@ class B2S_Post_Filter {
     protected $searchPostType;
     protected $searchPublishDate;
     protected $searchSchedDate;
+    protected $postsPerPage;
     protected $postAuthor;
 
-    function __construct($type, $title = "", $authorId = 0, $postStatus = "", $schedDate = "", $postCat = "", $postType = "", $postShareStatus="") {  //type=all,publish,sched
+    function __construct($type, $title = "", $authorId = 0, $postStatus = "", $schedDate = "", $postCat = "", $postType = "", $postShareStatus="", $postsPerPage = 15, $sharedById = 0) {  //type=all,publish,sched
+        require_once(B2S_PLUGIN_DIR . 'includes/Options.php');
+        $options = new B2S_Options((int) B2S_PLUGIN_BLOG_USER_ID);
+        $optionPostFilters = $options->_getOption('post_filters');
+        
         $this->type = $type;
-        $this->searchPostTitle = $title;
-        $this->searchAuthorId = (int)$authorId;
-        $this->searchPostStatus = $postStatus;
-        $this->searchPostShareStatus = $postShareStatus;
-        $this->searchSchedDate = $schedDate;
-        $this->searchPostCat = $postCat;
-        $this->searchPostType = $postType;
+        $this->searchPostTitle = (empty($title) && isset($optionPostFilters['searchPostTitle'])) ? $optionPostFilters['searchPostTitle'] : $title;
+        $this->searchAuthorId = ((int)$authorId == 0 && isset($optionPostFilters['searchAuthorId']) && (int)$optionPostFilters['searchAuthorId'] > 0) ? (int)$optionPostFilters['searchAuthorId'] : (int)$authorId;
+        $this->searchPostStatus = (empty($postStatus) && isset($optionPostFilters['searchPostStatus'])) ? $optionPostFilters['searchPostStatus'] : $postStatus;
+        $this->searchPostShareStatus = (empty($postShareStatus) && isset($optionPostFilters['searchPostShareStatus'])) ? $optionPostFilters['searchPostShareStatus'] : $postShareStatus;
+        $this->searchSchedDate = (empty($schedDate) && isset($optionPostFilters['searchSchedDate'])) ? $optionPostFilters['searchSchedDate'] : $schedDate;
+        $this->searchPostCat = (empty($postCat) && isset($optionPostFilters['searchPostCat'])) ? $optionPostFilters['searchPostCat'] : $postCat;
+        $this->searchPostType = (empty($postType) && isset($optionPostFilters['searchPostType'])) ? $optionPostFilters['searchPostType'] : $postType;
+        $this->postsPerPage = ((int)$postsPerPage != 15 && isset($optionPostFilters['postsPerPage']) && (int)$optionPostFilters['postsPerPage'] > 0) ? (int)$optionPostFilters['searchAuthorId'] : (int)$postsPerPage;
+        $this->searchPostSharedById = ((int)$sharedById == 0 && isset($optionPostFilters['searchPostSharedById']) && (int)$optionPostFilters['searchPostSharedById'] > 0) ? (int)$optionPostFilters['searchPostSharedById'] : (int)$sharedById;
     }
 
     public function getAutorData() {
@@ -58,7 +65,7 @@ class B2S_Post_Filter {
         return $type;
     }
 
-        private function getPostShareStatusHtml() {
+    private function getPostShareStatusHtml() {
         $typeData = array(array('key' => 'never', 'value' => __('not yet shared', 'blog2social')), array('key' => 'shared', 'value' => __('already shared', 'blog2social')), array('key' => 'scheduled', 'value' => __('currently scheduled', 'blog2social')));
         $type = '<div class="form-group"><select id="b2sSortPostShareStatus" name="b2sSortPostShareStatus" class="form-control b2s-select"><option value="">' . esc_html__('all statuses', 'blog2social') . '</option>';
         foreach ($typeData as $var) {
@@ -139,6 +146,25 @@ class B2S_Post_Filter {
         $type .= '</select></div>';
         return $type;
     }
+    
+    private function getPostPerPageHtml() {
+        return '<input type="hidden" id="b2sPostsPerPage" name="b2sPostsPerPage" value="25">';
+    }
+    
+    private function getPostSharedByHtml() {
+        $autor = '<div class="form-group"><select id="b2sSortPostSharedBy" name="b2sSortPostSharedBy" class="form-control b2s-select"><option value="0">' . esc_html__('shared by user', 'blog2social') . '</option>';
+        foreach ($this->postAuthor as $var) {
+            $selected = ($var->ID == (int) $this->searchAuthorId) ? 'selected' : '';
+            $autorName = $var->display_name;
+            //Bug: Converting json + PHP Extension
+            if (function_exists('mb_strlen') && function_exists('mb_substr')) {
+                $autorName = mb_strlen($var->display_name, 'UTF-8') > 27 ? mb_substr($var->display_name, 0, 27, 'UTF-8') . '...' : $autorName;
+            }
+            $autor .= '<option ' . $selected . ' value="' . esc_attr($var->ID) . '">' . esc_html($autorName) . '</option>';
+        }
+        $autor .= '</select></div>';
+        return $autor;
+    }
 
     public function getItemHtml() {
         $this->getAutorData();
@@ -147,6 +173,7 @@ class B2S_Post_Filter {
                              </div>';
         if (B2S_PLUGIN_ADMIN && $this->type != 'draft-post') {
             $this->postFilter .= $this->getAutorHtml();
+            $this->postFilter .= $this->getPostSharedByHtml();
         }
         if($this->type != 'draft') {
             $this->postFilter .= $this->getPostCatHtml();
@@ -164,6 +191,8 @@ class B2S_Post_Filter {
             }
         }
 
+        $this->postFilter .= $this->getPostPerPageHtml();
+        
         $this->postFilter .= '<div class="form-group">';
 
         $this->postFilter .='<a href="#" id="b2s-sort-submit-btn" class="btn btn-primary margin-top-8 btn-sm">' . esc_html__('sort', 'blog2social') . '</a>

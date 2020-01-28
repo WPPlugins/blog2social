@@ -202,3 +202,8 @@
 .b2s-curation-result-area {
     margin-top: 20px;
 }
+
+.b2s-break-word {
+    white-space: normal !important;
+    text-align: left !important;
+}

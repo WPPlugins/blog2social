@@ -39,6 +39,18 @@ class B2S_AutoPost {
 
     public function prepareShareData($networkAuthId = 0, $networkId = 0, $networkType = 0) {
         
+        if(B2S_PLUGIN_USER_VERSION >= 3) {
+            global $wpdb;
+            $sqlGetData = $wpdb->prepare("SELECT `data` FROM `{$wpdb->prefix}b2s_posts_network_details` WHERE `network_auth_id` = %d", (int) $networkAuthId);
+            $dataString = $wpdb->get_var($sqlGetData);
+            if ($dataString !== NULL && !empty($dataString)) {
+                $networkAuthData = unserialize($dataString);
+                if($networkAuthData != false && is_array($networkAuthData) && isset($networkAuthData['url_parameter'][0]['querys']) && !empty($networkAuthData['url_parameter'][0]['querys'])) {
+                    $this->url = B2S_Util::addUrlParameter($this->url, $networkAuthData['url_parameter'][0]['querys']);
+                }
+            }
+        }
+        
         if ((int) $networkId > 0 && (int) $networkAuthId > 0) {
             $postData = array('content' => '', 'custom_title' => '', 'tags' => array(), 'network_auth_id' => (int) $networkAuthId);
 
@@ -312,9 +324,9 @@ class B2S_AutoPost {
                     'post_id' => $this->postId,
                     'blog_user_id' => $this->blogPostData['blog_user_id'],
                     'user_timezone' => $this->blogPostData['user_timezone'],
-                    'publish_date' => (($sched_type == 3) ? $sched_date : "0000-00-00 00:00:00"),
+                    'publish_date' => (($sched_type == 3) ? $sched_date : "0000-00-00 00:00:00"), // selection for view publish / scheduled posts
                     'sched_details_id' => $schedDetailsId,
-                    'sched_type' => $sched_type,
+                    'sched_type' => 3, // Auto-Posting direkt or scheduled by wp post
                     'sched_date' => $sched_date,
                     'sched_date_utc' => $sched_date_utc,
                     'network_details_id' => $networkDetailsId,
