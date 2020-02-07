@@ -133,10 +133,10 @@ class B2S_Meta {
     }
 
     //case Linkedin
-    /*private function getPublishDate() {
-        $date = date('c');
-        echo '<meta name="publish_date" property="og:publish_date" content="' . esc_attr(apply_filters('b2s_og_meta_publish_date', $date)) . '" />' . "\n";
-    }*/
+    /* private function getPublishDate() {
+      $date = date('c');
+      echo '<meta name="publish_date" property="og:publish_date" content="' . esc_attr(apply_filters('b2s_og_meta_publish_date', $date)) . '" />' . "\n";
+      } */
 
     private function getDesc($type = 'og') {
         if (is_singular()) {
@@ -165,7 +165,11 @@ class B2S_Meta {
     }
 
     private function getUrl() {
-        $url = (is_home()) ? home_url() : 'http' . ( is_ssl() ? 's' : '' ) . '://' . $_SERVER['SERVER_NAME'] . $_SERVER['REQUEST_URI'];
+        $url = home_url();
+        if (!is_home()) {
+            $parts = parse_url($url);
+            $url = $parts['scheme'] . '://' . $parts['host'] . $_SERVER['REQUEST_URI'];
+        }
         echo '<meta property="og:url" content="' . esc_url(apply_filters('b2s_og_meta_url', $url)) . '"/>' . "\n";
     }
 

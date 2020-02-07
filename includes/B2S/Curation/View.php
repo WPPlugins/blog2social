@@ -21,7 +21,7 @@ class B2S_Curation_View {
         $html .='<div class="row">';
         $html .='<div class="b2s-post-item-details-item-message-area">';
         $html .='<textarea class="form-control col-xs-12 b2s-post-item-details-item-message-input" placeholder="' . esc_attr__('Write something...', 'blog2social') . '" id="b2s-post-curation-comment" name="comment">'.esc_html($desc).'</textarea>';
-        $html .='<button type="button" class="btn btn-sm b2s-post-item-details-item-message-emoji-btn">&#x263A;</button>';
+        $html .='<button type="button" class="btn btn-sm b2s-post-item-details-item-message-emoji-btn"><img src="'.esc_url(plugins_url('/assets/images/b2s-emoji.png', B2S_PLUGIN_FILE)).'"/></button>';
         $html .='</div>';
         $html .='</div>';
         $html .='</br>';

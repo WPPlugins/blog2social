@@ -13,20 +13,22 @@ class B2S_PostBox {
     }
 
     public function getPostBox($postId = 0, $postType = 'post', $postStatus = '') {
-
+        $autoPostImport = false;
+        $autoPostActive = false;
+        $selectedProfileId = -1;
+        $selectedTwitterId = -1;
+        $defaultProfile = 0;
+        $defaultTwitter = 0;
+        $bestTimesDefault = false;
+        $lastPostDate = '---';
+        $shareCount = 0;
         $optionAutoPost = $this->userOption->_getOption('auto_post');
-
         $optionUserTimeZone = $this->userOption->_getOption('user_time_zone');
         $userTimeZone = ($optionUserTimeZone !== false) ? $optionUserTimeZone : get_option('timezone_string');
         $userTimeZoneOffset = (empty($userTimeZone)) ? get_option('gmt_offset') : B2S_Util::getOffsetToUtcByTimeZone($userTimeZone);
         $b2sHeartbeatFaqLink = '<a target="_blank" href="' . esc_url(B2S_Tools::getSupportLink('system')) . '">' . esc_html__('Please see FAQ', 'blog2social') . '</a>';
         $metaSettings = get_option('B2S_PLUGIN_GENERAL_OPTIONS');
-        $autoPostImport = false;
 
-        $autoPostActive = false;
-
-        $lastPostDate = '---';
-        $shareCount = 0;
         if ((int) $postId > 0) {
             global $wpdb;
             if ($wpdb->get_var("SHOW TABLES LIKE '{$wpdb->prefix}b2s_posts'") == $wpdb->prefix . 'b2s_posts') {
@@ -63,8 +65,6 @@ class B2S_PostBox {
             $result = json_decode(B2S_Api_Post::post(B2S_PLUGIN_API_ENDPOINT, array('action' => 'getProfileUserAuth', 'token' => B2S_PLUGIN_TOKEN)));
             if (isset($result->result) && (int) $result->result == 1 && isset($result->data) && !empty($result->data) && isset($result->data->mandant) && isset($result->data->auth) && !empty($result->data->mandant)) {
                 if (!empty($result->data->auth)) {
-                    $selectedProfileId = -1;
-                    $selectedTwitterId = -1;
                     $postOptions = get_option('B2S_PLUGIN_POST_OPTIONS_' . $postId);
                     if ($postOptions != false && isset($postOptions['auto_post_manuell']) && !empty($postOptions['auto_post_manuell']) && isset($postOptions['auto_post_manuell'][B2S_PLUGIN_BLOG_USER_ID]) && !empty($postOptions['auto_post_manuell'][B2S_PLUGIN_BLOG_USER_ID])) {
                         //selected at last post
@@ -75,10 +75,10 @@ class B2S_PostBox {
                             }
                         }
                     }
-                    if ($selectedProfileId < 0 && isset($defaultProfile)) {
+                    if ($selectedProfileId < 0 && $defaultProfile > 0) {
                         //default from settings
                         $selectedProfileId = $defaultProfile;
-                        if (isset($defaultTwitter) && (int) $defaultTwitter > 0) {
+                        if ((int) $defaultTwitter > 0) {
                             $selectedTwitterId = $defaultTwitter;
                         }
                     }
@@ -125,8 +125,9 @@ class B2S_PostBox {
                     }
                 }
             }
+        }
 
-            $content = '<div class="b2s-post-meta-box">
+        $content = '<div class="b2s-post-meta-box">
                     <div id="b2s-server-connection-fail" class="b2s-info-error"><button class="b2s-btn-close-meta-box b2s-close-icon" data-area-id="b2s-server-connection-fail" title="close notice"></button>' . esc_html__('The connection to the server failed. Try again!', 'blog2social') . '</div>
                     <div id="b2s-heartbeat-fail" class="b2s-info-error"><button class="b2s-btn-close-meta-box b2s-close-icon" data-area-id="b2s-heartbeat-fail" title="close notice"></button>' . esc_html__('WordPress uses heartbeats by default, Blog2Social as well. Please enable heartbeats for using Blog2Social!', 'blog2social') . $b2sHeartbeatFaqLink . ' </div>
                     <div id="b2s-post-meta-box-state-no-publish-future-customize" class="b2s-info-error"><button class="b2s-btn-close-meta-box b2s-close-icon" data-area-id="b2s-post-meta-box-state-no-publish-future-customize" title="close notice"></button>' . esc_html__('Your post is still on draft or pending status. Please make sure that your post is published or scheduled to be published on this blog. You can then auto-post or schedule and customize your social media posts with Blog2Social.', 'blog2social') . '</div>
@@ -157,21 +158,23 @@ class B2S_PostBox {
                     <div>' . esc_html__('Shared', 'blog2social') . ': <span class="b2s-meta-box-share-count">' . $shareCount . '</span> ' . esc_html__('times', 'blog2social') . '</div>
                     <span>' . esc_html__('Last shared', 'blog2social') . ': </span>
                     <span class="b2s-meta-box-last-post-date">' . $lastPostDate . '</span>
-                    </div>
-                    <div class="b2s-options-btn-area"><span class="b2s-options-btn" href="#">' . esc_html__('Advanced settings', 'blog2social') . ' <i class="glyphicon glyphicon-chevron-down"></i></span></div>
+                    </div>';
+        if (B2S_PLUGIN_USER_VERSION > 0) {
+            $content .= '<div class="b2s-options-btn-area"><span class="b2s-options-btn" href="#">' . esc_html__('Advanced settings', 'blog2social') . ' <i class="glyphicon glyphicon-chevron-down"></i></span></div>
                     <div class="b2s-options" style="display:none;">
                     <br>
-                    <input type="checkbox" class="b2s-enable-auto-post" id="b2s-enable-auto-post" name="b2s-enable-auto-post" value="1" ' . (($autoPostActive) ? 'checked' : '') . '><label for="b2s-enable-auto-post">'.esc_html__('enable Auto-Posting', 'blog2social').'</label>
+                    <input type="checkbox" class="b2s-enable-auto-post" id="b2s-enable-auto-post" name="b2s-enable-auto-post" value="1" ' . (($autoPostActive) ? 'checked' : '') . '><label for="b2s-enable-auto-post">' . esc_html__('enable Auto-Posting', 'blog2social') . '</label>
                     ' . ((isset($advancedOptions)) ? $advancedOptions : '') . '
-                    <a href="#b2s-post-box-calendar-header" id="b2s-post-box-calendar-btn">'.esc_html__('show calendar', 'blog2social').'</a>
+                    <a href="#b2s-post-box-calendar-header" id="b2s-post-box-calendar-btn">' . esc_html__('show calendar', 'blog2social') . '</a>
                     <input type="hidden" name="b2s-profile-selected" value="' . ((isset($selectedProfileId)) ? $selectedProfileId : '-1') . '">
                     <input type="hidden" name="b2s-profile-default" value="' . ((isset($defaultProfile)) ? $defaultProfile : '-1') . '">
                     <input type="hidden" name="b2s-twitter-default" value="' . ((isset($defaultTwitter)) ? $defaultTwitter : '0') . '">
                     <input type="hidden" name="b2s-best-times-default" value="' . ((isset($bestTimesDefault)) ? $bestTimesDefault : '0') . '">
-                    </div>                
-                    </div>
                     </div>';
         }
+        $content .='</div>
+                    </div>';
+
 
         $content .= ' <div class="b2s-meta-box-modal" id="b2sInfoMetaBoxModalSched" aria-hidden="true" style="display:none;">
                         <div class="b2s-meta-box-modal-dialog">
@@ -243,7 +246,7 @@ class B2S_PostBox {
             if ((isset($auth->{$m->id}) && isset($auth->{$m->id}[0]) && !empty($auth->{$m->id}[0]))) {
                 foreach ($auth->{$m->id} as $key => $value) {
                     if ($value->networkId == 2) {
-                        $content .= '<option data-mandant-id="' . esc_attr($m->id) . '" value="' . esc_attr($value->networkAuthId) . '"  ' . (((int) $value->networkAuthId == (int) $selectedTwitterId) ? 'selected' : '') . '>' . esc_html($value->networkUserName) . '</option>';
+                        $content .= '<option data-mandant-id="' . esc_attr($m->id) . '" value="' . esc_attr($value->networkAuthId) . '"  ' . (((int) $value->networkAuthId == (int) $selectedTwitterId) ? 'selected' : 'disabled="disabled"') . '>' . esc_html($value->networkUserName) . '</option>';
                     }
                 }
             }
@@ -304,7 +307,7 @@ class B2S_PostBox {
                     }
                 }
             }
-            
+
             global $wpdb;
             if ($wpdb->get_var("SHOW TABLES LIKE '{$wpdb->prefix}b2s_posts'") == $wpdb->prefix . 'b2s_posts') {
                 $lastPost = $wpdb->get_results($wpdb->prepare("SELECT publish_date FROM {$wpdb->prefix}b2s_posts WHERE post_id= %d ORDER BY publish_date DESC LIMIT 1", $postId));
@@ -317,7 +320,7 @@ class B2S_PostBox {
                 }
             }
         }
-        
+
         return array('active' => $autoPostActive, 'lastPostDate' => $lastPostDate, 'shareCount' => $shareCount);
     }
 

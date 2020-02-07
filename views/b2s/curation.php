@@ -95,7 +95,7 @@ $selSchedDate = (isset($_GET['schedDate']) && !empty($_GET['schedDate'])) ? date
                                             <div class="col-xs-12 col-sm-7 col-lg-9">
                                                 <div class="b2s-post-item-details-item-message-area">
                                                     <textarea id="b2s-post-curation-comment-image" class="form-control b2s-post-item-details-item-message-input" name="comment_image" placeholder="<?php esc_html_e('Write something...', 'blog2social'); ?>"></textarea>
-                                                    <button type="button" class="btn btn-sm b2s-post-item-details-item-message-emoji-btn">&#x263A;</button>
+                                                    <button type="button" class="btn btn-sm b2s-post-item-details-item-message-emoji-btn"><img src="<?php echo esc_url(plugins_url('/assets/images/b2s-emoji.png', B2S_PLUGIN_FILE)); ?>"/></button>
                                                 </div>
                                             </div>
                                         </div>
