@@ -11,7 +11,7 @@ jQuery(window).on("load", function () {
 
     //Editor Gutenberg
     //ref https://developer.wordpress.org/block-editor/data/data-core-editor/
-    if (wp && wp.data && wp.data.select && wp.data.subscribe) {
+    if (wp && wp.data && wp.data.select && wp.data.subscribe && wp.data.select('core/editor') != null) {
         var originalModifiedDate = new Date(wp.data.select('core/editor').getCurrentPostAttribute("modified"));
         wp.data.subscribe(function () {
             var isAutosavingPost = wp.data.select('core/editor').isAutosavingPost();

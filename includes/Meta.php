@@ -168,7 +168,9 @@ class B2S_Meta {
         $url = home_url();
         if (!is_home()) {
             $parts = parse_url($url);
-            $url = $parts['scheme'] . '://' . $parts['host'] . $_SERVER['REQUEST_URI'];
+            if (is_array($parts) && isset($parts['scheme']) && isset($parts['host'])) {
+                $url = $parts['scheme'] . '://' . $parts['host'] . $_SERVER['REQUEST_URI'];
+            }
         }
         echo '<meta property="og:url" content="' . esc_url(apply_filters('b2s_og_meta_url', $url)) . '"/>' . "\n";
     }

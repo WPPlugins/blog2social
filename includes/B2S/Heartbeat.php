@@ -38,7 +38,11 @@ class B2S_Heartbeat {
     public function deleteSchedPost() {
         $this->deleteUserSchedPost();
     }
-
+    
+    public function updateSchedTimePost(){
+        $this->updateUserSchedTimePost();
+    } 
+    
     private function postSchedToServer() {
         global $wpdb;
         $sendData = array();
