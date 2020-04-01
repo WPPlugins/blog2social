@@ -255,8 +255,8 @@ jQuery(document).on('click', '#b2s-btn-curation-share', function () {
             jQuery('.b2s-post-item-details-url-image').addClass('error');
             noContent = true;
         }
-        if (jQuery('.b2s-post-item-details-item-message-input').val().length === 0) {
-            jQuery('.b2s-post-item-details-item-message-input').addClass('error');
+        if (jQuery('#b2s-post-curation-comment-image').val().length === 0) {
+            jQuery('#b2s-post-curation-comment-image').addClass('error');
             noContent = true;
         }
     }
@@ -399,8 +399,8 @@ jQuery(document).on('click', '#b2s-btn-curation-customize', function () {
             jQuery('.b2s-post-item-details-url-image').addClass('error');
             noContent = true;
         }
-        if (jQuery('.b2s-post-item-details-item-message-input').val().length === 0) {
-            jQuery('.b2s-post-item-details-item-message-input').addClass('error');
+        if (jQuery('#b2s-post-curation-comment-image').val().length === 0) {
+            jQuery('#b2s-post-curation-comment-image').addClass('error');
             noContent = true;
         }
     }
@@ -509,8 +509,8 @@ jQuery(document).on('click', '#b2s-btn-curation-draft', function () {
             jQuery('.b2s-post-item-details-url-image').addClass('error');
             noContent = true;
         }
-        if (jQuery('.b2s-post-item-details-item-message-input').val().length === 0) {
-            jQuery('.b2s-post-item-details-item-message-input').addClass('error');
+        if (jQuery('#b2s-post-curation-comment-image').val().length === 0) {
+            jQuery('#b2s-post-curation-comment-image').addClass('error');
             noContent = true;
         }
     }

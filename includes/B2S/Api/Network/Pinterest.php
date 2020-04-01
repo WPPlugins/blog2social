@@ -74,8 +74,8 @@ class B2S_Api_Network_Pinterest {
         $cookie = $result['cookies'];
         $content = $result['body'];
         $csrfToken = '';
-        $appVersion = trim($this->cutFromTo($content, '"app_version": "', '"'));
-
+        $appVersion = trim($this->cutFromTo($content, '"app_version":"', '"'));
+        
         $loginData = array(
             "options" => array(
                 "username_or_email" => $username,

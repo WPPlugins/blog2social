@@ -346,3 +346,29 @@ body .fc-day-grid-event .fc-content{
     color: #79b333;
     border-bottom: 3px solid #79b333;
 }
+
+.fc-basicWeek-view .fc-day-header{
+    text-align: inherit !important;
+}
+
+.b2s-calendar-sched-new-post-btn{
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.fc-basicWeek-view .b2s-calendar-sched-new-post-btn{
+    float: right;
+}
+
+.fc-basicWeek-view .fc-day-header{
+    padding: 2px 4px;
+}
+
+.fc-month-view .b2s-calendar-sched-new-post-btn{
+    padding: 1px 4px;
+    position: absolute;
+}
+
+.b2sFavoriteStar {
+    display: none !important;
+}

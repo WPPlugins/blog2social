@@ -11,12 +11,10 @@ $showWebdaos = ($meta->is_webdados_active() && $b2sActive) ? 'block' : 'none';
 $getPages = unserialize(B2S_PLUGIN_PAGE_TITLE);
 $options = new B2S_Options(B2S_PLUGIN_BLOG_USER_ID);
 $autoPostLimit = 'none';
-$gmbAutoPostLimit = 'none';
 $autoPostCon = $options->_getOption('auto_post_import_condition');
 if ($autoPostCon !== false && is_array($autoPostCon) && isset($autoPostCon['count'])) {
     $con = unserialize(B2S_PLUGIN_AUTO_POST_LIMIT);
     $autoPostLimit = ($autoPostCon['count'] == $con[B2S_PLUGIN_USER_VERSION]) ? 'block' : 'none';
-    $gmbAutoPostLimit = (isset($autoPostCon['gmb_limit']) && (int) $autoPostCon['gmb_limit'] == 1) ? (($autoPostLimit == 'block') ? 'none' : 'block') : 'none';
 }
 $b2sLastVersion = get_option('b2s_plugin_version');
 $b2sPrivacyPolicy = get_option('B2S_PLUGIN_PRIVACY_POLICY_USER_ACCEPT_' . B2S_PLUGIN_BLOG_USER_ID);
@@ -72,11 +70,6 @@ if ($b2sPrivacyPolicy !== false) {
 <div class="panel panel-group b2s-auto-posting" style="display: <?php echo $autoPostLimit; ?>;">
     <div class="panel-body">
         <span class="glyphicon glyphicon-remove glyphicon-danger"></span> <?php esc_html_e('Autoposter limit has been reached', 'blog2social') ?> <br> <?php esc_html_e('Your daily limit for posting automatically has been reached.', 'blog2social'); ?>
-    </div>
-</div>
-<div class="panel panel-group b2s-auto-posting" style="display: <?php echo $gmbAutoPostLimit; ?>;">
-    <div class="panel-body">
-        <span class="glyphicon glyphicon-remove glyphicon-danger"></span> <?php esc_html_e('The Autoposter limit for Google My Business has been reached.', 'blog2social') ?> <br> <?php esc_html_e('Your daily limit of 10 posts per day for auto-posting on Google My Business has been reached.', 'blog2social'); ?>
     </div>
 </div>
 
@@ -213,6 +206,18 @@ if ($b2sPrivacyPolicy !== false) {
 <div class="panel panel-group b2s-network-auth-info b2s-left-border-success b2s-ship-settings-save" style="display: none;">
     <div class="panel-body">
         <span class="glyphicon glyphicon-ok glyphicon-success"></span> <?php esc_html_e('Your settings were successfully saved.', 'blog2social'); ?>
+    </div>
+</div>
+
+<!-- Info Repost -->
+<div class="panel panel-group b2s-left-border-danger b2s-re-post-no-content" style="display: none;">
+    <div class="panel-body">
+        <span class="glyphicon glyphicon-remove glyphicon-danger"></span> <?php esc_html_e('No posts found. Please try again with different filter options.', 'blog2social'); ?>
+    </div>
+</div>
+<div class="panel panel-group b2s-left-border-danger b2s-re-post-limit-error" style="display: none;">
+    <div class="panel-body">
+        <span class="glyphicon glyphicon-remove glyphicon-danger"></span> <?php echo esc_html__('Your limit for your quota of posts in your queue has been reached. Please detele posts from your queue before you add more', 'blog2social') . ((B2S_PLUGIN_USER_VERSION < 3) ? esc_html__(' or upgade your Blog2Social license to extend your quota.', 'blog2social') : '.'); ?>
     </div>
 </div>
 

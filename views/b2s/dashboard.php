@@ -14,7 +14,6 @@ $b2sGeneralOptions = get_option('B2S_PLUGIN_GENERAL_OPTIONS');
                 <?php if (!B2S_System::isblockedArea('B2S_DASHBOARD_MODUL_NEWS', B2S_PLUGIN_ADMIN)) { ?>
                     <div class="panel panel-default">
                         <div class="panel-body">
-                            <h4 class="b2s-dashboard-h4"><?php esc_html_e("What's New", "blog2social"); ?></h4>
                             <?php require_once (B2S_PLUGIN_DIR . 'views/b2s/widgets/content.php'); ?>
                             <div class="clearfix"></div>
                         </div>

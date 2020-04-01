@@ -6,9 +6,20 @@ var newSource = new Array();
 
 jQuery(document).ready(function () {
     jQuery('#b2s_calendar').fullCalendar({
+        header: {
+            left: 'title',
+            right: 'month,basicWeek, prev,next'
+        },
+        views: {
+            month: {
+                eventLimit: 2
+            },
+            basicWeek: {
+                eventLimit: false
+            }
+        },
         editable: b2s_has_premium,
         locale: b2s_calendar_locale,
-        eventLimit: 2,
         timeFormat: 'H:mm',
         eventSources: [curSource[0]],
         eventRender: function (event, element) {
@@ -16,13 +27,17 @@ jQuery(document).ready(function () {
             $header = jQuery("<div>").addClass("b2s-calendar-header").attr('data-b2s-id', event.b2s_id);
             $isRelayPost = '';
             $isCuratedPost = '';
+            $isRePost = '';
             if (event.post_type == 'b2s_ex_post') {
                 $isCuratedPost = ' (Curated Post)';
             }
             if (event.relay_primary_post_id > 0) {
                 $isRelayPost = ' (Retweet)';
             }
-            $network_name = jQuery("<span>").text(event.author + $isRelayPost + $isCuratedPost).addClass("network-name").css("display", "block");
+            if (event.b2s_sched_type == 5) {
+                $isRePost = ' (Re-Share)';
+            }
+            $network_name = jQuery("<span>").text(event.author + $isRelayPost + $isCuratedPost + $isRePost).addClass("network-name").css("display", "block");
             element.find(".fc-time").after($network_name);
             element.html(element.html());
             $parent = element.parent();
@@ -46,13 +61,19 @@ jQuery(document).ready(function () {
             }
         },
         dayRender: function (date, element) {
-            //TODO state to load
+            var view = jQuery('#b2s_calendar').fullCalendar('getView');
             if (!jQuery(element[0]).hasClass('fc-past')) {
                 var date = jQuery(element[0]).attr('data-date');
-                var sel_element = jQuery(element[0]).closest('div').next('div').find('td[data-date="' + date + '"]');
+                var sel_element = '';
+                if (view.type == 'month') {
+                    sel_element = jQuery(element[0]).closest('div').next('div').find('td[data-date="' + date + '"]');
+                } else {
+                    sel_element = jQuery('.fc-basicWeek-view').find('th[data-date="' + date + '"]');
+                }
                 $header = jQuery("<a>").html("+ <span class=\"hidden-sm hidden-xs\">" + jQuery("#b2sJSTextAddPost").val() + "</span>").addClass("b2s-calendar-sched-new-post-btn").attr('href', '#');
                 sel_element.append($header);
             }
+
         },
         eventDrop: function (event, delta, revertFunc) {
             jQuery.ajax({
@@ -373,7 +394,13 @@ jQuery(document).on('click', '.b2s-calendar-sched-new-post-btn', function () {
         return false;
     }
     jQuery('#b2s-show-post-type-modal').modal('show');
-    var selSchedDate = jQuery(this).parent('td').attr('data-date');
+    var view = jQuery('#b2s_calendar').fullCalendar('getView');
+    var selSchedDate;
+    if (view.type == 'month') {
+        selSchedDate = jQuery(this).parent('td').attr('data-date');
+    } else {
+        selSchedDate = jQuery(this).parent('th').attr('data-date');
+    }
     jQuery('#b2sSelSchedDate').val(selSchedDate);
     return false;
 });

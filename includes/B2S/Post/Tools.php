@@ -66,6 +66,7 @@ class B2S_Post_Tools {
             }
         }
         if (!empty($resultPostIds) && is_array($resultPostIds)) {
+            B2S_Heartbeat::getInstance()->deleteSchedPost();
             $resultPostIds = array_unique($resultPostIds);
             return array('result' => true, 'postId' => $resultPostIds, 'postCount' => count($resultPostIds), 'blogPostId' => $blogPostId);
         }

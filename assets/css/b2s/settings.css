@@ -145,3 +145,8 @@ ul.chosen-choices {
     display: inline-block;
     margin-right: 5px;
 }
+
+/*prevent themes to overwrite line-height, causing the words to shift to the top*/
+.toggle-off, .toggle-on {
+    line-height: 1.4 !important;
+}

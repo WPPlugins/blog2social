@@ -230,7 +230,7 @@ class B2S_Ship_Save {
 
         $printSchedDate = array();
         //mode: once schedule
-        if ($schedData['releaseSelect'] == 1 && is_array($schedData['date']) && isset($schedData['date'][0]) && !empty($schedData['date'][0]) && isset($schedData['time'][0]) && !empty($schedData['time'][0])) {
+        if (($schedData['releaseSelect'] == 1 || $schedData['releaseSelect'] == 5) && is_array($schedData['date']) && isset($schedData['date'][0]) && !empty($schedData['date'][0]) && isset($schedData['time'][0]) && !empty($schedData['time'][0])) {
             foreach ($schedData['date'] as $key => $date) {
                 if (isset($schedData['time'][$key]) && !empty($schedData['time'][$key])) {
                     //custom sched content

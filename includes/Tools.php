@@ -224,7 +224,13 @@ class B2S_Tools {
             return ($lang == 'en') ? 'https://www.blog2social.com/en/faq/index.php?action=artikel&lang=en&cat=3&id=116&artlang=en' : 'https://www.blog2social.com/de/faq/index.php?action=artikel&cat=3&id=116&artlang=de';
         }
         if($type == 'url_parameter'){
-            return ($lang == 'en') ? 'https://www.blog2social.com/en/faq/index.php?action=artikel&lang=en&cat=3&id=116&artlang=en' : 'https://www.blog2social.com/de/faq/index.php?action=artikel&cat=3&id=116&artlang=de';
+            return ($lang == 'en') ? 'https://www.blog2social.com/en/faq/index.php?action=artikel&cat=6&id=164&artlang=en' : 'https://www.blog2social.com/de/faq/index.php?action=artikel&cat=6&id=160&artlang=de';
+        }
+        if($type == 'network_mandant'){
+            return ($lang == 'en') ? 'https://www.blog2social.com/en/faq/index.php?action=artikel&cat=4&id=65&artlang=en' : 'https://www.blog2social.com/de/faq/index.php?action=artikel&cat=4&id=73&artlang=de';
+        }
+        if($type == 're_post'){
+            return ($lang == 'en') ? 'https://www.blog2social.com/en/faq/index.php?action=artikel&cat=3&id=165&artlang=en' : 'https://www.blog2social.com/de/faq/index.php?action=artikel&cat=3&id=162&artlang=de';
         }
     }
 
@@ -349,5 +355,41 @@ class B2S_Tools {
         );
     }
     
+    public static function getNoCacheData($blogUserId) {
+        $default = array(
+            1 => 0,
+            3 => 1,
+            19 => 1
+        );
+        if((int) $blogUserId >= 1) {
+            $changed = false;
+            require_once(B2S_PLUGIN_DIR . 'includes/Options.php');
+            $options = new B2S_Options((int) $blogUserId);
+            $linkNoCache = $options->_getOption("link_no_cache");
+            if ($linkNoCache != false) {
+                if(!is_array($linkNoCache)) {
+                    $fb_linkNoCache = (((int) $linkNoCache > 0) ? 1 : 0);
+                    $linkNoCache = $default;
+                    $linkNoCache[1] = $fb_linkNoCache;
+                    $changed = true;
+                } else {
+                    foreach ($default as $k => $v) {
+                        if(!isset($linkNoCache[$k])) {
+                            $linkNoCache[$k] = $v;
+                            $changed = true;
+                        }
+                    }
+                }
+            } else {
+                $linkNoCache = $default;
+                $changed = true;
+            }
+            if($changed) {
+                $options->_setOption('link_no_cache', $linkNoCache);
+            }
+            return $linkNoCache;
+        }
+        return $default;
+    }
     
 }

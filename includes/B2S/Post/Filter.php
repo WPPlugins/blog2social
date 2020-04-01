@@ -13,6 +13,7 @@ class B2S_Post_Filter {
     protected $searchPublishDate;
     protected $searchSchedDate;
     protected $postsPerPage;
+    protected $searchPostSharedById;
     protected $postAuthor;
 
     function __construct($type, $title = "", $authorId = 0, $postStatus = "", $schedDate = "", $postCat = "", $postType = "", $postShareStatus="", $postsPerPage = 15, $sharedById = 0) {  //type=all,publish,sched
@@ -66,7 +67,7 @@ class B2S_Post_Filter {
     }
 
     private function getPostShareStatusHtml() {
-        $typeData = array(array('key' => 'never', 'value' => __('not yet shared', 'blog2social')), array('key' => 'shared', 'value' => __('already shared', 'blog2social')), array('key' => 'scheduled', 'value' => __('currently scheduled', 'blog2social')));
+        $typeData = array(array('key' => 'never', 'value' => __('not yet shared', 'blog2social')), array('key' => 'shared', 'value' => __('already shared', 'blog2social')), array('key' => 'scheduled', 'value' => __('currently scheduled', 'blog2social')), array('key' => 'autopost', 'value' => __('autopost', 'blog2social')), array('key' => 'repost', 'value' => __('re-share', 'blog2social')));
         $type = '<div class="form-group"><select id="b2sSortPostShareStatus" name="b2sSortPostShareStatus" class="form-control b2s-select"><option value="">' . esc_html__('all statuses', 'blog2social') . '</option>';
         foreach ($typeData as $var) {
             $var = (object) $var;
@@ -154,7 +155,7 @@ class B2S_Post_Filter {
     private function getPostSharedByHtml() {
         $autor = '<div class="form-group"><select id="b2sSortPostSharedBy" name="b2sSortPostSharedBy" class="form-control b2s-select"><option value="0">' . esc_html__('shared by user', 'blog2social') . '</option>';
         foreach ($this->postAuthor as $var) {
-            $selected = ($var->ID == (int) $this->searchAuthorId) ? 'selected' : '';
+            $selected = ($var->ID == (int) $this->searchPostSharedById) ? 'selected' : '';
             $autorName = $var->display_name;
             //Bug: Converting json + PHP Extension
             if (function_exists('mb_strlen') && function_exists('mb_substr')) {
@@ -173,7 +174,9 @@ class B2S_Post_Filter {
                              </div>';
         if (B2S_PLUGIN_ADMIN && $this->type != 'draft-post') {
             $this->postFilter .= $this->getAutorHtml();
-            $this->postFilter .= $this->getPostSharedByHtml();
+            if($this->type != 'draft') {
+                $this->postFilter .= $this->getPostSharedByHtml();
+            }
         }
         if($this->type != 'draft') {
             $this->postFilter .= $this->getPostCatHtml();

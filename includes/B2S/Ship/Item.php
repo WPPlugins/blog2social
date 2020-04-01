@@ -2,7 +2,7 @@
 
 class B2S_Ship_Item {
 
-    private $allowTitleProfile = array(7, 9, 13, 15, 16, 21);
+    private $allowTitleProfile = array(6, 7, 9, 13, 15, 16, 21);
     private $allowTitlePage = array();
     private $allowTitleGroup = array();
     private $setPostFormat = array(1, 2, 3, 12, 19, 17);
@@ -12,7 +12,7 @@ class B2S_Ship_Item {
     private $allowTag = array(4, 9, 11, 16);
     private $limitTag = array();//networkId => Limit
     private $allowHtml = array(4, 11, 14);
-    private $showTitleProfile = array(4, 9, 11, 14, 16, 21);
+    private $showTitleProfile = array(4, 6, 9, 11, 14, 16, 21);
     private $showTitlePage = array(8, 19 => array(1)); //Xing Business Page
     private $showTitleGroup = array(8, 11, 19);
     private $onlyImage = array(6, 7, 12, 20, 21);
@@ -136,7 +136,7 @@ class B2S_Ship_Item {
             $dataString = $wpdb->get_var($sqlGetData);
             if ($dataString !== NULL && !empty($dataString)) {
                 $networkAuthData = unserialize($dataString);
-                if($networkAuthData != false && is_array($networkAuthData) && isset($networkAuthData['url_parameter'][0]['querys']) && !empty($networkAuthData['url_parameter'][0]['querys'])) {
+                if(!empty($this->postUrl) && $networkAuthData != false && is_array($networkAuthData) && isset($networkAuthData['url_parameter'][0]['querys']) && !empty($networkAuthData['url_parameter'][0]['querys'])) {
                     $this->postUrl = B2S_Util::addUrlParameter($this->postUrl, $networkAuthData['url_parameter'][0]['querys']);
                 }
             }
@@ -840,11 +840,9 @@ class B2S_Ship_Item {
     }
 
     private function getHashTagsString($add = "\n\n", $limit = 0) {
-        //WooCommerce keyword support
-        if ($this->postData->post_type == 'product' && taxonomy_exists('product_tag')) {
-            $hashTagsData = get_the_terms($this->postId, 'product_tag');
-        } else {
-            $hashTagsData = get_the_tags($this->postId);
+        $hashTagsData = get_the_tags($this->postId);
+        if(($hashTagsData == false || empty($hashTagsData)) && taxonomy_exists($this->postData->post_type . '_tag')) {
+            $hashTagsData = get_the_terms($this->postId, $this->postData->post_type . '_tag');
         }
         $hashTags = '';
         if (is_array($hashTagsData) && !empty($hashTagsData)) {
@@ -914,6 +912,9 @@ class B2S_Ship_Item {
         $tags .= '<div class="b2s-post-item-details-tag-title"> ' . esc_html__('Hashtags', 'blog2social') .' '. $info.' </div>';
         $tags .= '<div class="b2s-post-item-details-tag-input form-inline">';
         $posttags = get_the_tags($this->postId);
+        if(($posttags == false || empty($posttags)) && taxonomy_exists($this->postData->post_type . '_tag')) {
+            $posttags = get_the_terms($this->postId, $this->postData->post_type . '_tag');
+        }
         $countTags = 0;
         $limit = false;
         if ($posttags && $allowTags) {

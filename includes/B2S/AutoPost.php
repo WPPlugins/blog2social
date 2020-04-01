@@ -45,7 +45,7 @@ class B2S_AutoPost {
             $dataString = $wpdb->get_var($sqlGetData);
             if ($dataString !== NULL && !empty($dataString)) {
                 $networkAuthData = unserialize($dataString);
-                if($networkAuthData != false && is_array($networkAuthData) && isset($networkAuthData['url_parameter'][0]['querys']) && !empty($networkAuthData['url_parameter'][0]['querys'])) {
+                if(!empty($this->url) && $networkAuthData != false && is_array($networkAuthData) && isset($networkAuthData['url_parameter'][0]['querys']) && !empty($networkAuthData['url_parameter'][0]['querys'])) {
                     $this->url = B2S_Util::addUrlParameter($this->url, $networkAuthData['url_parameter'][0]['querys']);
                 }
             }
@@ -131,6 +131,7 @@ class B2S_AutoPost {
                     if ($this->allowHashTag) {
                         $postData['content'] .= $this->getHashTagsString();
                     }
+                    $postData['custom_title'] = strip_tags($this->title);
                 } else {
                     return false;
                 }

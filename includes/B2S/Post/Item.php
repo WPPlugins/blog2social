@@ -94,15 +94,23 @@ class B2S_Post_Item {
                 $leftJoinWhere .= ' AND b2s.post_id IS NOT NULL AND b2s.publish_date != "0000-00-00 00:00:00" AND  b2s.publish_error_code = ""  AND b2s.hide = 0';
             } else if ($this->searchPostShareStatus == 'scheduled') {
                 $leftJoinWhere .= ' AND b2s.post_id IS NOT NULL AND b2s.sched_date != "0000-00-00 00:00:00" AND b2s.sched_date_utc > "' . gmdate("Y-m-d H:i:s") . '" AND  b2s.post_for_relay=0 AND b2s.post_for_approve = 0 AND b2s.hide = 0';
+            } else if ($this->searchPostShareStatus == 'autopost') {
+                $leftJoinWhere .= ' AND b2s.post_id IS NOT NULL AND b2s.sched_type = 3 AND  b2s.post_for_relay=0 AND b2s.post_for_approve = 0 AND b2s.hide = 0';
+            } else if ($this->searchPostShareStatus == 'repost') {
+                $leftJoinWhere .= ' AND b2s.post_id IS NOT NULL AND b2s.sched_type = 5 AND  b2s.post_for_relay=0 AND b2s.post_for_approve = 0 AND b2s.hide = 0';
             } else {
                 //never
                 $leftJoinWhere .= " AND b2s.post_id IS NULL";
             }
         }
         
-        if ($this->searchPostSharedById > 0) {
-            $leftJoin3 = "LEFT JOIN `{$wpdb->prefix}b2s_posts` b2s on posts.ID = b2s.post_id";
-            $leftJoinWhere .= " AND b2s.blog_user_id = ".$this->searchPostSharedById;
+        if ($this->searchPostSharedById > 0 && $this->type != 'draft' && $this->type != 'draft-post') {
+            if($this->type == 'all' || $this->type == 'favorites') {
+                $leftJoin3 = "LEFT JOIN `{$wpdb->prefix}b2s_posts` b2s on posts.ID = b2s.post_id";
+                $leftJoinWhere .= " AND b2s.blog_user_id = ".$this->searchPostSharedById;
+            } else {
+                $leftJoinWhere .= " AND filter.blog_user_id = ".$this->searchPostSharedById;
+            }
         }
 
         $postTypes = " ";
@@ -141,7 +149,7 @@ class B2S_Post_Item {
                 AND  $postTypes $leftJoinWhere
 		ORDER BY `" . $order . "` " . $sortType . "
                 LIMIT " . (($this->currentPage - 1) * $this->results_per_page) . "," . $this->results_per_page;
-
+                
             $this->postData = $wpdb->get_results($sqlPosts);
             $sqlPostsTotal = "SELECT DISTINCT posts.`ID`
 		FROM `$wpdb->posts` posts $leftJoin $leftJoin2 $leftJoin3
@@ -194,7 +202,7 @@ class B2S_Post_Item {
                     $sqlPostsTotal = "SELECT COUNT(posts.`ID`)
                             FROM `$wpdb->posts` posts $leftJoin $leftJoin2
                                 INNER JOIN(
-                                        SELECT a.`post_id`
+                                        SELECT a.`post_id`, a.`blog_user_id`
                                             FROM `{$wpdb->prefix}b2s_posts` a
                                                  WHERE $addSearchShowByDate $where
                                          ) filter
@@ -207,7 +215,7 @@ class B2S_Post_Item {
                     $sqlPostsTotal = "SELECT posts.`ID`, DATE_FORMAT(filter.`sched_date`,'%Y-%m-%d') AS sched
                             FROM `$wpdb->posts` posts $leftJoin $leftJoin2
                                 INNER JOIN(
-                                        SELECT a.`post_id`, a.`sched_date`
+                                        SELECT a.`post_id`, a.`sched_date`, a.`blog_user_id`
                                             FROM `{$wpdb->prefix}b2s_posts` a $addInnerJoinLeftJoin $addInnerJoinLeftJoinNetwork
                                                  WHERE $addInnnerJoinLeftJoinWhere $addInnnerJoinLeftJoinWhereNetwork $addSearchShowByDate $where 
                                          ) filter
@@ -282,9 +290,10 @@ class B2S_Post_Item {
         
         if ($this->type == 'favorites') {
             if ($wpdb->get_var("SHOW TABLES LIKE '{$wpdb->prefix}b2s_posts_favorites'") == $wpdb->prefix . 'b2s_posts_favorites') {
-                $sqlPosts = "SELECT {$wpdb->prefix}b2s_posts_favorites.`ID` AS favorite_id, posts.`ID`, {$wpdb->prefix}b2s_posts_favorites.`post_id`, posts.post_author, posts.post_type, posts.post_title 
+                $sqlPosts = "SELECT DISTINCT {$wpdb->prefix}b2s_posts_favorites.`ID` AS favorite_id, posts.`ID`, {$wpdb->prefix}b2s_posts_favorites.`post_id`, posts.post_author, posts.post_type, posts.post_title, posts.post_date, posts.post_status, b2s_drafts.blog_user_id as draft_blog_user_id 
 		FROM `$wpdb->posts` posts LEFT JOIN {$wpdb->prefix}b2s_posts_favorites ON {$wpdb->prefix}b2s_posts_favorites.post_id = posts.ID $leftJoin $leftJoin2 $leftJoin3 
-		WHERE {$wpdb->prefix}b2s_posts_favorites.`blog_user_id` = " . B2S_PLUGIN_BLOG_USER_ID . "  
+                LEFT JOIN ( SELECT post_id, blog_user_id FROM {$wpdb->prefix}b2s_posts_drafts WHERE blog_user_id = " . B2S_PLUGIN_BLOG_USER_ID . " AND save_origin = 0 ) as b2s_drafts ON posts.ID = b2s_drafts.post_id		
+                WHERE {$wpdb->prefix}b2s_posts_favorites.`blog_user_id` = " . B2S_PLUGIN_BLOG_USER_ID . "  
                 AND $postTypes 
                 AND $addSearchType 
                 $addSearchAuthorId $addSearchPostTitle $addNotAdmin $leftJoinWhere 
@@ -292,13 +301,34 @@ class B2S_Post_Item {
                 LIMIT " . (($this->currentPage - 1) * $this->results_per_page) . "," . $this->results_per_page;
                 $this->postData = $wpdb->get_results($sqlPosts);
 
-                $sqlPostsTotal = "SELECT COUNT(*)
+                $sqlPostsTotal = "SELECT DISTINCT posts.`ID` 
 		FROM `$wpdb->posts` posts LEFT JOIN {$wpdb->prefix}b2s_posts_favorites ON {$wpdb->prefix}b2s_posts_favorites.post_id = posts.ID $leftJoin $leftJoin2 $leftJoin3 
 		WHERE {$wpdb->prefix}b2s_posts_favorites.`blog_user_id` = " . B2S_PLUGIN_BLOG_USER_ID . " 
                 AND $postTypes 
                 AND $addSearchType 
                 $addSearchAuthorId $addSearchPostTitle $addNotAdmin $leftJoinWhere";
-                $this->postTotal = $wpdb->get_var($sqlPostsTotal);
+                $this->postTotal = count($wpdb->get_results($sqlPostsTotal));
+            }
+        }
+        
+        if($this->type == 'repost') {
+            if ($wpdb->get_var("SHOW TABLES LIKE '{$wpdb->prefix}b2s_posts'") == $wpdb->prefix . 'b2s_posts') {
+                $sqlPosts = "SELECT DISTINCT b2s_posts.blog_user_id, posts.`ID`, posts.post_author, posts.post_type, posts.post_title 
+		FROM `$wpdb->posts` posts LEFT JOIN {$wpdb->prefix}b2s_posts AS b2s_posts ON b2s_posts.post_id = posts.ID
+                WHERE b2s_posts.`sched_type` = 5  
+                AND b2s_posts.`hide` = '0' 
+                AND b2s_posts.`publish_date` = '0000-00-00 00:00:00' 
+                AND b2s_posts.`blog_user_id` = " . B2S_PLUGIN_BLOG_USER_ID . " 
+		ORDER BY b2s_posts.`sched_date` ASC";
+                $this->postData = $wpdb->get_results($sqlPosts);
+
+                $sqlPostsTotal = "SELECT DISTINCT posts.`ID` 
+		FROM `$wpdb->posts` posts LEFT JOIN {$wpdb->prefix}b2s_posts AS b2s_posts ON b2s_posts.post_id = posts.ID
+                WHERE b2s_posts.`sched_type` = 5  
+                AND b2s_posts.`hide` = '0' 
+                AND b2s_posts.`publish_date` = '0000-00-00 00:00:00' 
+                AND b2s_posts.`blog_user_id` = " . B2S_PLUGIN_BLOG_USER_ID;
+                $this->postTotal = count($wpdb->get_results($sqlPostsTotal));
             }
         }
     }
@@ -312,6 +342,8 @@ class B2S_Post_Item {
                 $text = esc_html__('You have not saved any drafts.', 'blog2social');
             } elseif ($this->type == 'favorites') {
                 $text = esc_html__('You have not saved any favorites.', 'blog2social');
+            } elseif ($this->type == 'repost') {
+                $text = esc_html__('You have no posts in your queue.', 'blog2social');
             } else {                
                 $text = esc_html__('You have not published or scheduled any posts.', 'blog2social');
             }
@@ -366,9 +398,9 @@ class B2S_Post_Item {
             }
 
             if ($this->type == 'publish' || $this->type == 'notice') {
-                $userInfo = get_user_meta($var->blog_user_id);
                 $countPublish = $this->getPostCount($var->ID);
                 $lastPublish = $this->getLastPost($var->ID);
+                $userInfo = get_user_meta($lastPublish['user']);
                 $this->postItem .= '<li class="list-group-item">
                                         <div class="media">
                                             <img class="post-img-10 pull-left hidden-xs" src="' . plugins_url('/assets/images/b2s/' . $postType . '-icon.png', B2S_PLUGIN_FILE) . '" alt="posttype">
@@ -379,7 +411,7 @@ class B2S_Post_Item {
                                                         <a class="btn btn-primary hidden-xs btn-sm" href="admin.php?page=blog2social-ship&postId=' . $var->ID . '">' . esc_html__('Re-share this post', 'blog2social') . '</a>
                                                             <button type="button" class="btn btn-primary btn-sm b2sDetailsPublishPostBtn" data-search-date="' . esc_attr($this->searchShowByDate) . '" data-post-id="' . esc_attr($var->ID) . '"><i class="glyphicon glyphicon-chevron-down"></i> ' . esc_html__('Details', 'blog2social') . '</button>
                                                         </span>
-                                                        <p class="info hidden-xs"><a class="b2sDetailsPublishPostTriggerLink" href="#"><span class="b2s-publish-count" data-post-id="' . esc_attr($var->ID) . '">' . esc_html($countPublish) . '</span> ' . esc_html__('shared social media posts', 'blog2social') . '</a> | ' . sprintf(esc_html__('latest share by %s', 'blog2social'), '<a href="' . esc_url(get_author_posts_url($var->blog_user_id)) . '">' . esc_html((isset($userInfo['nickname'][0]) ? $userInfo['nickname'][0] : '-')) . '</a>') . ' ' . esc_html(B2S_Util::getCustomDateFormat($lastPublish, substr(B2S_LANGUAGE, 0, 2))) . '</p>
+                                                        <p class="info hidden-xs"><a class="b2sDetailsPublishPostTriggerLink" href="#"><span class="b2s-publish-count" data-post-id="' . esc_attr($var->ID) . '">' . esc_html($countPublish) . '</span> ' . esc_html__('shared social media posts', 'blog2social') . '</a> | ' . sprintf(esc_html__('latest share by %s', 'blog2social'), '<a href="' . esc_url(get_author_posts_url($lastPublish['user'])) . '">' . esc_html((isset($userInfo['nickname'][0]) ? $userInfo['nickname'][0] : '-')) . '</a>') . ' ' . esc_html(B2S_Util::getCustomDateFormat($lastPublish['date'], substr(B2S_LANGUAGE, 0, 2))) . '</p>
                                                     </div>
                                                     <div class="pull-left">
                                                         <div class="b2s-post-publish-area" data-post-id="' . esc_attr($var->ID) . '"></div>
@@ -390,9 +422,9 @@ class B2S_Post_Item {
             }
 
             if ($this->type == 'sched') {
-                $userInfo = get_user_meta($var->blog_user_id);
                 $schedPublish = $this->getPostCount($var->ID);
                 $nextSched = $this->getLastPost($var->ID);
+                $userInfo = get_user_meta($nextSched['user']);
 
                 $this->postItem .= '<li class="list-group-item">
                                         <div class="media">
@@ -403,7 +435,7 @@ class B2S_Post_Item {
                                                         <span class="pull-right">
                                                             <button type="button" class="btn btn-primary btn-sm b2sDetailsSchedPostBtn" data-search-network="' . esc_attr($this->searchShowByNetwork) . '" data-search-date="' . esc_attr($this->searchShowByDate) . '" data-post-id="' . esc_attr($var->ID) . '"><i class="glyphicon glyphicon-chevron-down"></i> ' . esc_html__('Details', 'blog2social') . '</button>
                                                         </span>
-                                                        <p class="info hidden-xs"><a class="b2sDetailsSchedPostTriggerLink" href="#"><span class="b2s-sched-count" data-post-id="' . esc_attr($var->ID) . '">' . esc_html($schedPublish) . '</span> ' . esc_html__('scheduled social media posts', 'blog2social') . '</a> | ' . sprintf(esc_html__('next share by %s', 'blog2social'), '<a href="' . esc_url(get_author_posts_url($var->blog_user_id)) . '">' . esc_html((isset($userInfo['nickname'][0]) ? $userInfo['nickname'][0] : '-')) . '</a>') . ' ' . esc_html(B2S_Util::getCustomDateFormat($nextSched, substr(B2S_LANGUAGE, 0, 2))) . '</p>
+                                                        <p class="info hidden-xs"><a class="b2sDetailsSchedPostTriggerLink" href="#"><span class="b2s-sched-count" data-post-id="' . esc_attr($var->ID) . '">' . esc_html($schedPublish) . '</span> ' . esc_html__('scheduled social media posts', 'blog2social') . '</a> | ' . sprintf(esc_html__('next share by %s', 'blog2social'), '<a href="' . esc_url(get_author_posts_url($nextSched['user'])) . '">' . esc_html((isset($userInfo['nickname'][0]) ? $userInfo['nickname'][0] : '-')) . '</a>') . ' ' . esc_html(B2S_Util::getCustomDateFormat($nextSched['date'], substr(B2S_LANGUAGE, 0, 2))) . '</p>
                                                     </div>
                                                     <div class="pull-left">
                                                         <div class="b2s-post-sched-area" data-post-id="' . $var->ID . '"></div>
@@ -486,6 +518,8 @@ class B2S_Post_Item {
             
             if ($this->type == 'favorites') {
                 $userInfo = get_user_meta($var->post_author);
+                $lastPublish = $this->getLastPublish($var->ID);
+                $lastPublish = ($lastPublish != false) ? ' | ' . __('last shared on social media', 'blog2social') . ' ' . B2S_Util::getCustomDateFormat($lastPublish, substr(B2S_LANGUAGE, 0, 2)) : '';
 
                 $this->postItem .= '<li class="list-group-item b2s-favorite-list-entry" data-post-id="' . esc_attr($var->ID) . '">
                                 <div class="media">
@@ -494,12 +528,41 @@ class B2S_Post_Item {
                                     <div class="media-body">
                                             <strong><a target="_blank" href="' . esc_url(get_permalink($var->post_id)) . '">' . esc_html($postTitle) . '</a></strong>
                                         <span class="pull-right b2s-publish-btn">
-                                            <a class="btn btn-primary btn-sm publishPostBtn" href="admin.php?page=blog2social-ship&postId=' . $var->ID . '&type=draft">' . esc_html__('Share on Social Media', 'blog2social') . '</a>
-                                        </span>
-                                        <p class="info hidden-xs">#' . esc_html($var->ID . ' | ' . __('Author', 'blog2social')) . ' <a href="' . esc_url(get_author_posts_url($var->post_author)) . '">' . esc_html((isset($userInfo['nickname'][0]) ? $userInfo['nickname'][0] : '-')) . '</a></p>
+                                            <a class="btn btn-primary btn-sm publishPostBtn" href="admin.php?page=blog2social-ship&postId=' . $var->ID . '">' . esc_html__('Share on Social Media', 'blog2social') . '</a>
+                                        </span>'.
+                                    ((isset($var->draft_blog_user_id) && $var->draft_blog_user_id != NULL && $var->draft_blog_user_id == B2S_PLUGIN_BLOG_USER_ID) ?
+                                        '<span class="pull-right b2s-publish-btn">
+                                            <a class="btn btn-default btn-sm loadDraftBtn" href="admin.php?page=blog2social-ship&postId=' . $var->ID . (!empty($selectSchedDate) ? '&schedDate=' . $selectSchedDate : '') . '&type=draft">' . esc_html__('load Draft', 'blog2social') . '</a>
+                                        </span>' : '')
+                                        . '<p class="info hidden-xs">#' . esc_html($var->ID . ' | ' . __('Author', 'blog2social')) . ' <a href="' . esc_url(get_author_posts_url($var->post_author)) . '">' . esc_html((isset($userInfo['nickname'][0]) ? $userInfo['nickname'][0] : '-')) . '</a> | ' . esc_html($postStatus[trim(strtolower($var->post_status))] . ' ' . __('on blog', 'blog2social')) . ': ' . esc_html(B2S_Util::getCustomDateFormat($var->post_date, substr(B2S_LANGUAGE, 0, 2)) . $lastPublish) . '</p>
                                     </div>
                                 </div>
                             </li>';
+            }
+            
+            if ($this->type == 'repost') {
+                $schedPublish = $this->getPostCount($var->ID);
+                $nextSched = $this->getLastPost($var->ID);
+                $userInfo = get_user_meta($nextSched['user']);
+
+                $this->postItem .= '<li class="list-group-item" data-type="post">
+                                        <div class="media">
+                                            <input class="pull-left checkbox-item b2s-re-post-queue-checkbox" data-blog-post-id="' . esc_attr($var->ID) . '" name="selected-checkbox-item" value="' . esc_attr($var->ID) . '" type="checkbox">
+                                            <img class="post-img-10 pull-left hidden-xs" src="' . plugins_url('/assets/images/b2s/' . $postType . '-icon.png', B2S_PLUGIN_FILE) . '" alt="posttype">
+                                            <div class="media-body">
+                                                <div class="media-head">
+                                                    <span class="pull-right">
+                                                        <button type="button" class="btn btn-primary btn-sm b2sDetailsSchedPostBtn" data-post-id="' . esc_attr($var->ID) . '"><i class="glyphicon glyphicon-chevron-down"></i> ' . esc_html__('Details', 'blog2social') . '</button>
+                                                    </span>
+                                                    <strong><a target="_blank" href="' . esc_url(get_permalink($var->ID)) . '">' . esc_html($postTitle) . '</a></strong>' . $curated . '
+                                                    <p class="info hidden-xs"><a data-post-id="' . esc_attr($var->ID) . '" class="b2sDetailsSchedPostTriggerLink" href="#"><span class="b2s-sched-count" data-post-id="' . esc_attr($var->ID) . '">' . esc_html($schedPublish) . '</span> ' . esc_html__('scheduled social media posts', 'blog2social') . '</a> | ' . sprintf(esc_html__('next share by %s', 'blog2social'), '<a href="' . esc_url(get_author_posts_url($nextSched['user'])) . '">' . esc_html((isset($userInfo['nickname'][0]) ? $userInfo['nickname'][0] : '-')) . '</a>') . ' ' . esc_html(B2S_Util::getCustomDateFormat($nextSched['date'], substr(B2S_LANGUAGE, 0, 2))) . '</p>
+                                                </div>
+                                                <div class="pull-left">
+                                                    <div class="b2s-post-sched-area" data-post-id="' . $var->ID . '"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>';
             }
         }
 
@@ -518,6 +581,9 @@ class B2S_Post_Item {
             if ($this->type == 'approve') {
                 $addSearchShowByDate = (!empty($this->searchShowByDate)) ? " (DATE_FORMAT(posts.publish_date,'%Y-%m-%d') = '" . $this->searchShowByDate . "' OR DATE_FORMAT(posts.sched_date,'%Y-%m-%d') = '" . $this->searchShowByDate . "') AND " : '';
                 $where = ' posts.`post_for_approve` = 1 AND (posts.`publish_date` != "0000-00-00 00:00:00" OR posts.`sched_date_utc` <= "' . gmdate('Y-m-d H:i:s') . '")';
+            } else if ($this->type == 'repost') {
+                $addSearchShowByDate = '';
+                $where = ' posts.`publish_date` = "0000-00-00 00:00:00" AND posts.`sched_type` = 5 AND posts.`hide` = 0';
             } else {
                 $addSearchShowByDate = (!empty($this->searchShowByDate)) ? (($this->type == 'publish' || $this->type == 'notice') ? " AND DATE_FORMAT(posts.publish_date,'%Y-%m-%d') = '" . $this->searchShowByDate . "' " : " AND DATE_FORMAT(posts.sched_date,'%Y-%m-%d') = '" . $this->searchShowByDate . "' ") : '';
                 $addWhere = ($this->type == 'notice') ? ' AND posts.`publish_error_code` != "" ' : ' AND posts.`publish_error_code` = "" ';
@@ -536,11 +602,22 @@ class B2S_Post_Item {
             $order = ($this->type == 'publish' || $this->type == 'notice') ? " `publish_date` DESC" : " `sched_date` ASC ";
             $addWhere = ($this->type == 'notice') ? ' AND `publish_error_code` != "" ' : ' AND `publish_error_code` = "" ';
             $where = ($this->type == 'publish' || $this->type == 'notice') ? " `post_for_approve`= 0 AND (`sched_date`= '0000-00-00 00:00:00' OR (`sched_type` = 3 AND `publish_date` != '0000-00-00 00:00:00')) " . $addWhere : " (`sched_type` != 3 OR (`sched_type` = 3 AND `publish_date` = '0000-00-00 00:00:00')) AND ((`sched_date_utc` != '0000-00-00 00:00:00' AND `post_for_approve` = 0) OR (`sched_date_utc` >= '" . gmdate('Y-m-d H:i:s') . "' AND `post_for_approve` = 1)) AND `publish_date` = '0000-00-00 00:00:00'";
+            $where .= ($this->type == 'repost') ? ' AND `sched_type` = 5 ' : '';
             $fields = ($this->type == 'publish' || $this->type == 'notice') ? "publish_date" : "sched_date";
-            $sqlLast = "SELECT $fields FROM `{$wpdb->prefix}b2s_posts` WHERE $where $addNotAdmin AND `hide` = 0 AND `post_id` = " . $post_id . " ORDER BY $order LIMIT 1";
-            return $wpdb->get_var($sqlLast);
+            $sqlLast = "SELECT $fields, blog_user_id FROM `{$wpdb->prefix}b2s_posts` WHERE $where $addNotAdmin AND `hide` = 0 AND `post_id` = " . $post_id . " ORDER BY $order LIMIT 1";
+            $result = $wpdb->get_results($sqlLast);
+            if (!empty($result)) {
+                $date = date('Y-m-d H:i:s');
+                if(($this->type == 'publish' || $this->type == 'notice') && isset($result[0]->publish_date)) {
+                    $date = $result[0]->publish_date;
+                } elseif(isset($result[0]->sched_date)) {
+                    $date = $result[0]->sched_date;
+                }
+                $user = (isset($result[0]->blog_user_id) && (int) $result[0]->blog_user_id > 0) ? (int) $result[0]->blog_user_id : 0;
+                return array('date' => $date, 'user' => $user);
+            }
         }
-        return date('Y-m-d H:i:s');
+        return array('date' => date('Y-m-d H:i:s'), 'user' => 0);
     }
 
     private function getLastPublish($post_id = 0) {
@@ -605,7 +682,7 @@ class B2S_Post_Item {
             $addWhere = ($type == 'notice') ? ' AND `' . $wpdb->prefix . 'b2s_posts`.`publish_error_code` != "" ' : ' AND `' . $wpdb->prefix . 'b2s_posts`.`publish_error_code` = "" ';
             $sqlData = $wpdb->prepare("SELECT `{$wpdb->prefix}b2s_posts`.`id`,`blog_user_id`, `sched_date`,`publish_date`,`publish_link`,`sched_type`,`publish_error_code`,`{$wpdb->prefix}b2s_posts_network_details`.`network_id`,`{$wpdb->prefix}b2s_posts_network_details`.`network_type`, `{$wpdb->prefix}b2s_posts_network_details`.`network_auth_id`, `{$wpdb->prefix}b2s_posts_network_details`.`network_display_name` FROM `{$wpdb->prefix}b2s_posts` LEFT JOIN `{$wpdb->prefix}b2s_posts_network_details` ON `{$wpdb->prefix}b2s_posts`.`network_details_id` = `{$wpdb->prefix}b2s_posts_network_details`.`id` WHERE `{$wpdb->prefix}b2s_posts`.`hide` = 0 AND `{$wpdb->prefix}b2s_posts`.`post_for_approve`= 0  AND (`{$wpdb->prefix}b2s_posts`.`sched_date` = '0000-00-00 00:00:00' OR (`{$wpdb->prefix}b2s_posts`.`sched_type` = 3 AND `{$wpdb->prefix}b2s_posts`.`publish_date` != '0000-00-00 00:00:00')) $addWhere $addNotAdminPosts $addSearchShowByDate AND `{$wpdb->prefix}b2s_posts`.`post_id` = %d ORDER BY `{$wpdb->prefix}b2s_posts`.`publish_date` DESC", $post_id);
             $result = $wpdb->get_results($sqlData);
-            $specialPostingData = array(3 => esc_html__('Auto-Posting', 'blog2social'), 4 => esc_html__('Retweet', 'blog2social'));
+            $specialPostingData = array(3 => esc_html__('Auto-Posting', 'blog2social'), 4 => esc_html__('Retweet', 'blog2social'), 5 => esc_html__('Re-Share', 'blog2social'));
             if (!empty($result) && is_array($result)) {
                 $networkType = unserialize(B2S_PLUGIN_NETWORK_TYPE);
                 $networkName = unserialize(B2S_PLUGIN_NETWORK);
@@ -738,23 +815,32 @@ class B2S_Post_Item {
             $addSearchShowByDate = (!empty($showByDate)) ? " AND DATE_FORMAT(`{$wpdb->prefix}b2s_posts`.`sched_date`,'%%Y-%%m-%%d') = '" . $showByDate . "' " : '';
             $addSearchShowByNetwork = ((int) $showByNetwork > 0) ? " AND `{$wpdb->prefix}b2s_posts_network_details`.`network_id` = '" . $showByNetwork . "' " : '';
             $addSearchUserAuthId = ($userAuthId != 0) ? " AND `{$wpdb->prefix}b2s_posts_network_details`.`network_auth_id` =" . $userAuthId . " " : '';
+            
+            $addSearchRepost = '';
+            if($this->type == 'repost') {
+                $addSearchRepost = ' AND `' . $wpdb->prefix . 'b2s_posts`.`sched_type` = 5 ';
+            }
 
-            $sqlData = $wpdb->prepare("SELECT `{$wpdb->prefix}b2s_posts`.`id`, `{$wpdb->prefix}b2s_posts`.`post_id`,`blog_user_id`,`last_edit_blog_user_id`,`v2_id`, `sched_date`, `sched_date_utc`, `sched_type`, `relay_primary_post_id`, `{$wpdb->prefix}b2s_posts_network_details`.`network_id`,`{$wpdb->prefix}b2s_posts_network_details`.`network_auth_id`,`{$wpdb->prefix}b2s_posts_network_details`.`network_type`,`{$wpdb->prefix}b2s_posts_network_details`.`network_display_name` FROM `{$wpdb->prefix}b2s_posts` LEFT JOIN `{$wpdb->prefix}b2s_posts_network_details` ON `{$wpdb->prefix}b2s_posts`.`network_details_id` = `{$wpdb->prefix}b2s_posts_network_details`.`id` WHERE `{$wpdb->prefix}b2s_posts`.`hide` = 0 AND ((`{$wpdb->prefix}b2s_posts`.`sched_date_utc` != '0000-00-00 00:00:00' AND `{$wpdb->prefix}b2s_posts`.`post_for_approve` = 0) OR (`{$wpdb->prefix}b2s_posts`.`sched_date_utc` >= '" . gmdate('Y-m-d H:i:s') . "' AND `{$wpdb->prefix}b2s_posts`.`post_for_approve` = 1)) AND (`{$wpdb->prefix}b2s_posts`.`sched_type` != 3 OR (`{$wpdb->prefix}b2s_posts`.`sched_type` = 3 AND `{$wpdb->prefix}b2s_posts`.`publish_date` = '0000-00-00 00:00:00'))  AND `{$wpdb->prefix}b2s_posts`.`publish_date` = '0000-00-00 00:00:00' $addNotAdminPosts $addSearchShowByDate $addSearchShowByNetwork $addSearchUserAuthId AND `{$wpdb->prefix}b2s_posts`.`post_id` = %d ORDER BY `{$wpdb->prefix}b2s_posts`.`sched_date` ASC ", $post_id);
+            $sqlData = $wpdb->prepare("SELECT `{$wpdb->prefix}b2s_posts`.`id`, `{$wpdb->prefix}b2s_posts`.`post_id`,`blog_user_id`,`last_edit_blog_user_id`,`v2_id`, `sched_date`, `sched_date_utc`, `sched_type`, `relay_primary_post_id`, `{$wpdb->prefix}b2s_posts_network_details`.`network_id`,`{$wpdb->prefix}b2s_posts_network_details`.`network_auth_id`,`{$wpdb->prefix}b2s_posts_network_details`.`network_type`,`{$wpdb->prefix}b2s_posts_network_details`.`network_display_name` FROM `{$wpdb->prefix}b2s_posts` LEFT JOIN `{$wpdb->prefix}b2s_posts_network_details` ON `{$wpdb->prefix}b2s_posts`.`network_details_id` = `{$wpdb->prefix}b2s_posts_network_details`.`id` WHERE `{$wpdb->prefix}b2s_posts`.`hide` = 0 AND ((`{$wpdb->prefix}b2s_posts`.`sched_date_utc` != '0000-00-00 00:00:00' AND `{$wpdb->prefix}b2s_posts`.`post_for_approve` = 0) OR (`{$wpdb->prefix}b2s_posts`.`sched_date_utc` >= '" . gmdate('Y-m-d H:i:s') . "' AND `{$wpdb->prefix}b2s_posts`.`post_for_approve` = 1)) AND (`{$wpdb->prefix}b2s_posts`.`sched_type` != 3 OR (`{$wpdb->prefix}b2s_posts`.`sched_type` = 3 AND `{$wpdb->prefix}b2s_posts`.`publish_date` = '0000-00-00 00:00:00'))  AND `{$wpdb->prefix}b2s_posts`.`publish_date` = '0000-00-00 00:00:00' $addNotAdminPosts $addSearchShowByDate $addSearchShowByNetwork $addSearchUserAuthId $addSearchRepost AND `{$wpdb->prefix}b2s_posts`.`post_id` = %d ORDER BY `{$wpdb->prefix}b2s_posts`.`sched_date` ASC ", $post_id);
             $result = $wpdb->get_results($sqlData);
-            $specialPostingData = array(3 => esc_html__('Auto-Posting', 'blog2social'), 4 => esc_html__('Retweet', 'blog2social'));
+            $specialPostingData = array(3 => esc_html__('Auto-Posting', 'blog2social'), 4 => esc_html__('Retweet', 'blog2social'), 5 => esc_html__('Re-Share', 'blog2social'));
             if (!empty($result) && is_array($result)) {
                 $networkType = unserialize(B2S_PLUGIN_NETWORK_TYPE);
                 $networkName = unserialize(B2S_PLUGIN_NETWORK);
                 $content = '<div class="row"><div class="col-md-12"><ul class="list-group">';
-                $content .= '<li class="list-group-item"><label class="checkbox-inline checkbox-all-label"><input class="checkbox-all" data-blog-post-id="' . esc_attr($post_id) . '" name="selected-checkbox-all" value="" type="checkbox"> ' . esc_html__('select all', 'blog2social') . '</label></li>';
+                if($this->type != 'repost') {
+                    $content .= '<li class="list-group-item"><label class="checkbox-inline checkbox-all-label"><input class="checkbox-all" data-blog-post-id="' . esc_attr($post_id) . '" name="selected-checkbox-all" value="" type="checkbox"> ' . esc_html__('select all', 'blog2social') . '</label></li>';
+                }
                 $blogPostDate = strtotime(get_the_date('Y-m-d H:i:s', $post_id)) . '000';
                 foreach ($result as $var) {
                     $specialPosting = (isset($var->sched_type) && isset($specialPostingData[$var->sched_type])) ? ' - <strong>' . esc_html($specialPostingData[$var->sched_type]) . '</strong>' : '';
                     $userInfo = get_user_meta($var->blog_user_id);
                     $content .= '<li class="list-group-item b2s-post-sched-area-li" data-post-id="' . esc_attr($var->id) . '">
                                     <div class="media">';
-                    $content .= '<input class="checkboxes pull-left checkbox-item" data-blog-post-id="' . esc_attr($post_id) . '" name="selected-checkbox-item" value="' . esc_attr($var->id) . '" type="checkbox">';
-
+                    if($this->type != 'repost') {
+                        $content .= '<input class="checkboxes pull-left checkbox-item" data-blog-post-id="' . esc_attr($post_id) . '" name="selected-checkbox-item" value="' . esc_attr($var->id) . '" type="checkbox">';
+                    }
+                    
                     $userInfoLastEdit = ((int) $var->last_edit_blog_user_id > 0 && (int) $var->last_edit_blog_user_id != (int) $var->blog_user_id) ? get_user_meta($var->last_edit_blog_user_id) : '';
                     $lastEdit = (!empty($userInfoLastEdit)) ? ' | ' . sprintf(esc_html__('last modified by %s', 'blog2social'), '<a href="' . get_author_posts_url($var->last_edit_blog_user_id) . '">' . esc_html((isset($userInfoLastEdit['nickname'][0]) ? $userInfoLastEdit['nickname'][0] : '-')) . '</a> | ') : '';
 
@@ -779,9 +865,11 @@ class B2S_Post_Item {
                                     </div>
                                 </li>';
                 }
-                $content .= '<li class="list-group-item"><label class="checkbox-inline checkbox-all-label-btn"><span class="glyphicon glyphicon glyphicon-trash "></span> ';
-                $content .= '<a class="checkbox-post-sched-all-btn" data-blog-post-id="' . esc_attr($post_id) . '" href="#"> ' . esc_html__('delete scheduling', 'blog2social');
-                $content .= '</a></label></li>';
+                if($this->type != 'repost') {
+                    $content .= '<li class="list-group-item"><label class="checkbox-inline checkbox-all-label-btn"><span class="glyphicon glyphicon glyphicon-trash "></span> ';
+                    $content .= '<a class="checkbox-post-sched-all-btn" data-blog-post-id="' . esc_attr($post_id) . '" href="#"> ' . esc_html__('delete scheduling', 'blog2social');
+                    $content .= '</a></label></li>';
+                }
                 $content .= '</ul></div></div>';
                 return $content;
             }

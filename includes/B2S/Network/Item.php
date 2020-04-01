@@ -541,12 +541,6 @@ class B2S_Network_Item {
         require_once(B2S_PLUGIN_DIR . 'includes/Options.php');
         $options = new B2S_Options(get_current_user_id());
         $post_template = $options->_getOption("post_template");
-        $linkNoCache = $options->_getOption("link_no_cache");
-        if($linkNoCache == false || !is_array($linkNoCache)) {
-            $fb_linkNoCache = (((int) $linkNoCache > 0) ? 1 : 0);
-            $linkNoCache = array(1 => $fb_linkNoCache, 3 => 1);
-            $options->_setOption("link_no_cache", $linkNoCache);
-        }
         $defaultSchema = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT)[$networkId];
         if (B2S_PLUGIN_USER_VERSION >= 1 && $post_template != false && isset($post_template[$networkId]) && !empty($post_template[$networkId])) {
             $schema = $post_template[$networkId];
@@ -588,7 +582,8 @@ class B2S_Network_Item {
             }
             $html .= '</ul>';
             $html .= '</div>';
-            if ($networkId == 1 || $networkId == 3) {
+            if ($networkId == 1 || $networkId == 3 || $networkId == 19) {
+                $linkNoCache = B2S_Tools::getNoCacheData(B2S_PLUGIN_BLOG_USER_ID);
                 $html .= '<div class="pull-right"><input id="link-no-cache" type="checkbox" ' . ((isset($linkNoCache[$networkId]) && $linkNoCache[$networkId] == 1) ? 'checked' : '') . ' name="no_cache"> <label for="link-no-cache">' . esc_html__('Activate Instant Caching', 'blog2social') . '</label> <a href="#" class="b2s-info-btn vertical-middle del-padding-left b2sInfoNoCacheBtn">' . esc_html__('Info', 'Blog2Social') . '</a></div>';
             }
             $html .= '<br>';

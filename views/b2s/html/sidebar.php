@@ -66,7 +66,13 @@ $customizeArea = B2S_System::customizeArea();
                         </div>
                         <ul>
                             <li class="b2s-list-margin-left-10">
-                                <i class="glyphicon glyphicon-plus glyphicon-success"></i> <a href="admin.php?page=blog2social-post" class="b2s-sidebar-menu-item"><?php esc_html_e("Share Content", "blog2social") ?></a> 
+                                <i class="glyphicon glyphicon-share-alt glyphicon-success"></i> <a href="admin.php?page=blog2social-post" class="b2s-sidebar-menu-item"><?php esc_html_e("Share Posts", "blog2social") ?></a> 
+                            </li>
+                            <li class="b2s-list-margin-left-10">
+                                <i class="glyphicon glyphicon-random glyphicon-success"></i> <a href="admin.php?page=blog2social-repost" class="b2s-sidebar-menu-item"><?php esc_html_e("Re-Share Posts", "blog2social") ?></a> 
+                            </li>
+                            <li class="b2s-list-margin-left-10">
+                                <i class="glyphicon glyphicon-play glyphicon-success"></i> <a href="admin.php?page=blog2social-autopost" class="b2s-sidebar-menu-item"><?php esc_html_e("Auto-Post", "blog2social") ?></a> 
                             </li>
                         </ul>
                     </div>

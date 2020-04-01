@@ -44,6 +44,7 @@ class B2S_Loader {
         define('B2S_PLUGIN_NETWORK_CROSSPOSTING_LIMIT', serialize(array(19 => array(2 => 3)))); //2=group
         define('B2S_PLUGIN_NETWORK_ALLOW_MODIFY_BOARD_AND_GROUP', serialize(array(6 => array('TYPE' => array(0), 'TITLE' => esc_html__('Modify pin board', 'blog2social')), 8 => array('TYPE' => array(2), 'TITLE' => esc_html__('Edit group settings', 'blog2social')), 15 => array('TYPE' => array(0), 'TITLE' => esc_html__('Modify subreddit', 'blog2social')), 19 => array('TYPE' => array(2), 'TITLE' => esc_html__('Modify forum', 'blog2social')), 20 => array('TYPE' => array(0), 'TITLE' => esc_html__('Modify pin board', 'blog2social')))));
         define('B2S_PLUGIN_AUTO_POST_LIMIT', serialize(array(0 => 0, 1 => 25, 2 => 50, 3 => 100, 4 => 100)));
+        define('B2S_PLUGIN_RE_POST_LIMIT', serialize(array(0 => 0, 1 => 25, 2 => 50, 3 => 100, 4 => 100)));
         define('B2S_PLUGIN_NETWORK_OAUTH', serialize(array(1, 2, 3, 4, 7, 8, 11, 15, 17, 18, 20, 21)));
         define('B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT', serialize(array(
             1 => array(0 => array('short_text' => array('active' => 0, 'range_min' => 239, 'range_max' => 400, 'excerpt_range_min' => 239, 'excerpt_range_max' => 400, 'limit' => 500), 'content' => '{CONTENT}', 'format' => 0),
@@ -74,7 +75,7 @@ class B2S_Loader {
         define('B2S_PLUGIN_NETWORK_NOT_ALLOW_GIF', json_encode(array(16, 18)));
         define('B2S_PLUGIN_NETWORK_ANIMATE_GIF', json_encode(array(1 => array(0 => false, 1 => true), 2 => array(0 => false, 1 => true), 3 => array(0 => true, 1 => true), 4 => array(0 => true), 6 => array(0 => true), 7 => array(0 => false), 11 => array(0 => true), 12 => array(0 => false, 1 => false), 14 => array(0 => true), 15 => array(0 => false), 17 => array(0 => false), 19 => array(0 => true, 1 => true), 21 => array(0 => true))));
         define('B2S_PLUGIN_NETWORK_META_TAGS', json_encode(array('og' => array(1, 3, 15, 19, 17), 'twitter' => array(2))));
-        define('B2S_PLUGIN_SHORTENER', serialize(array(0 => esc_html__('Bitly', 'blog2social'), 1 => esc_html__('Rebrandly', 'blog2social'))));
+        define('B2S_PLUGIN_SHORTENER', serialize(array(0 => esc_html__('Bitly', 'blog2social'), 1 => esc_html__('Rebrandly', 'blog2social'), 2 => esc_html__('Sniply', 'blog2social'))));
 
         add_filter('heartbeat_received', array(B2S_Heartbeat::getInstance(), 'init'), 10, 2);
         add_action('wp_logout', array($this, 'releaseLocks'));
@@ -254,12 +255,12 @@ class B2S_Loader {
                                     if (($autoPostCon['count'] < $limitCount) || ($current_user_date != $autoPostCon['last_call_date'])) {
                                         $limit = true;
                                         $count = ($current_user_date != $autoPostCon['last_call_date']) ? 1 : $autoPostCon['count'] + 1;
-                                        $conData = array('count' => $count, 'gmb_limit' => (($count > 10) ? 1 : 0), 'last_call_date' => $current_user_date);
+                                        $conData = array('count' => $count, 'last_call_date' => $current_user_date);
                                     }
                                 } else {
                                     $limit = true;
                                     $count = 1;
-                                    $conData = array('count' => $count, 'gmb_limit' => 0, 'last_call_date' => $current_user_date);
+                                    $conData = array('count' => $count, 'last_call_date' => $current_user_date);
                                 }
                                 if (!empty($conData)) {
                                     $options->_setOption('auto_post_import_condition', $conData);
@@ -269,11 +270,9 @@ class B2S_Loader {
                                     global $wpdb;
                                     $optionPostFormat = $options->_getOption('post_template');
                                     $image_url = wp_get_attachment_url(get_post_thumbnail_id((int) $post->ID));
-                                    //WooCommerce keyword support
-                                    if ($post->post_type == 'product' && taxonomy_exists('product_tag')) {
-                                        $keywords = wp_get_post_terms((int) $post->ID, 'product_tag');
-                                    } else {
-                                        $keywords = wp_get_post_tags((int) $post->ID);
+                                    $keywords = wp_get_post_tags((int) $post->ID);
+                                    if (($keywords == false || empty($keywords)) && taxonomy_exists($post->post_type . '_tag')) {
+                                        $keywords = wp_get_post_terms((int) $post->ID, $post->post_type . '_tag');
                                     }
                                     $url = get_permalink($post->ID);
                                     $title = isset($post->post_title) ? B2S_Util::getTitleByLanguage(strip_tags($post->post_title)) : '';
@@ -287,13 +286,6 @@ class B2S_Loader {
                                     $time = ($delay == 0) ? "-30 seconds" : "+" . $delay . " minutes";
                                     $sched_date = date('Y-m-d H:i:s', strtotime($time, strtotime($current_user_datetime)));
                                     $sched_date_utc = date('Y-m-d H:i:s', strtotime($time, strtotime($current_utc_datetime)));
-
-                                    $linkNoCache = $options->_getOption("link_no_cache");
-                                    if ($linkNoCache == false || !is_array($linkNoCache)) {
-                                        $fb_linkNoCache = (((int) $linkNoCache > 0) ? 1 : 0);
-                                        $linkNoCache = array(1 => $fb_linkNoCache, 3 => 1);
-                                        $options->_setOption("link_no_cache", $linkNoCache);
-                                    }
                                     $optionUserHashTag = $options->_getOption('user_allow_hashtag');
                                     $allowHashTag = ($optionUserHashTag === false || $optionUserHashTag == 1) ? true : false;
 
@@ -312,11 +304,8 @@ class B2S_Loader {
 
                                     foreach ($autoPostData['network_auth_id'] as $k => $value) {
                                         $networkDetails = $wpdb->get_results($wpdb->prepare("SELECT postNetworkDetails.network_id, postNetworkDetails.network_type, postNetworkDetails.network_display_name FROM {$wpdb->prefix}b2s_posts_network_details AS postNetworkDetails WHERE postNetworkDetails.network_auth_id = %s", $value));
-                                        //TOS GMB Limit 10 per Day
-                                        if ((int) $networkDetails[0]->network_id == 18 && $count > 10) {
-                                            continue;
-                                        }
-                                        if ((int) $networkDetails[0]->network_id == 1 || (int) $networkDetails[0]->network_id == 3) {
+                                        if ((int) $networkDetails[0]->network_id == 1 || (int) $networkDetails[0]->network_id == 3 || (int) $networkDetails[0]->network_id == 19) {
+                                            $linkNoCache = B2S_Tools::getNoCacheData((int) $post->post_author);
                                             if (is_array($linkNoCache) && isset($linkNoCache[$networkDetails[0]->network_id]) && (int) $linkNoCache[$networkDetails[0]->network_id] > 0) {
                                                 $defaultPostData['no_cache'] = $linkNoCache[$networkDetails[0]->network_id];
                                             }
@@ -396,8 +385,10 @@ class B2S_Loader {
             $post_types = get_post_types(array('public' => true));
             if (is_array($post_types) && !empty($post_types)) {
                 foreach ($post_types as $post_type) {
-                    add_meta_box('b2s-post-meta-box-auto', esc_html__('Blog2Social: Autoposter', 'blog2social'), array($this, 'b2s_view_post_box'), $post_type, 'side', 'high');
-                    add_meta_box('b2s-post-box-calendar-header', esc_html__('Blog2Social: Social Media Content Calendar', 'blog2social'), array($this, 'b2s_view_post_box_calendar'), $post_type, 'normal', 'high');
+                    if ($post_type != 'attachment' && $post_type != 'nav_menu_item') {
+                        add_meta_box('b2s-post-meta-box-auto', esc_html__('Blog2Social: Autoposter', 'blog2social'), array($this, 'b2s_view_post_box'), $post_type, 'side', 'high');
+                        add_meta_box('b2s-post-box-calendar-header', esc_html__('Blog2Social: Social Media Content Calendar', 'blog2social'), array($this, 'b2s_view_post_box_calendar'), $post_type, 'normal', 'high');
+                    }
                 }
             }
         }
@@ -520,38 +511,30 @@ class B2S_Loader {
                                             $user_timezone = isset($_POST['b2s-user-timezone']) ? (int) $_POST['b2s-user-timezone'] : 0;
                                             $current_utc_date = gmdate('Y-m-d H:i:s');
                                             $current_user_date = date('Y-m-d H:i:s', strtotime(B2S_Util::getUTCForDate($current_utc_date, $user_timezone)));
-
-//WP User Sched Post + B2S Share NOW FRIST SAVE
                                             $post_date = '';
-                                            if (isset($_POST['post_date']) && !empty($_POST['post_date'])) {
-                                                $post_date = date('Y-m-d H:i:s', strtotime($_POST['post_date']));
+                                            //WP User Sched Post + B2S Share NOW
+                                            if (isset($_POST['mm']) && isset($_POST['jj']) && isset($_POST['aa']) && isset($_POST['hh']) && isset($_POST['mn']) && isset($_POST['ss'])) {
+                                                $wp_user_sched_post_date = $_POST['aa'] . '-' . $_POST['mm'] . '-' . $_POST['jj'] . ' ' . $_POST['hh'] . ':' . $_POST['mn'] . ':' . $_POST['ss'];
+                                            } else {
+                                                //V5.0.0 Gutenberg Editor
+                                                $wp_user_sched_post_date = get_the_date('Y-m-d H:i:s', $_POST['post_ID']);
                                             }
+                                            $post_date = date('Y-m-d H:i:s', strtotime($wp_user_sched_post_date));
 
-//WP User Sched Post + B2S Share NOW  SECOND SAVE
-                                            if (empty($post_date) && strtolower($_POST['post_status']) == "future") {
-                                                if (isset($_POST['mm']) && isset($_POST['jj']) && isset($_POST['aa']) && isset($_POST['hh']) && isset($_POST['mn']) && isset($_POST['ss'])) {
-                                                    $wp_user_sched_post_date = $_POST['aa'] . '-' . $_POST['mm'] . '-' . $_POST['jj'] . ' ' . $_POST['hh'] . ':' . $_POST['mn'] . ':' . $_POST['ss'];
-                                                } else {
-                                                    //V5.0.0 Gutenberg Editor
-                                                    $wp_user_sched_post_date = get_the_date('Y-m-d H:i:s', $_POST['post_ID']);
-                                                }
-                                                $post_date = date('Y-m-d H:i:s', strtotime($wp_user_sched_post_date));
-                                            }
-
-//ShareNow
+                                            //ShareNow
                                             $sched_type = 3;
                                             $sched_date = $current_user_date;
                                             $sched_date_utc = date('Y-m-d H:i:s', strtotime("-30 seconds", strtotime($current_utc_date)));
                                             $myTimeSettings = false;
-
-//allow for User Post Date (Schedule)
+                                            
+                                            //allow for User Post Date (Schedule)
                                             if (!empty($post_date) && $current_user_date <= $post_date) {
                                                 $sched_type = 2;
                                                 $sched_date = date('Y-m-d H:i:59', strtotime($post_date));
                                                 $sched_date_utc = date('Y-m-d H:i:s', strtotime(B2S_Util::getUTCForDate($sched_date, $user_timezone * (-1))));
                                             }
 
-//Schedule post for best times
+                                            //Schedule post for best times
                                             if (isset($_POST['b2s-post-meta-box-sched-select']) && $_POST['b2s-post-meta-box-sched-select'] == 1) {
                                                 if (isset($_POST['b2s-post-meta-box-best-time-settings'])) {
                                                     $sched_type = 2;
@@ -564,11 +547,9 @@ class B2S_Loader {
 
                                             delete_option('B2S_PLUGIN_POST_CONTENT_' . (int) $_POST['post_ID']);
                                             $image_url = wp_get_attachment_url(get_post_thumbnail_id((int) $_POST['post_ID']));
-                                            //WooCommerce keyword support
-                                            if (get_post_type((int) $_POST['post_ID']) == 'product' && taxonomy_exists('product_tag')) {
-                                                $keywords = get_the_terms((int) $_POST['post_ID'], 'product_tag');
-                                            } else {
-                                                $keywords = get_the_tags((int) $_POST['post_ID']);
+                                            $keywords = get_the_tags((int) $_POST['post_ID']);
+                                            if (($keywords == false || empty($keywords)) && taxonomy_exists(get_post_type((int) $_POST['post_ID']) . '_tag')) {
+                                                $keywords = get_the_terms((int) $_POST['post_ID'], get_post_type((int) $_POST['post_ID']) . '_tag');
                                             }
                                             $url = get_permalink($_POST['post_ID']);
                                             $title = isset($_POST['post_title']) ? B2S_Util::getTitleByLanguage(strip_tags($_POST['post_title']), strtolower($b2sPostLang)) : '';
@@ -577,12 +558,6 @@ class B2S_Loader {
 
                                             $options = new B2S_Options((int) $_POST['user_ID']);
                                             $optionPostFormat = $options->_getOption('post_template');
-                                            $linkNoCache = $options->_getOption("link_no_cache");
-                                            if ($linkNoCache == false || !is_array($linkNoCache)) {
-                                                $fb_linkNoCache = (((int) $linkNoCache > 0) ? 1 : 0);
-                                                $linkNoCache = array(1 => $fb_linkNoCache, 3 => 1);
-                                                $options->_setOption("link_no_cache", $linkNoCache);
-                                            }
                                             $optionUserHashTag = $options->_getOption('user_allow_hashtag');
                                             $allowHashTag = ($optionUserHashTag === false || $optionUserHashTag == 1) ? true : false;
 
@@ -623,7 +598,8 @@ class B2S_Loader {
                                             //TOS Twitter 032018 - none multiple Accounts - User select once
                                             $selectedTwitterProfile = (isset($_POST['b2s-post-meta-box-profil-dropdown-twitter']) && !empty($_POST['b2s-post-meta-box-profil-dropdown-twitter'])) ? (int) $_POST['b2s-post-meta-box-profil-dropdown-twitter'] : '';
                                             foreach ($networkData as $k => $value) {
-                                                if ((int) $value->networkId == 1 || (int) $value->networkId == 3) {
+                                                if ((int) $value->networkId == 1 || (int) $value->networkId == 3 || (int) $value->networkId == 19) {
+                                                    $linkNoCache = B2S_Tools::getNoCacheData((int) $_POST['user_ID']);
                                                     if (is_array($linkNoCache) && isset($linkNoCache[$value->networkId]) && (int) $linkNoCache[$value->networkId] > 0) {
                                                         $defaultPostData['no_cache'] = $linkNoCache[$value->networkId];
                                                     }
@@ -781,10 +757,12 @@ class B2S_Loader {
     }
 
     public function override_plugin_action_links($links) {
+        $premium = array();
         if (defined("B2S_PLUGIN_USER_VERSION") && B2S_PLUGIN_USER_VERSION == 0) {
-            $added_link = array('<a target="_blank" style="color: rgba(10, 154, 62, 1); font-weight: bold; font-size: 13px;" href="' . esc_url(B2S_Tools::getSupportLink('affiliate')) . '">' . esc_html__('Upgrade to Premium', 'blog2social') . '</a>');
-            $links = array_merge($added_link, $links);
+            $premium = array('<a target="_blank" style="color: rgba(10, 154, 62, 1); font-weight: bold; font-size: 13px;" href="' . esc_url(B2S_Tools::getSupportLink('affiliate')) . '">' . esc_html__('Upgrade to Premium', 'blog2social') . '</a>');
         }
+        /* Settings & Support */
+        $links = array_merge($premium, array('settings' => sprintf('<a href="%s">%s</a>', 'admin.php?page=blog2social-settings', esc_html__('Settings', 'blog2social'))), array('support' => sprintf('<a href="%s">%s</a>', 'admin.php?page=blog2social-support', esc_html__('Support', 'blog2social'))), $links);
 
         if (!isset($links['deactivate'])) {
             return $links;
@@ -802,7 +780,7 @@ class B2S_Loader {
         if (isset($matches[1][0])) {
             $links['deactivate'] = sprintf(
                     '<a id="b2s-deactivate" href="%s">%s</a>', $matches[1][0], // @codingStandardsIgnoreLine
-                    esc_html(_x('Deactivate', 'command (plugins)', 'Blog2Social'))
+                    esc_html__('Deactivate')
             );
         }
         wp_enqueue_style('B2SPOSTBOXCSS');
@@ -824,7 +802,7 @@ class B2S_Loader {
         if (isset($matches[1][0])) {
             $links['deactivate'] = sprintf(
                     '<a id="b2s-deactivate" href="%s">%s</a>', $matches[1][0], // @codingStandardsIgnoreLine
-                    esc_html(_x('Deactivate for all Blogs', 'command (plugins)', 'Blog2Social'))
+                    esc_html__('Network Deactivate')
             );
         }
         wp_enqueue_style('B2SPOSTBOXCSS');
@@ -834,7 +812,7 @@ class B2S_Loader {
     }
 
     public function defineText() {
-        define('B2S_PLUGIN_PAGE_TITLE', serialize(array('blog2social-notice' => esc_html__('Notifications', 'blog2social'), 'blog2social-publish' => esc_html__('Shared Posts', 'blog2social'), 'blog2social-approve' => esc_html__('Instant Sharing', 'blog2social'), 'blog2social-draft-post' => esc_html__('Drafts', 'blog2social'), 'blog2social-sched' => esc_html__('Scheduled Posts', 'blog2social'), 'blog2social-curation-draft' => esc_html__('Social Media Post Drafts', 'blog2social'), 'blog2social-favorites' => esc_html__('Favorites', 'blog2social'))));
+        define('B2S_PLUGIN_PAGE_TITLE', serialize(array('blog2social-notice' => esc_html__('Notifications', 'blog2social'), 'blog2social-publish' => esc_html__('Shared Posts', 'blog2social'), 'blog2social-approve' => esc_html__('Instant Sharing', 'blog2social'), 'blog2social-draft-post' => esc_html__('Drafts', 'blog2social'), 'blog2social-sched' => esc_html__('Scheduled Posts', 'blog2social'), 'blog2social-curation-draft' => esc_html__('Social Media Post Drafts', 'blog2social'), 'blog2social-favorites' => esc_html__('Favorites', 'blog2social'), 'blog2social-autopost' => esc_html__('Auto-Post', 'blog2social'), 'blog2social-repost' => esc_html__('Re-Share Posts', 'blog2social') . ' <span class="label label-success label-sm">' . esc_html__("NEW", "blog2social") . '</span>')));
         define('B2S_PLUGIN_NETWORK_TYPE', serialize(array(esc_html__('Profile', 'blog2social'), esc_html__('Page', 'blog2social'), esc_html__('Group', 'blog2social'))));
         define('B2S_PLUGIN_NETWORK_KIND', serialize(array(esc_html__('Company', 'blog2social'), esc_html__('Business', 'blog2social'))));
         define('B2S_PLUGIN_NETWORK_ERROR', serialize(array('DEFAULT' => sprintf(__('The network could not publish your post. Please see <a target="_blank" href="%s">FAQ</a>', 'blog2social'), esc_url(B2S_Tools::getSupportLink('share_error'))),
@@ -934,6 +912,8 @@ class B2S_Loader {
         $subPages[] = add_submenu_page(null, 'B2S Post Notice', 'B2S Post Notice', 'blog2social_access', 'blog2social-notice', array($this, 'b2sPostNotice')); //Error post page since 4.8.0
         $subPages[] = add_submenu_page(null, 'B2S Ship', 'B2S Ship', 'blog2social_access', 'blog2social-ship', array($this, 'b2sShip'));
         $subPages[] = add_submenu_page(null, 'B2S Curation Drafts', 'B2S Curation Drafts', 'blog2social_access', 'blog2social-curation-draft', array($this, 'b2sCurationDraft'));
+        $subPages[] = add_submenu_page(null, 'B2S Autoposter', 'B2S Autoposter', 'blog2social_access', 'blog2social-autopost', array($this, 'b2sAutoPost'));
+        $subPages[] = add_submenu_page(null, 'B2S Reposter', 'B2S Reposter', 'blog2social_access', 'blog2social-repost', array($this, 'b2sRePost'));
         $subPages[] = add_submenu_page(null, 'PRG Login', 'PRG Login', 'blog2social_access', 'prg-login', array($this, 'prgLogin'));
         $subPages[] = add_submenu_page(null, 'PRG Ship', 'PRG Ship', 'blog2social_access', 'prg-ship', array($this, 'prgShip'));
         foreach ($subPages as $var) {
@@ -1162,6 +1142,56 @@ class B2S_Loader {
             wp_enqueue_style('B2SCURATIONDRAFTCSS');
             wp_enqueue_script('B2SCURATIONDRAFTJS');
             require_once( B2S_PLUGIN_DIR . 'views/b2s/curation.draft.php');
+        } else {
+            require_once( B2S_PLUGIN_DIR . 'views/notice.php');
+        }
+    }
+
+//PageFunktion
+    public function b2sAutoPost() {
+        if (B2S_Tools::showNotice() == false) {
+            wp_enqueue_script('B2SVALIDATEJS');
+            wp_enqueue_style('B2SAUTOPOSTCSS');
+            wp_enqueue_script('B2SAUTOPOSTJS');
+            wp_enqueue_style('B2SBTNTOOGLECSS');
+            wp_enqueue_script('B2SBTNTOOGLEJS');
+            wp_enqueue_style('B2SCHOSENCSS');
+            wp_enqueue_script('B2SCHOSENJS');
+            require_once( B2S_PLUGIN_DIR . 'views/b2s/autopost.php');
+        } else {
+            require_once( B2S_PLUGIN_DIR . 'views/notice.php');
+        }
+    }
+
+//PageFunktion
+    public function b2sRePost() {
+        if (B2S_Tools::showNotice() == false) {
+            wp_enqueue_script('B2SVALIDATEJS');
+            wp_enqueue_style('B2SREPOSTCSS');
+            wp_enqueue_script('B2SREPOSTJS');
+            wp_enqueue_style('B2SCHOSENCSS');
+            wp_enqueue_script('B2SCHOSENJS');
+            wp_enqueue_script('B2SLIB');
+            wp_enqueue_style('B2SDATEPICKERCSS');
+            wp_enqueue_style('B2STIMEPICKERCSS');
+            wp_enqueue_script('B2SDATEPICKERJS');
+            wp_enqueue_script('B2SDATEPICKERDEJS');
+            wp_enqueue_script('B2SDATEPICKERENJS');
+            wp_enqueue_script('B2STIMEPICKERJS');
+            wp_enqueue_style('B2SWYSIWYGCSS');
+            wp_enqueue_script('B2SWYSIWYGJS');
+            wp_enqueue_script('B2SEMOJIBUTTONJS');
+            wp_enqueue_script('B2SSHIPJS');
+            if (substr(B2S_LANGUAGE, 0, 2) == 'de') {
+                wp_enqueue_script('B2SWYSIWYGLANGDEJS');
+            } else {
+                wp_enqueue_script('B2SWYSIWYGLANGENJS');
+            }
+            if (current_user_can('upload_files')) {
+                //Capability by Super Admin ,Administrator ,Editor ,Author
+                wp_enqueue_media();
+            }
+            require_once( B2S_PLUGIN_DIR . 'views/b2s/repost.php');
         } else {
             require_once( B2S_PLUGIN_DIR . 'views/notice.php');
         }
@@ -1409,9 +1439,13 @@ class B2S_Loader {
         wp_register_style('B2SCHOSENCSS', plugins_url('assets/lib/chosen/chosen.min.css', B2S_PLUGIN_FILE), array(), B2S_PLUGIN_VERSION);
         wp_register_style('B2SPLUGINDEACTIVATECSS', plugins_url('assets/css/b2s/wp/plugin-deactivate.css', B2S_PLUGIN_FILE), array(), B2S_PLUGIN_VERSION);
         wp_register_style('B2SCURATIONDRAFTCSS', plugins_url('assets/css/b2s/curation.css', B2S_PLUGIN_FILE), array(), B2S_PLUGIN_VERSION);
+        wp_register_style('B2SAUTOPOSTCSS', plugins_url('assets/css/b2s/autopost.css', B2S_PLUGIN_FILE), array(), B2S_PLUGIN_VERSION);
+        wp_register_style('B2SREPOSTCSS', plugins_url('assets/css/b2s/repost.css', B2S_PLUGIN_FILE), array(), B2S_PLUGIN_VERSION);
 
         wp_register_script('B2SNETWORKJS', plugins_url('assets/js/b2s/network.js', B2S_PLUGIN_FILE), array(), B2S_PLUGIN_VERSION);
         wp_register_script('B2SSETTINGSJS', plugins_url('assets/js/b2s/settings.js', B2S_PLUGIN_FILE), array(), B2S_PLUGIN_VERSION);
+        wp_register_script('B2SAUTOPOSTJS', plugins_url('assets/js/b2s/autopost.js', B2S_PLUGIN_FILE), array(), B2S_PLUGIN_VERSION);
+        wp_register_script('B2SREPOSTJS', plugins_url('assets/js/b2s/repost.js', B2S_PLUGIN_FILE), array(), B2S_PLUGIN_VERSION);
         wp_register_script('B2SSTARTJS', plugins_url('assets/js/b2s/start.js', B2S_PLUGIN_FILE), array(), B2S_PLUGIN_VERSION);
         wp_register_script('B2SPOSTJS', plugins_url('assets/js/b2s/post.js', B2S_PLUGIN_FILE), array(), B2S_PLUGIN_VERSION);
         wp_register_script('B2SSHIPJS', plugins_url('assets/js/b2s/ship.js', B2S_PLUGIN_FILE), array(), B2S_PLUGIN_VERSION);
@@ -1480,13 +1514,7 @@ class B2S_Loader {
         }
 
         global $wpdb;
-//Start Old Plugin
-        $sqlDeleteFirst = 'DROP TABLE IF EXISTS `prg_connect_sent`';
-        $wpdb->query($sqlDeleteFirst);
-        $sqlDeleteSecond = 'DROP TABLE IF EXISTS `prg_connect_config`';
-        $wpdb->query($sqlDeleteSecond);
-//END Old Plugin
-
+        $mySqlPermission = true;
         /*
          * Change Table Names with Prefix
          */
@@ -1710,7 +1738,10 @@ class B2S_Loader {
             PRIMARY KEY (`id`),
             INDEX `blog_user_id` (`blog_user_id`), INDEX `post_id` (`post_id`)
             ) DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci AUTO_INCREMENT=1;";
-        $wpdb->query($sqlCreateFavorites);
+
+        if (!$wpdb->query($sqlCreateFavorites)) {
+            $mySqlPermission = false;
+        }
 
         /*
          * SET SAFETY AUTO-INCREMENT
@@ -1723,12 +1754,13 @@ class B2S_Loader {
         $wpdb->query("ALTER TABLE `{$wpdb->prefix}b2s_user_contact` CHANGE `id` `id` INT(11) NOT NULL AUTO_INCREMENT;");
         $wpdb->query("ALTER TABLE `{$wpdb->prefix}b2s_user_network_settings` CHANGE `id` `id` INT(11) NOT NULL AUTO_INCREMENT;");
         $wpdb->query("ALTER TABLE `{$wpdb->prefix}b2s_posts_drafts` CHANGE `id` `id` INT(11) NOT NULL AUTO_INCREMENT;");
-        $wpdb->query("ALTER TABLE `{$wpdb->prefix}b2s_posts_favorites` CHANGE `id` `id` INT(11) NOT NULL AUTO_INCREMENT;");
+        if (!$wpdb->query("ALTER TABLE `{$wpdb->prefix}b2s_posts_favorites` CHANGE `id` `id` INT(11) NOT NULL AUTO_INCREMENT;")) {
+            $mySqlPermission = false;
+        }
 
-        $b2sCheckAfter = $b2sSystem->check('after');
-        if (is_array($b2sCheckAfter)) {
+        if (!$mySqlPermission) {
             $b2sSystem->deactivatePlugin();
-            wp_die($b2sSystem->getErrorMessage($b2sCheckAfter) . ' ' . esc_html__('or', 'blog2social') . '  <a href="' . esc_url(admin_url("/plugins.php", "http")) . '/">' . esc_html__('back to install plugins', 'blog2social') . '</a>');
+            wp_die($b2sSystem->getErrorMessage(array('dbTable' => false)) . ' ' . esc_html__('or', 'blog2social') . '  <a href="' . esc_url(admin_url("/plugins.php", "http")) . '/">' . esc_html__('back to install plugins', 'blog2social') . '</a>');
         }
 
         //Activate Social Meta Tags

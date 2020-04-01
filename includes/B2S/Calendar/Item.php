@@ -13,6 +13,7 @@ class B2S_Calendar_Item {
     private $blog_user_id = null;
     private $network_display_name = null;
     private $b2s_id = null;
+    private $b2s_sched_type = null;
     private $user_timezone = null;
     private $ship_item = null;
     private $network_type = null;
@@ -44,6 +45,7 @@ class B2S_Calendar_Item {
                     ->setNetworkType($data->network_type)
                     ->setNetworkAuthId($data->network_auth_id)
                     ->setB2SId($data->b2s_id)
+                    ->setB2SSchedType($data->b2s_sched_type)
                     ->setSchedDetailsId($data->sched_details_id)
                     ->setImageUrl($data->image_url)
                     ->setRelayPrimaryPostId($data->relay_primary_post_id)
@@ -51,7 +53,7 @@ class B2S_Calendar_Item {
                     ->setPostForApprove($data->post_for_approve)
                     ->setPublishLink($data->publish_link);
 
-            if ($data->network_id == 1 || $data->network_id == 2 || $data->network_id == 3 || ($data->network_id == 19 && $data->network_type == 0)) {
+            if ($data->network_id == 1 || $data->network_id == 2 || $data->network_id == 3 || $data->network_id == 12 || $data->network_id == 17 || $data->network_id == 19) {
                 $this->setPostFormat();
             }
             if ($data->network_id == 2 && isset($data->relay_primary_sched_date)) {
@@ -304,6 +306,25 @@ class B2S_Calendar_Item {
     public function getB2SId() {
         return $this->b2s_id;
     }
+    
+    /**
+     * @param integer $value
+     * @return $this
+     */
+    public function setB2SSchedType($value) {
+        if (is_numeric($value)) {
+            $this->b2s_sched_type = $value;
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return integer
+     */
+    public function getB2SSchedType() {
+        return $this->b2s_sched_type;
+    }
 
     /**
      * @param string $value
@@ -522,6 +543,7 @@ class B2S_Calendar_Item {
             "post_for_relay" => $this->getPostForRelay(),
             "post_for_approve" => $this->getPostForApprove(),
             "b2s_id" => $this->getB2SId(),
+            "b2s_sched_type" => $this->getB2SSchedType(),
             "post_id" => $this->getPostId(),
             "user_timezone" => $this->getUserTimezone(),
             "profile" => $this->getNetworkDisplayName(),
