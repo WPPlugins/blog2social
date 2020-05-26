@@ -113,9 +113,11 @@ class B2S_Settings_Item {
 
         $og = $this->generalOptions->_getOption('og_active');
         $card = $this->generalOptions->_getOption('card_active');
+        $oembed = $this->generalOptions->_getOption('oembed_active');
         //$user_meta_author_data = $this->options->_getOption('meta_author_data');
         $og_isChecked = ($og !== false && $og == 1) ? 0 : 1;
         $card_isChecked = ($card !== false && $card == 1) ? 0 : 1;
+        $oembed_isChecked = ($oembed == false || $oembed == 1) ? 0 : 1;
         $selectCardType = $this->generalOptions->_getOption('card_default_type');
         $readonly = (B2S_PLUGIN_ADMIN) ? false : true;
 
@@ -130,6 +132,8 @@ class B2S_Settings_Item {
         $content .= '<input type="checkbox" value="' . $og_isChecked . '" name="b2s_og_active" ' . (($readonly) ? 'disabled="true"' : "") . '  id="b2s_og_active" ' . (($og_isChecked == 0) ? 'checked="checked"' : '') . ' /><label for="b2s_og_active"> ' . esc_html__('Add Open Graph meta tags to your shared posts or pages, required by Facebook and other social networks to display your post or page image, title and description correctly.', 'blog2social', 'blog2social') . ' <a href="#" class="b2s-load-info-meta-tag-modal b2s-info-btn del-padding-left" data-meta-type="og" data-meta-origin="settings">' . esc_html__('Info', 'Blog2Social') . '</a></label>';
         $content .='<br>';
         $content .= '<input type="checkbox" value="' . $card_isChecked . '" name="b2s_card_active" ' . (($readonly) ? 'disabled="true"' : "") . ' id="b2s_card_active" ' . (($card_isChecked == 0) ? 'checked="checked"' : '') . ' /><label for="b2s_card_active"> ' . esc_html__('Add Twitter Card meta tags to your shared posts or pages, required by Twitter to display your post or page image, title and description correctly.', 'blog2social', 'blog2social') . ' <a href="#" class="b2s-load-info-meta-tag-modal b2s-info-btn del-padding-left" data-meta-type="card" data-meta-origin="settings">' . esc_html__('Info', 'Blog2Social') . '</a></label>';
+        $content .='<br>';
+        $content .= '<input type="checkbox" value="' . $oembed_isChecked . '" name="b2s_oembed_active" ' . (($readonly) ? 'disabled="true"' : "") . ' id="b2s_oembed_active" ' . (($oembed_isChecked == 0) ? 'checked="checked"' : '') . ' /><label for="b2s_oEmbed_active"> ' . esc_html__('Add oEmbed tags', 'blog2social', 'blog2social') . ' <a href="#" class="b2s-load-info-meta-tag-modal b2s-info-btn del-padding-left" data-meta-type="oEmbed" data-meta-origin="settings">' . esc_html__('Info', 'Blog2Social') . '</a></label>';
         $content .='</div>';
         $content .='<button class="btn btn-primary pull-right" type="submit" '.(B2S_PLUGIN_ADMIN ? '' : 'disabled="true"').'>'.esc_html__('save', 'blog2social').'</button>';
         $content .='<div class="clearfix"></div><hr>';

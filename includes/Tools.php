@@ -232,6 +232,18 @@ class B2S_Tools {
         if($type == 're_post'){
             return ($lang == 'en') ? 'https://www.blog2social.com/en/faq/index.php?action=artikel&cat=3&id=165&artlang=en' : 'https://www.blog2social.com/de/faq/index.php?action=artikel&cat=3&id=162&artlang=de';
         }
+        if($type == 'fb_page_auth'){
+            return ($lang == 'en') ? 'https://www.blog2social.com/en/faq/index.php?action=artikel&cat=2&id=124&artlang=en' : 'https://www.blog2social.com/de/faq/index.php?action=artikel&cat=2&id=124&artlang=de&highlight=Facebook+Seite';
+        }
+        if($type == 'network_grouping'){
+            return ($lang == 'en') ? 'https://www.blog2social.com/en/faq/index.php?action=artikel&cat=4&id=65&artlang=en&highlight=profile' : 'https://www.blog2social.com/de/faq/index.php?action=artikel&cat=4&id=73&artlang=de&highlight=profil';
+        }
+        if($type == 'community'){
+            return 'https://community.blog2social.com/';
+        }
+        if($type == 'community_lostpw'){
+            return 'https://community.blog2social.com/lostpw';
+        }
     }
 
     public static function getAffiliateId() {

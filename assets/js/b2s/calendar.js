@@ -452,6 +452,7 @@ function b2sSortFormSubmit() {
         'b2sShowPagination': jQuery('#b2sShowPagination').length > 0 ? jQuery('#b2sShowPagination').val() : 1,
         'b2sSortPostStatus': jQuery('#b2sSortPostStatus').val(),
         'b2sSortPostPublishDate': jQuery('#b2sSortPostPublishDate').val(),
+        'b2sSortPostShareStatus': jQuery('#b2sSortPostShareStatus').val(),
         'b2sUserLang': jQuery('#b2sUserLang').val(),
         'b2sSchedDate': jQuery('#b2sSelSchedDate').val(),
         'b2s_security_nonce': jQuery('#b2s_security_nonce').val()

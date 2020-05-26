@@ -638,3 +638,7 @@ ul.b2s-network-item-auth-list li:last-child{
 .b2s-url-parameter-content {
     padding-top: 6px;
 }
+
+.b2s-add-network-continue-btn {
+    margin-top: 20px;
+}

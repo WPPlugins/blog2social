@@ -207,3 +207,23 @@
     white-space: normal !important;
     text-align: left !important;
 }
+
+.b2s-network-info-img {
+    width: 5.5%;
+    margin-left: 5px;
+}
+
+.b2s-network-info-img-disabled {
+    width: 5.5%;
+    opacity: 0.3;
+}
+
+.b2s-network-imgs {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+.b2s-bold {
+    font-weight: 600;
+}

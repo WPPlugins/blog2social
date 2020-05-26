@@ -333,9 +333,12 @@ class B2S_AutoPost {
                     'network_details_id' => $networkDetailsId,
                     'post_for_approve' => (int) $shareApprove,
                     'hook_action' => (((int) $shareApprove == 0) ? 1 : 0)), array('%d', '%d', '%s', '%s', '%d', '%d', '%s', '%s', '%d', '%d', '%d'));
+                $insertId =$wpdb->insert_id;
                 B2S_Rating::trigger();
+                return $insertId;
             }
         }
+        return false;
     }
 
 }

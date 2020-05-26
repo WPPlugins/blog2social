@@ -12,9 +12,14 @@ $getPages = unserialize(B2S_PLUGIN_PAGE_TITLE);
 $options = new B2S_Options(B2S_PLUGIN_BLOG_USER_ID);
 $autoPostLimit = 'none';
 $autoPostCon = $options->_getOption('auto_post_import_condition');
-if ($autoPostCon !== false && is_array($autoPostCon) && isset($autoPostCon['count'])) {
+if ($autoPostCon !== false && is_array($autoPostCon) && isset($autoPostCon['count']) && isset($autoPostCon['last_call_date'])) {
+    $optionUserTimeZone = $options->_getOption('user_time_zone');
+    $userTimeZone = ($optionUserTimeZone !== false) ? $optionUserTimeZone : get_option('timezone_string');
+    $userTimeZoneOffset = (empty($userTimeZone)) ? get_option('gmt_offset') : B2S_Util::getOffsetToUtcByTimeZone($userTimeZone);
+    $current_utc_datetime = gmdate('Y-m-d H:i:s');
+    $current_user_date = date('Y-m-d', strtotime(B2S_Util::getUTCForDate($current_utc_datetime, $userTimeZoneOffset)));
     $con = unserialize(B2S_PLUGIN_AUTO_POST_LIMIT);
-    $autoPostLimit = ($autoPostCon['count'] == $con[B2S_PLUGIN_USER_VERSION]) ? 'block' : 'none';
+    $autoPostLimit = ($autoPostCon['count'] == $con[B2S_PLUGIN_USER_VERSION] && $current_user_date == $autoPostCon['last_call_date']) ? 'block' : 'none';
 }
 $b2sLastVersion = get_option('b2s_plugin_version');
 $b2sPrivacyPolicy = get_option('B2S_PLUGIN_PRIVACY_POLICY_USER_ACCEPT_' . B2S_PLUGIN_BLOG_USER_ID);
@@ -213,6 +218,11 @@ if ($b2sPrivacyPolicy !== false) {
 <div class="panel panel-group b2s-left-border-danger b2s-re-post-no-content" style="display: none;">
     <div class="panel-body">
         <span class="glyphicon glyphicon-remove glyphicon-danger"></span> <?php esc_html_e('No posts found. Please try again with different filter options.', 'blog2social'); ?>
+    </div>
+</div>
+<div class="panel panel-group b2s-left-border-danger b2s-re-post-content-in-queue" style="display: none;">
+    <div class="panel-body">
+        <span class="glyphicon glyphicon-remove glyphicon-danger"></span> <?php esc_html_e('The posts you tried to add are already in your sharing queue. If you want to re-schedule them, please delete the posts before adding them again.', 'blog2social'); ?>
     </div>
 </div>
 <div class="panel panel-group b2s-left-border-danger b2s-re-post-limit-error" style="display: none;">

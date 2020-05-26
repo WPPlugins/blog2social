@@ -2813,17 +2813,21 @@ function checkImageByImageNetworks() {
     var result = true;
     jQuery('.b2sOnlyWithImage').each(function () {
         if (jQuery(this).is(":visible")) {
-            if (jQuery('.b2s-image-url-hidden-field[data-network-auth-id="' + jQuery(this).attr('data-network-auth-id') + '"]').val() == "") {
-                if (!jQuery('#b2s-network-select-image').hasClass('in')) {
-                    jQuery('.b2s-post-item-details-url-image[data-network-auth-id="' + jQuery(this).attr('data-network-auth-id') + '"]').addClass('b2s-img-required');
-                    jQuery('.b2s-image-change-this-network').attr('data-network-auth-id', jQuery(this).attr('data-network-auth-id'));
-                    jQuery('.b2s-upload-image').attr('data-network-auth-id', jQuery(this).attr('data-network-auth-id'));
-                    jQuery('#b2s-network-select-image').modal('show');
-                    imageSize();
-                    window.scrollTo(0, (jQuery(this).offset().top - 45));
-                }
-                result = false;
-            }
+            var networkAuthId = jQuery(this).attr('data-network-auth-id');
+            jQuery('.b2s-post-item-details-url-image[data-network-auth-id="' + networkAuthId + '"]:visible').each(function () {
+                if (jQuery('.b2s-image-url-hidden-field[data-network-auth-id="' + networkAuthId + '"][data-network-count="' + jQuery(this).attr('data-network-count') + '"]').val() == "") {
+                    if (!jQuery('#b2s-network-select-image').hasClass('in')) {
+                        jQuery('.b2s-post-item-details-url-image[data-network-auth-id="' + networkAuthId + '"][data-network-count="' + jQuery(this).attr('data-network-count') + '"]').addClass('b2s-img-required');
+                        jQuery('.b2s-image-change-this-network').attr('data-network-auth-id', networkAuthId);
+                        jQuery('.b2s-upload-image').attr('data-network-auth-id', networkAuthId);
+                        jQuery('#b2s-network-select-image').modal('show');
+                        imageSize();
+                        window.scrollTo(0, (jQuery(this).offset().top - 45));
+                        return false;
+                    }
+                    result = false;
+                } 
+            });
         }
     });
     return result;

@@ -301,3 +301,21 @@
     width: 100%;
     padding: 0px !important;
 }
+
+.b2s-img-network {
+    width: 5%;
+}
+
+.b2s-img-network-disabled {
+    width: 5%;
+    opacity: 0.3;
+}
+
+.b2s-network-imgs {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.b2s-bold {
+    font-weight: 600;
+}

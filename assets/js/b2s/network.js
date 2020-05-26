@@ -1575,3 +1575,14 @@ jQuery(document).on('click', '.b2s-url-parameter-save-btn', function () {
 });
 //END URL Parameter
 //END Network Auth Settings
+
+jQuery(document).on('click', '.b2s-network-add-page-info-btn', function() {
+    jQuery('#b2sNetworkAddInfoModal').modal('show');
+    var b2sAuthUrl = jQuery(this).data('b2s-auth-url');
+    jQuery(document).on('click', '.b2s-add-network-continue-btn', function() {
+        jQuery('#b2sNetworkAddInfoModal').modal('hide');
+        wop(b2sAuthUrl + '&choose=page', 'Blog2Social Network');
+        return false;
+    });
+    return false;
+});

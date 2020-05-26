@@ -97,6 +97,7 @@ jQuery(document).on('click', '.b2s-re-post-submit-btn', function() {
     jQuery('.b2s-repost-options-area').hide();
     jQuery('.b2s-repost-queue-area').hide();
     jQuery('.b2s-re-post-no-content').hide();
+    jQuery('.b2s-re-post-content-in-queue').hide();
     jQuery('.b2s-re-post-limit-error').hide();
     jQuery('.b2s-loading-area').show();
     jQuery.ajax({
@@ -131,6 +132,10 @@ jQuery(document).on('click', '.b2s-re-post-submit-btn', function() {
                 }
                 if (data.error == 'no_content') {
                     jQuery('.b2s-re-post-no-content').show();
+                    return false;
+                }
+                if (data.error == 'content_in_queue') {
+                    jQuery('.b2s-re-post-content-in-queue').show();
                     return false;
                 }
                 if (data.error == 'limit') {
@@ -749,4 +754,9 @@ jQuery(document).on('change', '.b2s-re-post-date-end', function() {
         jQuery('.b2s-re-post-date-active').prop('checked', true);
     }
     jQuery('.b2s-re-post-date-end').removeClass('error');
+});
+
+jQuery(document).on('click', '.b2s-network-info-modal-btn', function () {
+    jQuery('#b2sInfoNetworkModal').modal('show');
+    return false;
 });

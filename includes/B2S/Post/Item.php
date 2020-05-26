@@ -78,7 +78,7 @@ class B2S_Post_Item {
                 $leftJoin = "LEFT JOIN $wpdb->term_relationships ON posts.`ID` = $wpdb->term_relationships.`object_id`";
             }
             $leftJoin2 = "LEFT JOIN $wpdb->term_taxonomy ON $wpdb->term_taxonomy.`term_taxonomy_id` = $wpdb->term_relationships.`term_taxonomy_id`";
-            $leftJoinWhere = "AND  $wpdb->term_taxonomy.`term_id` = " . $this->searchPostCat;
+            $leftJoinWhere = "AND  ($wpdb->term_taxonomy.`term_id` = " . $this->searchPostCat . " OR $wpdb->term_taxonomy.`parent` = " . $this->searchPostCat . ")";
         }
 
         if (!empty($this->searchPostStatus)) {
@@ -100,7 +100,7 @@ class B2S_Post_Item {
                 $leftJoinWhere .= ' AND b2s.post_id IS NOT NULL AND b2s.sched_type = 5 AND  b2s.post_for_relay=0 AND b2s.post_for_approve = 0 AND b2s.hide = 0';
             } else {
                 //never
-                $leftJoinWhere .= " AND b2s.post_id IS NULL";
+                $leftJoinWhere .= " AND (b2s.post_id IS NULL OR b2s.hide = 1)";
             }
         }
         

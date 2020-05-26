@@ -138,3 +138,93 @@ function initTroubleshootTool() {
 
     });
 }
+
+jQuery(document).on('click', '#b2s-community-register', function() {
+    jQuery('#b2s-community-username').removeClass('error');
+    jQuery('#b2s-community-email').removeClass('error');
+    jQuery('#b2s-community-password').removeClass('error');
+    if(jQuery('#b2s-community-username').val().length < 1) {
+        jQuery('#b2s-community-username').addClass('error');
+        return false;
+    }
+    if(jQuery('#b2s-community-email').val().length < 1) {
+        jQuery('#b2s-community-email').addClass('error');
+        return false;
+    }
+    if(jQuery('#b2s-community-password').val().length < 1) {
+        jQuery('#b2s-community-password').addClass('error');
+        return false;
+    }
+    
+    jQuery('.b2s-community-register-loading').show();
+    jQuery('.b2s-community-register-form').hide();
+    jQuery('.b2s-community-error').hide();
+    var username = jQuery('#b2s-community-username').val();
+    var email = jQuery('#b2s-community-email').val();
+    var password = jQuery('#b2s-community-password').val();
+    
+    if(password.length < 8) {
+        jQuery('.b2s-community-error[data-error-type="invalid_password"]').show();
+        jQuery('#b2s-community-password').addClass('error');
+        jQuery('.b2s-community-register-loading').hide();
+        jQuery('.b2s-community-register-form').show();
+        return false;
+    }
+    
+    jQuery.ajax({
+        url: ajaxurl,
+        type: "POST",
+        dataType: "json",
+        cache: false,
+        data: {
+            'action': 'b2s_community_register',
+            'username': username,
+            'email': email,
+            'password': password,
+            'b2s_security_nonce': jQuery('#b2s_security_nonce').val()
+        },
+        error: function () {
+            jQuery('.b2s-community-error[data-error-type="invalid_data"]').show();
+            jQuery('.b2s-community-register-loading').hide();
+            jQuery('.b2s-community-register-form').show();
+            return false;
+        },
+        success: function (data) {
+            if (data.result == true) {
+                jQuery('.b2s-community-register-loading').hide();
+                jQuery('.b2s-community-register-success').show();
+                return true;
+            } else {
+                if(typeof data.error_reason == 'undefined' || data.error_reason.length < 1) {
+                    jQuery('.b2s-community-error[data-error-type="invalid_data"]').show();
+                } else if(data.error_reason == 'nonce') {
+                    jQuery('.b2s-nonce-check-fail').show();
+                } else {
+                    jQuery('.b2s-community-error[data-error-type="'+data.error_reason+'"]').show();
+                }
+            }
+            jQuery('.b2s-community-register-loading').hide();
+            jQuery('.b2s-community-register-form').show();
+            return false;
+        }
+    });
+    
+});
+
+jQuery(document).on('change', '#b2s-community-terms', function() {
+    if(jQuery(this).is(':checked')) {
+        jQuery('#b2s-community-register').prop("disabled", false);
+    } else {
+        jQuery('#b2s-community-register').prop("disabled", true);
+    }
+});
+
+jQuery(document).on('click', '.b2s-dashoard-btn-phone', function() {
+    if(jQuery('.b2s-support-phone-info').is(':visible')) {
+        jQuery('.b2s-support-phone-info').hide();
+        jQuery('.b2s-support-phone-number').show();
+    } else {
+        jQuery('.b2s-support-phone-number').hide();
+        jQuery('.b2s-support-phone-info').show();
+    }
+});

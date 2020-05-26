@@ -77,7 +77,7 @@ class B2S_System {
                     if (!empty(B2S_PLUGIN_WHITE_LABEL_LOGO)) {
                         $file = get_home_path() . B2S_PLUGIN_WHITE_LABEL_LOGO;
                         if (file_exists($file)) {
-                            return array('image_path' => $file);
+                            return array('image_path' => get_home_url() . B2S_PLUGIN_WHITE_LABEL_LOGO);
                         }
                     }
                 }

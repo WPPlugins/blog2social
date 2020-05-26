@@ -75,7 +75,7 @@ class B2S_PostBox {
                             }
                         }
                     }
-                    if ($selectedProfileId < 0 && $defaultProfile > 0) {
+                    if ($selectedProfileId < 0 && $defaultProfile >= 0) {
                         //default from settings
                         $selectedProfileId = $defaultProfile;
                         if ((int) $defaultTwitter > 0) {
@@ -230,8 +230,54 @@ class B2S_PostBox {
 
     public function getAdvancedOptions($mandant = array(), $auth = array(), $selectedProfileId = -1, $selectedTwitterId = -1, $bestTimes = false) {
         $authContent = '';
-        $content = '<br><div class="b2s-meta-box-auto-post-area"><label for="b2s-post-meta-box-profil-dropdown">' . esc_html__('Select network collection:', 'blog2social') . ' <div class="pull-right"><a href="' . esc_url($this->b2sSiteUrl . 'wp-admin/admin.php?page=blog2social-network') . '" target="_blank">' . esc_html__('Network settings', 'blog2social') . '</a></div></label>
-            <select class="b2s-w-100" id="b2s-post-meta-box-profil-dropdown" name="b2s-post-meta-box-profil-dropdown">';
+        $content = '<br><div class="b2s-meta-box-auto-post-area"><label for="b2s-post-meta-box-profil-dropdown">' . esc_html__('Select network collection:', 'blog2social') . ' <div class="pull-right"><a class="b2s-info-btn" data-modal-target="b2sInfoNetworkModal" href="#">' . esc_html__('Info', 'blog2social') . '</a></div></label>
+                    <div class="b2s-meta-box-modal" id="b2sInfoNetworkModal" aria-hidden="true" style="display:none;">
+                        <div class="b2s-meta-box-modal-dialog">
+                            <div class="b2s-meta-box-modal-header">
+                                <a href="#" class="b2s-meta-box-modal-btn-close" data-modal-target="b2sInfoNetworkModal" aria-hidden="true">×</a>
+                                <h4 class="b2s-meta-box-modal-title">' . esc_html__('Available networks for autoposting', 'blog2social') . '</h4>
+                            </div>
+                            <div class="b2s-meta-box-modal-body">
+                                <div class="b2s-network-imgs">
+                                    <img class="pull-left hidden-xs b2s-img-network" alt="' . esc_attr('Facebook') . '" src="' . plugins_url('/assets/images/portale/1_flat.png', B2S_PLUGIN_FILE) . '">
+                                    <img class="pull-left hidden-xs b2s-img-network" alt="' . esc_attr('Twitter') . '" src="' . plugins_url('/assets/images/portale/2_flat.png', B2S_PLUGIN_FILE) . '">
+                                    <img class="pull-left hidden-xs b2s-img-network" alt="' . esc_attr('LinkedIn') . '" src="' . plugins_url('/assets/images/portale/3_flat.png', B2S_PLUGIN_FILE) . '">
+                                    <img class="pull-left hidden-xs b2s-img-network" alt="' . esc_attr('Tumblr') . '" src="' . plugins_url('/assets/images/portale/4_flat.png', B2S_PLUGIN_FILE) . '">
+                                    <img class="pull-left hidden-xs b2s-img-network" alt="' . esc_attr('Pinterest') . '" src="' . plugins_url('/assets/images/portale/6_flat.png', B2S_PLUGIN_FILE) . '">
+                                    <img class="pull-left hidden-xs b2s-img-network" alt="' . esc_attr('Flickr') . '" src="' . plugins_url('/assets/images/portale/7_flat.png', B2S_PLUGIN_FILE) . '">
+                                    <img class="pull-left hidden-xs b2s-img-network" alt="' . esc_attr('Diigo') . '" src="' . plugins_url('/assets/images/portale/9_flat.png', B2S_PLUGIN_FILE) . '">
+                                    <img class="pull-left hidden-xs b2s-img-network" alt="' . esc_attr('Medium') . '" src="' . plugins_url('/assets/images/portale/11_flat.png', B2S_PLUGIN_FILE) . '">
+                                    <img class="pull-left hidden-xs b2s-img-network" alt="' . esc_attr('Instagram') . '" src="' . plugins_url('/assets/images/portale/12_flat.png', B2S_PLUGIN_FILE) . '">
+                                    <img class="pull-left hidden-xs b2s-img-network" alt="' . esc_attr('Torial') . '" src="' . plugins_url('/assets/images/portale/14_flat.png', B2S_PLUGIN_FILE) . '">
+                                    <img class="pull-left hidden-xs b2s-img-network" alt="' . esc_attr('Reddit') . '" src="' . plugins_url('/assets/images/portale/15_flat.png', B2S_PLUGIN_FILE) . '">
+                                    <img class="pull-left hidden-xs b2s-img-network" alt="' . esc_attr('Bloglovin') . '" src="' . plugins_url('/assets/images/portale/16_flat.png', B2S_PLUGIN_FILE) . '">
+                                    <img class="pull-left hidden-xs b2s-img-network" alt="' . esc_attr('VKontakte') . '" src="' . plugins_url('/assets/images/portale/17_flat.png', B2S_PLUGIN_FILE) . '">
+                                    <img class="pull-left hidden-xs b2s-img-network" alt="' . esc_attr('XING') . '" src="' . plugins_url('/assets/images/portale/19_flat.png', B2S_PLUGIN_FILE) . '">
+                                    <img class="pull-left hidden-xs b2s-img-network" alt="' . esc_attr('Imgur') . '" src="' . plugins_url('/assets/images/portale/21_flat.png', B2S_PLUGIN_FILE) . '">
+
+                                    <img class="pull-right hidden-xs b2s-img-network-disabled" alt="' . esc_attr('Google My Business') . '" src="' . plugins_url('/assets/images/portale/18_flat.png', B2S_PLUGIN_FILE) . '">
+                                </div>
+                                <p class="b2s-bold">' . sprintf(__('Under <a href="%s">Network Settings</a> you define which network selection is used. <a href="%s" target="_blank">To create a network grouping.</a>', 'blog2social'), 'admin.php?page=blog2social-network', B2S_Tools::getSupportLink('network_grouping')) . '</p>
+                                <h4>' . esc_html__('Available networks', 'blog2social') . '</h4>
+                                <span class="b2s-bold">' . esc_attr('Facebook (Profile & Seiten)') . '</span><br>
+                                <span class="b2s-bold">' . esc_attr('Twitter (1 Profil)') . '</span><br>
+                                <span class="b2s-bold">' . esc_attr('LinkedIn') . '</span><br>
+                                <span class="b2s-bold">' . esc_attr('Tumblr') . '</span><br>
+                                <span class="b2s-bold">' . esc_attr('Pinterest') . '</span><br>
+                                <span class="b2s-bold">' . esc_attr('Flickr') . '</span><br>
+                                <span class="b2s-bold">' . esc_attr('Diigo') . '</span><br>
+                                <span class="b2s-bold">' . esc_attr('Medium') . '</span><br>
+                                <span class="b2s-bold">' . esc_attr('Instagram') . '</span><br>
+                                <span class="b2s-bold">' . esc_attr('Torial') . '</span><br>
+                                <span class="b2s-bold">' . esc_attr('Reddit') . '</span><br>
+                                <span class="b2s-bold">' . esc_attr('Bloglovin') . '</span><br>
+                                <span class="b2s-bold">' . esc_attr('VKontakte (Profile & Seiten)') . '</span><br>
+                                <span class="b2s-bold">' . esc_attr('XING (Profile & Seiten)') . '</span><br>
+                                <span class="b2s-bold">' . esc_attr('Imgur') . '</span><br>
+                            </div>
+                        </div>
+                    </div>
+                <select class="b2s-w-100" id="b2s-post-meta-box-profil-dropdown" name="b2s-post-meta-box-profil-dropdown">';
         foreach ($mandant as $k => $m) {
             $content .= '<option value="' . esc_attr($m->id) . '" ' . (((int) $m->id == (int) $selectedProfileId) ? 'selected' : '') . '>' . esc_html((($m->id == 0) ? __($m->name, 'blog2social') : $m->name)) . '</option>';
             $profilData = (isset($auth->{$m->id}) && isset($auth->{$m->id}[0]) && !empty($auth->{$m->id}[0])) ? json_encode($auth->{$m->id}) : '';

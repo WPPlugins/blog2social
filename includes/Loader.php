@@ -597,7 +597,10 @@ class B2S_Loader {
 
                                             //TOS Twitter 032018 - none multiple Accounts - User select once
                                             $selectedTwitterProfile = (isset($_POST['b2s-post-meta-box-profil-dropdown-twitter']) && !empty($_POST['b2s-post-meta-box-profil-dropdown-twitter'])) ? (int) $_POST['b2s-post-meta-box-profil-dropdown-twitter'] : '';
+                                            $otherTwitterProfiles = array();
+                                            $initialTwitterPostId = 0;
                                             foreach ($networkData as $k => $value) {
+                                                $initialTwitterPost = false;
                                                 if ((int) $value->networkId == 1 || (int) $value->networkId == 3 || (int) $value->networkId == 19) {
                                                     $linkNoCache = B2S_Tools::getNoCacheData((int) $_POST['user_ID']);
                                                     if (is_array($linkNoCache) && isset($linkNoCache[$value->networkId]) && (int) $linkNoCache[$value->networkId] > 0) {
@@ -606,8 +609,15 @@ class B2S_Loader {
                                                 }
                                                 if (isset($value->networkAuthId) && (int) $value->networkAuthId > 0 && isset($value->networkId) && (int) $value->networkId > 0 && isset($value->networkType)) {
                                                     //TOS Twitter 032018 - none multiple Accounts - User select once
-                                                    if ((int) $value->networkId != 2 || ((int) $value->networkId == 2 && (empty($selectedTwitterProfile) || ((int) $selectedTwitterProfile == (int) $value->networkAuthId)))) {
-                                                        //TOS Crossposting ignore
+                                                        if ((int) $value->networkId == 2) {
+                                                            if((int) $selectedTwitterProfile > 0 && (int) $selectedTwitterProfile == (int) $value->networkAuthId) {
+                                                                $initialTwitterPost = true;
+                                                            } else {
+                                                                array_push($otherTwitterProfiles, (int) $value->networkAuthId);
+                                                                continue;
+                                                            }
+                                                            //TOS Crossposting ignore
+                                                        }
                                                         //Filter: TOS Crossposting ignore
                                                         if (isset($tosCrossPosting[$value->networkId][$value->networkType])) {
                                                             continue;
@@ -617,8 +627,12 @@ class B2S_Loader {
                                                             $ship = true;
                                                             $res = array_merge($res, $defaultPostData);
                                                             $shareApprove = (isset($value->instant_sharing) && (int) $value->instant_sharing == 1) ? 1 : 0;
-                                                            $autoShare->saveShareData($res, $value->networkId, $value->networkType, $value->networkAuthId, $shareApprove, strip_tags($value->networkUserName));
-
+                                                            $insert = $autoShare->saveShareData($res, $value->networkId, $value->networkType, $value->networkAuthId, $shareApprove, strip_tags($value->networkUserName));
+                                                            
+                                                            if($initialTwitterPost && (int) $insert > 0) {
+                                                                $initialTwitterPostId = $insert;
+                                                            }
+                                                            
                                                             //Start - Change/Set MetaTags
                                                             //TODO Check Enable Feature
                                                             if ((int) $value->networkId == 1 && $metaOg == false && (int) $_POST['post_ID'] > 0 && isset($res['post_format']) && (int) $res['post_format'] == 0) {  //LinkPost
@@ -641,6 +655,31 @@ class B2S_Loader {
                                                             }
                                                             //END MetaTags
                                                         }
+                                                    
+                                                }
+                                            }
+                                            //Reweet Twitter
+                                            if(!empty($otherTwitterProfiles) && (int) $initialTwitterPostId > 0 && (int) $_POST['post_ID'] > 0) {
+                                                global $wpdb;
+                                                $updateIntTwitter = $wpdb->prepare("UPDATE {$wpdb->prefix}b2s_posts SET post_for_relay = 1 WHERE id = %d", (int) $initialTwitterPostId);
+                                                $wpdb->get_results($updateIntTwitter);
+                                                $tw_sched_date = date('Y-m-d H:i:s', strtotime("+15 minutes", strtotime($sched_date)));
+                                                $tw_sched_date_utc = date('Y-m-d H:i:s', strtotime("+15 minutes", strtotime($sched_date_utc)));
+                                                foreach ($otherTwitterProfiles as $key => $value) {
+                                                    $getNetworkDetails = $wpdb->prepare("SELECT id FROM {$wpdb->prefix}b2s_posts_network_details WHERE network_auth_id = %d", (int) $value);
+                                                    $networkDetails = $wpdb->get_results($getNetworkDetails);
+                                                    if(isset($networkDetails[0]->id) && $networkDetails[0]->id > 0) {
+                                                        $wpdb->insert($wpdb->prefix.'b2s_posts', array(
+                                                            'post_id' => (int) $_POST['post_ID'],
+                                                            'blog_user_id' => B2S_PLUGIN_BLOG_USER_ID,
+                                                            'user_timezone' => $user_timezone,
+                                                            'sched_type' => 4, // replay, retweet
+                                                            'sched_date' => $tw_sched_date,
+                                                            'sched_date_utc' => $tw_sched_date_utc,
+                                                            'network_details_id' => (int) $networkDetails[0]->id,
+                                                            'relay_primary_post_id' => (int) $initialTwitterPostId,
+                                                            'relay_delay_min' => (int) 15,
+                                                            'hook_action' => 1), array('%d', '%d', '%s', '%d', '%s', '%s', '%d', '%d', '%d', '%d'));
                                                     }
                                                 }
                                             }

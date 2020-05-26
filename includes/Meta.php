@@ -45,6 +45,10 @@ class B2S_Meta {
                 $this->getCardMeta();
             }
         }
+        
+        if (isset($this->options['oembed_active']) && (int) $this->options['oembed_active'] == 0) {  //on
+            remove_action('wp_head', 'wp_oembed_add_discovery_links', 10);
+        }
 
         //SEO
         if (!defined('WPSEO_VERSION') && (isset($this->options['og_active']) && (int) $this->options['og_active'] == 1) || isset($this->options['card_active']) && (int) $this->options['card_active'] == 1) {

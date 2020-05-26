@@ -709,6 +709,11 @@ jQuery(document).on('click', '.b2s-select-image-modal-open', function () {
     return false;
 });
 
+jQuery(document).on('click', '.b2s-network-info-modal-btn', function () {
+    jQuery('#b2sInfoNetworkModal').modal('show');
+    return false;
+});
+
 jQuery(document).on('click', '.b2s-upload-image', function () {
     if (typeof wp !== 'undefined' && wp.media && wp.media.editor) {
         jQuery('#b2s-network-select-image').modal('hide');
