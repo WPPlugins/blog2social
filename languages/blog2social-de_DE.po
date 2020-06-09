@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the Plugins - Blog2Social: Social Media Auto Post &amp; Scheduler - Stable (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2020-05-11 10:18+0000\n"
+"PO-Revision-Date: 2020-06-08 12:27+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: Plugins - Blog2Social: Social Media Auto Post &amp; "
 "Scheduler - Stable (latest release)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-05-11 10:17+0000\n"
+"POT-Creation-Date: 2020-06-08 12:23+0000\n"
 "Last-Translator: \n"
 "Language-Team: Deutsch\n"
 "X-Loco-Version: 2.3.3; wp-5.4.1"
@@ -33,40 +33,40 @@ msgstr "Modify subreddit"
 msgid "Modify forum"
 msgstr "Modify forum"
 
-#: includes/Loader.php:78
+#: includes/Loader.php:90
 msgid "Bitly"
 msgstr "Bitly"
 
-#: includes/Loader.php:78
+#: includes/Loader.php:90
 msgid "Rebrandly"
 msgstr "Rebrandly"
 
-#: includes/Loader.php:78
+#: includes/Loader.php:90
 msgid "Sniply"
 msgstr "Sniply"
 
-#: includes/Loader.php:389
+#: includes/Loader.php:399
 msgid "Blog2Social: Autoposter"
 msgstr "Blog2Social: Auto-Poster"
 
-#: includes/Loader.php:390
+#: includes/Loader.php:400
 msgid "Blog2Social: Social Media Content Calendar"
 msgstr "Blog2Social: Social-Media-Content-Kalender"
 
-#: includes/Loader.php:779
+#: includes/Loader.php:787
 msgid "This post will be shared into your social media from"
 msgstr ""
 "Dein Beitrag ist zur Veröffentlichung in den Social Media geplant ab dem"
 
-#: includes/Loader.php:779 includes/Loader.php:781
+#: includes/Loader.php:787 includes/Loader.php:789
 msgid "show details"
 msgstr "siehe Details"
 
-#: includes/Loader.php:781
+#: includes/Loader.php:789
 msgid "This post will be shared on social media in 2-3 minutes!"
 msgstr "Dein Beitrag wird in ca. 2-3 Minuten in die Social Media eingestellt!"
 
-#: includes/Loader.php:785
+#: includes/Loader.php:793
 msgid ""
 "Please make sure that your post, page or custom post type is published or "
 "scheduled to be published on this blog before you try to post it with "
@@ -79,7 +79,7 @@ msgstr ""
 "Posts werden mit dem von Dir gewählten Permalink geteilt, geplante WP-Posts "
 "werden mit dem Posting-ID-Link geteilt."
 
-#: includes/Loader.php:788 includes/B2S/PostBox.php:134
+#: includes/Loader.php:796 includes/B2S/PostBox.php:134
 #: includes/B2S/AutoPost/Item.php:51
 msgid ""
 "There are no social network accounts assigned to your selected network "
@@ -90,101 +90,101 @@ msgstr ""
 "verbunden. Bitte füge mindestens ein Social Media Account hinzu oder wähle "
 "eine andere Netzwerkgruppierung aus. "
 
-#: includes/Loader.php:801 views/b2s/html/sidebar.php:45
+#: includes/Loader.php:809 views/b2s/html/sidebar.php:45
 #: views/b2s/html/sidebar.ship.php:44
 msgid "Upgrade to Premium"
 msgstr "Premium freischalten"
 
-#: includes/Loader.php:804 includes/Loader.php:938 includes/Loader.php:938
-#: includes/Loader.php:1012 includes/B2S/RePost/Item.php:25
+#: includes/Loader.php:812 includes/Loader.php:946 includes/Loader.php:946
+#: includes/Loader.php:1020 includes/B2S/RePost/Item.php:25
 #: views/b2s/html/sidebar.php:137
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: includes/Loader.php:804
+#: includes/Loader.php:812
 msgid "Support"
 msgstr "Support"
 
-#: includes/Loader.php:854 views/b2s/html/post.navbar.php:19
+#: includes/Loader.php:862 views/b2s/html/post.navbar.php:19
 msgid "Notifications"
 msgstr "Benachrichtigungen"
 
-#: includes/Loader.php:854 views/b2s/html/post.navbar.php:17
+#: includes/Loader.php:862 views/b2s/html/post.navbar.php:17
 #: views/b2s/html/sidebar.php:125
 msgid "Shared Posts"
 msgstr "geteilte Beiträge"
 
-#: includes/Loader.php:854 views/b2s/html/post.navbar.php:14
+#: includes/Loader.php:862 views/b2s/html/post.navbar.php:14
 #: views/b2s/html/sidebar.php:119
 msgid "Instant Sharing"
 msgstr "Instant Sharing"
 
-#: includes/Loader.php:854 views/b2s/html/post.navbar.php:10
+#: includes/Loader.php:862 views/b2s/html/post.navbar.php:10
 #: views/b2s/html/post.navbar.php:12 views/b2s/html/sidebar.php:94
 #: views/b2s/html/sidebar.php:116
 msgid "Drafts"
 msgstr "Entwürfe"
 
-#: includes/Loader.php:854 views/b2s/html/post.navbar.php:15
+#: includes/Loader.php:862 views/b2s/html/post.navbar.php:15
 #: views/b2s/html/sidebar.php:122 views/b2s/widgets/posts.php:18
 msgid "Scheduled Posts"
 msgstr "geplante Beiträge"
 
-#: includes/Loader.php:854
+#: includes/Loader.php:862
 msgid "Social Media Post Drafts"
 msgstr "Social Media Posts Entwürfe"
 
-#: includes/Loader.php:854 views/b2s/html/post.navbar.php:9
+#: includes/Loader.php:862 views/b2s/html/post.navbar.php:9
 #: views/b2s/html/sidebar.php:113
 msgid "Favorites"
 msgstr "Favoriten"
 
-#: includes/Loader.php:854 views/b2s/settings.php:35
+#: includes/Loader.php:862 views/b2s/settings.php:35
 #: views/b2s/html/sidebar.php:75
 msgid "Auto-Post"
 msgstr "Beiträge automatisch teilen"
 
-#: includes/Loader.php:854 views/b2s/html/post.navbar.php:18
+#: includes/Loader.php:862 views/b2s/html/post.navbar.php:18
 #: views/b2s/html/sidebar.php:72
 msgid "Re-Share Posts"
 msgstr "Beiträge wiederholt teilen"
 
-#: includes/Loader.php:854 views/b2s/curation.php:47 views/b2s/support.php:19
+#: includes/Loader.php:862 views/b2s/curation.php:47 views/b2s/support.php:19
 #: views/b2s/support.php:22
 msgid "NEW"
 msgstr "Neu"
 
-#: includes/Loader.php:855 includes/B2S/AutoPost/Item.php:199
-#: includes/B2S/Network/Item.php:147 includes/B2S/Network/Item.php:149
-#: includes/B2S/Network/Item.php:151 includes/B2S/Network/Item.php:218
-#: includes/B2S/Network/Item.php:576 includes/B2S/Ship/Portale.php:38
+#: includes/Loader.php:863 includes/B2S/AutoPost/Item.php:199
+#: includes/B2S/Network/Item.php:149 includes/B2S/Network/Item.php:151
+#: includes/B2S/Network/Item.php:153 includes/B2S/Network/Item.php:220
+#: includes/B2S/Network/Item.php:609 includes/B2S/Ship/Portale.php:38
 #: includes/B2S/Ship/Portale.php:40 includes/B2S/Ship/Portale.php:42
 msgid "Profile"
 msgstr "Profil"
 
-#: includes/Loader.php:855 includes/B2S/AutoPost/Item.php:199
-#: includes/B2S/Network/Item.php:155 includes/B2S/Network/Item.php:155
-#: includes/B2S/Network/Item.php:155 includes/B2S/Network/Item.php:284
-#: includes/B2S/Network/Item.php:578 includes/B2S/Ship/Portale.php:35
+#: includes/Loader.php:863 includes/B2S/AutoPost/Item.php:199
+#: includes/B2S/Network/Item.php:157 includes/B2S/Network/Item.php:157
+#: includes/B2S/Network/Item.php:157 includes/B2S/Network/Item.php:286
+#: includes/B2S/Network/Item.php:611 includes/B2S/Ship/Portale.php:35
 #: includes/B2S/Ship/Portale.php:35
 msgid "Page"
 msgstr "Seite"
 
-#: includes/Loader.php:855 includes/B2S/Network/Item.php:158
-#: includes/B2S/Network/Item.php:351 includes/B2S/Network/Item.php:581
+#: includes/Loader.php:863 includes/B2S/Network/Item.php:160
+#: includes/B2S/Network/Item.php:353 includes/B2S/Network/Item.php:614
 #: includes/B2S/Ship/Portale.php:31 includes/B2S/Ship/Portale.php:32
 msgid "Group"
 msgstr "Gruppe"
 
-#: includes/Loader.php:856 views/prg/html/form.php:74
+#: includes/Loader.php:864 views/prg/html/form.php:74
 msgid "Company"
 msgstr "Unternehmen"
 
-#: includes/Loader.php:856
+#: includes/Loader.php:864
 msgid "Business"
 msgstr "Business"
 
-#: includes/Loader.php:857
+#: includes/Loader.php:865
 #, php-format
 msgid ""
 "The network could not publish your post. Please see <a target=\"_blank\" "
@@ -193,7 +193,7 @@ msgstr ""
 "Dein Post ist vom Netzwerk nicht veröffentlicht worden. Siehe <a "
 "target=\"_blank\" href=\"%s\">FAQ</a>"
 
-#: includes/Loader.php:858
+#: includes/Loader.php:866
 msgid ""
 "Your authorization has expired. Please reconnect your account in the "
 "Blog2Social network settings."
@@ -201,11 +201,11 @@ msgstr ""
 "Deine Authorisierung ist abgelaufen. Bitte verbinde Deinen Account in den "
 "Blog2Social Netzwerkeinstellungen erneut."
 
-#: includes/Loader.php:859
+#: includes/Loader.php:867
 msgid "The network has marked the post as spam or abusive."
 msgstr "Das Netzwerk hat Deinen Post als Spam oder missbräuchlich markiert."
 
-#: includes/Loader.php:860
+#: includes/Loader.php:868
 msgid ""
 "We don't have the permission to publish your post. Please check your "
 "authorization."
@@ -213,7 +213,7 @@ msgstr ""
 "Wir haben nicht Deine Erlaubnis, den Post zu veröffentlichen. Bitte "
 "überprüfe deine Autorisierung."
 
-#: includes/Loader.php:861
+#: includes/Loader.php:869
 #, php-format
 msgid ""
 "Your authorization is interrupted. Please check your authorization. Please "
@@ -222,11 +222,11 @@ msgstr ""
 "Deine Autorisierung ist unterbrochen. Bitte überprüfe Deine Verbindung. "
 "Siehe <a target=\"_blank\" href=\"%s\">FAQ</a>"
 
-#: includes/Loader.php:862
+#: includes/Loader.php:870
 msgid "Your daily limit has been reached."
 msgstr "Dein tägliches Beitragslimit wurde erreicht."
 
-#: includes/Loader.php:863
+#: includes/Loader.php:871
 msgid ""
 "Your post could not be posted, because your image is not available or the "
 "image source does not allow to publish"
@@ -234,7 +234,7 @@ msgstr ""
 "Dein Beitrag kann nicht veröffentlicht werden, da Dein Bild nicht verfügbar "
 "ist oder die Bildquelle es nicht erlaubt zu veröffentlichen"
 
-#: includes/Loader.php:864
+#: includes/Loader.php:872
 #, php-format
 msgid ""
 "The network has blocked your account. Please see <a target=\"_blank\" "
@@ -243,7 +243,7 @@ msgstr ""
 "Das Netzwerk hat Dein Konto gesperrt. Siehe <a target=\"_blank\" href=\"%s\">"
 "FAQ</a>"
 
-#: includes/Loader.php:865
+#: includes/Loader.php:873
 #, php-format
 msgid ""
 "The number of images is reached. Please see <a target=\"_blank\" href=\"%s\">"
@@ -252,14 +252,14 @@ msgstr ""
 "Die Anzahl der Bilder ist erreicht. Siehe <a target=\"_blank\" href=\"%s\">"
 "FAQ</a>"
 
-#: includes/Loader.php:866
+#: includes/Loader.php:874
 msgid ""
 "Your daily limit for this network has been reached. Please try again later."
 msgstr ""
 "Dein tägliches Beitragslimit für dieses Netzwerk wurde erreicht. Bitte "
 "versuche es später noch einmal."
 
-#: includes/Loader.php:867
+#: includes/Loader.php:875
 #, php-format
 msgid ""
 "The network can not publish special characters such as Emoji. Please see <a "
@@ -268,26 +268,26 @@ msgstr ""
 "Das Netzwerk kann keine Sonderzeichen wie Emoji veröffentlichen. Siehe <a "
 "target=\"_blank\" href=\"%s\">FAQ</a>"
 
-#: includes/Loader.php:868
+#: includes/Loader.php:876
 msgid "Your post is a duplicate."
 msgstr "Du kannst auf dem Netzwerke keine Duplikate veröffentlichen."
 
-#: includes/Loader.php:869
+#: includes/Loader.php:877
 msgid "The network requires a public url."
 msgstr "Das Netzwerk benötigt eine öffentlich zugängliche URL."
 
-#: includes/Loader.php:870
+#: includes/Loader.php:878
 msgid ""
 "Your blog post was not available for the network at the time of publication."
 msgstr ""
 "Dein Blogbeitrag war zum Zeitpunkt der Veröffentlichung für das Netzwerk "
 "nicht verfügbar."
 
-#: includes/Loader.php:871
+#: includes/Loader.php:879
 msgid "You have already retweeted this post."
 msgstr "Du hast diesen Post bereits retweetet."
 
-#: includes/Loader.php:872
+#: includes/Loader.php:880
 msgid ""
 "This XING API is no longer supported by XING. Please connect your XING "
 "accounts with the new XING interface to reschedule your posts."
@@ -296,19 +296,19 @@ msgstr ""
 "Deinen  XING-Konten über die neue XING-Schnittstelle, um Deine Beiträge neu "
 "zu planen."
 
-#: includes/Loader.php:873
+#: includes/Loader.php:881
 msgid "An image is required to post on this social network."
 msgstr ""
 "Für die Veröffentlichung in diesem sozialen Netzwerk ist ein Bild "
 "erforderlich."
 
-#: includes/Loader.php:874
+#: includes/Loader.php:882
 msgid "To share social media posts on Reddit or Diigo, a link is required."
 msgstr ""
 "Um Social Media Posts auf Reddit oder Diigo zu teilen, ist ein Link "
 "erforderlich."
 
-#: includes/Loader.php:875
+#: includes/Loader.php:883
 msgid ""
 "Your post could not be posted, because your image can not be processed by "
 "the network."
@@ -316,7 +316,7 @@ msgstr ""
 "Dein Beitrag kann nicht veröffentlicht werden, da Dein Bild nicht vom "
 "Netzwerk verarbeitet werden kann"
 
-#: includes/Loader.php:876
+#: includes/Loader.php:884
 #, php-format
 msgid ""
 "Instagram published your post without text. Please see <a target=\"_blank\" "
@@ -325,67 +325,67 @@ msgstr ""
 "Instagram hat Deinen Beitrag ohne Text veröffentlicht. Siehe <a "
 "target=\"_blank\" href=\"%s\">FAQ</a>"
 
-#: includes/Loader.php:877
+#: includes/Loader.php:885
 msgid "Your group can not be found by the network."
 msgstr "Deine Gruppe kann vom Netzwerk nicht gefunden werden."
 
-#: includes/Loader.php:933 includes/Loader.php:978
+#: includes/Loader.php:941 includes/Loader.php:986
 msgid "Dashboard"
 msgstr "Dashboard"
 
-#: includes/Loader.php:934
+#: includes/Loader.php:942
 msgid "Share Website & Blog Content"
 msgstr "Webseiten- & Blog Content teilen"
 
-#: includes/Loader.php:934 includes/Loader.php:985
+#: includes/Loader.php:942 includes/Loader.php:993
 msgid "Site & Blog Content"
 msgstr "Seiten & Blog Content"
 
-#: includes/Loader.php:935
+#: includes/Loader.php:943
 msgid "Create Social Media Posts"
 msgstr "Erstelle Social Media Posts"
 
-#: includes/Loader.php:935 includes/Loader.php:992
+#: includes/Loader.php:943 includes/Loader.php:1000
 msgid "Social Media Posts"
 msgstr "Social Media Posts"
 
-#: includes/Loader.php:936 includes/Loader.php:999 views/b2s/dashboard.php:30
+#: includes/Loader.php:944 includes/Loader.php:1007 views/b2s/dashboard.php:30
 #: views/b2s/html/post.navbar.php:20 views/b2s/html/sidebar.php:128
 msgid "Calendar"
 msgstr "Kalender"
 
-#: includes/Loader.php:937 includes/Loader.php:1006
+#: includes/Loader.php:945 includes/Loader.php:1014
 msgid "Networks"
 msgstr "Netzwerke"
 
-#: includes/Loader.php:940 includes/Loader.php:1020
+#: includes/Loader.php:948 includes/Loader.php:1028
 msgid "PR-Service"
 msgstr "PR-Service"
 
-#: includes/Loader.php:942 includes/Loader.php:1028
+#: includes/Loader.php:950 includes/Loader.php:1036
 #: views/b2s/html/header.php:38 views/b2s/html/sidebar.php:140
 #: views/b2s/html/sidebar.ship.php:66
 msgid "Help & Support"
 msgstr "Hilfe & Support"
 
-#: includes/Loader.php:944
+#: includes/Loader.php:952
 msgid "Premium"
 msgstr "Premium"
 
-#: includes/Loader.php:944 includes/Loader.php:1036
+#: includes/Loader.php:952 includes/Loader.php:1044
 msgid "PREMIUM"
 msgstr "PREMIUM"
 
-#: includes/Loader.php:969 views/b2s/html/sidebar.php:25
+#: includes/Loader.php:977 views/b2s/html/sidebar.php:25
 #: views/b2s/html/sidebar.ship.php:24
 msgid "Blog2Social"
 msgstr "Blog2Social"
 
-#: includes/Loader.php:1531
+#: includes/Loader.php:1539
 msgid "Blog2Social needs Wordpress Version 4.7.0 or higher."
 msgstr "Blog2Social benötigt WordPress Version 4.7.0 oder höher."
 
-#: includes/Loader.php:1531 includes/System.php:32 includes/System.php:38
+#: includes/Loader.php:1539 includes/System.php:32 includes/System.php:38
 #, php-format
 msgid ""
 "<a href=\"%s\" target=\"_blank\">Please find more Information and help in "
@@ -394,11 +394,11 @@ msgstr ""
 "<a href=\"%s\" target=\"_blank\">Weitere Informationen und Hilfe findest Du "
 "in unserem FAQs.</a>"
 
-#: includes/Loader.php:1531 includes/Loader.php:1552 includes/Loader.php:1802
+#: includes/Loader.php:1539 includes/Loader.php:1560 includes/Loader.php:1810
 msgid "or"
 msgstr "oder"
 
-#: includes/Loader.php:1531 includes/Loader.php:1552 includes/Loader.php:1802
+#: includes/Loader.php:1539 includes/Loader.php:1560 includes/Loader.php:1810
 msgid "back to install plugins"
 msgstr "zurück zur Pluginübersicht"
 
@@ -690,16 +690,16 @@ msgid "Please contact our support!"
 msgstr "Bitte kontaktiere unseren Support!"
 
 #: includes/Ajax/Post.php:1724 views/b2s/network.php:7
-#: includes/B2S/Network/Item.php:216 includes/B2S/Network/Item.php:282
-#: includes/B2S/Network/Item.php:349 includes/B2S/Network/Item.php:475
+#: includes/B2S/Network/Item.php:218 includes/B2S/Network/Item.php:284
+#: includes/B2S/Network/Item.php:351 includes/B2S/Network/Item.php:477
 msgid "Unknown username"
 msgstr "unbekannter Blog-Nutzer"
 
-#: includes/Ajax/Post.php:1725 includes/B2S/Network/Item.php:476
-#: includes/B2S/Post/Item.php:491 includes/B2S/Post/Item.php:511
-#: includes/B2S/Post/Item.php:803 includes/B2S/Post/Item.php:861
-#: includes/B2S/Settings/Item.php:92 includes/B2S/Ship/Item.php:987
-#: includes/B2S/Ship/Item.php:1137
+#: includes/Ajax/Post.php:1725 includes/B2S/Network/Item.php:478
+#: includes/B2S/Post/Item.php:493 includes/B2S/Post/Item.php:513
+#: includes/B2S/Post/Item.php:805 includes/B2S/Post/Item.php:863
+#: includes/B2S/Settings/Item.php:92 includes/B2S/Ship/Item.php:998
+#: includes/B2S/Ship/Item.php:1148
 msgid "delete"
 msgstr "löschen"
 
@@ -753,8 +753,8 @@ msgstr "Anpassen & Planen"
 #: includes/B2S/PostBox.php:233 views/b2s/network.php:42 views/b2s/ship.php:76
 #: views/b2s/ship.php:166 views/b2s/ship.php:258
 #: includes/B2S/AutoPost/Item.php:154 includes/B2S/Curation/View.php:73
-#: includes/B2S/Network/Item.php:172 includes/B2S/RePost/Item.php:142
-#: includes/B2S/RePost/Item.php:163 includes/B2S/Ship/Item.php:951
+#: includes/B2S/Network/Item.php:174 includes/B2S/RePost/Item.php:142
+#: includes/B2S/RePost/Item.php:163 includes/B2S/Ship/Item.php:962
 msgid "Info"
 msgstr "Info"
 
@@ -794,7 +794,7 @@ msgstr "Erweiterte Einstellungen"
 msgid "enable Auto-Posting"
 msgstr "Auto-Posting aktivieren"
 
-#: includes/B2S/PostBox.php:168 includes/B2S/Ship/Item.php:378
+#: includes/B2S/PostBox.php:168 includes/B2S/Ship/Item.php:387
 msgid "show calendar"
 msgstr "Planungskalender anzeigen"
 
@@ -1119,8 +1119,8 @@ msgstr "Blog2Social Browser Erweiterung"
 #: views/b2s/post.favorites.php:41 views/b2s/post.notice.php:45
 #: views/b2s/post.php:41 views/b2s/post.publish.php:45
 #: views/b2s/post.sched.php:59 views/b2s/repost.php:28 views/b2s/ship.php:188
-#: views/b2s/ship.php:574 views/b2s/ship.php:662 views/b2s/support.php:150
-#: views/b2s/support.php:191 views/prg/html/header.php:86
+#: views/b2s/ship.php:574 views/b2s/ship.php:662 views/b2s/support.php:144
+#: views/b2s/support.php:181 views/prg/html/header.php:86
 msgid "Loading..."
 msgstr "Wird geladen..."
 
@@ -1187,10 +1187,10 @@ msgstr "Bild-Beitrag"
 
 #: views/b2s/curation.php:49 views/b2s/network.php:218 views/b2s/ship.php:23
 #: includes/B2S/AutoPost/Item.php:31 includes/B2S/Curation/View.php:56
-#: includes/B2S/Network/Item.php:162 includes/B2S/Network/Item.php:256
-#: includes/B2S/Network/Item.php:322 includes/B2S/Network/Item.php:384
+#: includes/B2S/Network/Item.php:164 includes/B2S/Network/Item.php:258
+#: includes/B2S/Network/Item.php:324 includes/B2S/Network/Item.php:386
 #: includes/B2S/RePost/Item.php:23 includes/B2S/Settings/Item.php:164
-#: includes/B2S/Ship/Image.php:80 includes/B2S/Ship/Item.php:1010
+#: includes/B2S/Ship/Image.php:80 includes/B2S/Ship/Item.php:1021
 #: views/b2s/html/post.navbar.php:15 views/b2s/html/post.navbar.php:18
 #: views/b2s/html/post.navbar.php:20 views/b2s/partials/post-edit-modal.php:9
 #: views/b2s/widgets/posts.php:18
@@ -1218,14 +1218,14 @@ msgstr "Link eingeben"
 msgid "continue"
 msgstr "weiter"
 
-#: views/b2s/curation.php:93 includes/B2S/Ship/Item.php:446
-#: includes/B2S/Ship/Item.php:475 includes/B2S/Ship/Item.php:505
-#: includes/B2S/Ship/Item.php:534 includes/B2S/Ship/Item.php:563
-#: includes/B2S/Ship/Item.php:591 includes/B2S/Ship/Item.php:634
-#: includes/B2S/Ship/Item.php:657 includes/B2S/Ship/Item.php:678
-#: includes/B2S/Ship/Item.php:699 includes/B2S/Ship/Item.php:720
-#: includes/B2S/Ship/Item.php:741 includes/B2S/Ship/Item.php:762
-#: includes/B2S/Ship/Item.php:806
+#: views/b2s/curation.php:93 includes/B2S/Ship/Item.php:455
+#: includes/B2S/Ship/Item.php:484 includes/B2S/Ship/Item.php:514
+#: includes/B2S/Ship/Item.php:543 includes/B2S/Ship/Item.php:572
+#: includes/B2S/Ship/Item.php:600 includes/B2S/Ship/Item.php:643
+#: includes/B2S/Ship/Item.php:666 includes/B2S/Ship/Item.php:687
+#: includes/B2S/Ship/Item.php:708 includes/B2S/Ship/Item.php:729
+#: includes/B2S/Ship/Item.php:750 includes/B2S/Ship/Item.php:771
+#: includes/B2S/Ship/Item.php:815
 msgid "Change image"
 msgstr "Bild ändern"
 
@@ -1234,7 +1234,7 @@ msgid "Write something..."
 msgstr "Schreibe etwas..."
 
 #: views/b2s/curation.php:112 views/b2s/ship.php:260 views/b2s/ship.php:262
-#: includes/B2S/Post/Item.php:411
+#: includes/B2S/Post/Item.php:413
 msgid "Re-share this post"
 msgstr "Diesen Beitrag nochmal teilen"
 
@@ -1244,7 +1244,7 @@ msgstr "Neuen Social Media Post erstellen"
 
 #: views/b2s/curation.php:119 views/b2s/post.calendar.php:38
 #: views/b2s/ship.php:18 views/b2s/ship.php:663 includes/B2S/Post/Filter.php:58
-#: includes/B2S/Post/Item.php:338 includes/B2S/Ship/Save.php:417
+#: includes/B2S/Post/Item.php:340 includes/B2S/Ship/Save.php:417
 #: includes/PRG/Post/Filter.php:37 includes/PRG/Post/Item.php:86
 msgid "published"
 msgstr "veröffentlicht"
@@ -1270,7 +1270,7 @@ msgid "Blog2Social Premium covers everything you need."
 msgstr "Blog2Social Premium deckt alles ab, was Du brauchst."
 
 #: views/b2s/curation.php:160 views/b2s/post.calendar.php:270
-#: views/b2s/ship.php:408 includes/B2S/Ship/Item.php:1011
+#: views/b2s/ship.php:408 includes/B2S/Ship/Item.php:1022
 msgid "Schedule for specific dates"
 msgstr "Für bestimmte Termine planen"
 
@@ -1371,8 +1371,8 @@ msgstr "Neue Netzwerkgruppierung anlegen"
 msgid "You want to define a new combination of networks?"
 msgstr "Du möchtest eine neue Kombination von Netzwerken anlegen?"
 
-#: views/b2s/network.php:35 includes/B2S/Network/Item.php:151
-#: includes/B2S/Network/Item.php:155 includes/B2S/Network/Item.php:159
+#: views/b2s/network.php:35 includes/B2S/Network/Item.php:153
+#: includes/B2S/Network/Item.php:157 includes/B2S/Network/Item.php:161
 #: includes/B2S/Ship/Image.php:87 includes/B2S/Ship/Portale.php:32
 #: includes/B2S/Ship/Portale.php:35 includes/B2S/Ship/Portale.php:42
 msgid "PRO"
@@ -1434,7 +1434,7 @@ msgstr ""
 "Business Brancheneinträgen zu erweitern."
 
 #: views/b2s/network.php:130 views/b2s/premium.php:36 views/b2s/ship.php:494
-#: includes/B2S/Ship/Item.php:1049 views/b2s/partials/post-edit-modal.php:48
+#: includes/B2S/Ship/Item.php:1060 views/b2s/partials/post-edit-modal.php:48
 msgid "Learn more"
 msgstr "Mehr erfahren"
 
@@ -1503,13 +1503,13 @@ msgstr "Could not be changed"
 msgid "modfiy"
 msgstr "modify"
 
-#: views/b2s/network.php:218 includes/B2S/Network/Item.php:162
-#: includes/B2S/Network/Item.php:162
+#: views/b2s/network.php:218 includes/B2S/Network/Item.php:164
+#: includes/B2S/Network/Item.php:164
 msgid "Edit Post Template"
 msgstr "Beitragsvorlage bearbeiten"
 
 #: views/b2s/network.php:230 views/b2s/settings.php:49
-#: includes/B2S/Network/Item.php:536 includes/B2S/Settings/Item.php:138
+#: includes/B2S/Network/Item.php:538 includes/B2S/Settings/Item.php:138
 msgid "save"
 msgstr "speichern"
 
@@ -1588,7 +1588,7 @@ msgstr "Die Tags, die Du in deinem Beitrag gesetzt hast."
 msgid "The name of the post author."
 msgstr "Der Name des Autors Deines Beitrags."
 
-#: views/b2s/network.php:306 includes/B2S/Network/Item.php:692
+#: views/b2s/network.php:306 includes/B2S/Network/Item.php:736
 msgid "Character limit"
 msgstr "Zeichenbegrenzung"
 
@@ -1849,7 +1849,7 @@ msgstr ""
 msgid "Upgrade to Blog2Social Business"
 msgstr "Upgrade auf Blog2Social Business"
 
-#: views/b2s/network.php:506 includes/B2S/Network/Item.php:506
+#: views/b2s/network.php:506 includes/B2S/Network/Item.php:508
 #, php-format
 msgid ""
 "Define parameters that will be added to link posts on this network e.g. to "
@@ -1905,21 +1905,21 @@ msgid "show all"
 msgstr "alles anzeigen"
 
 #: views/b2s/post.calendar.php:39 views/b2s/ship.php:18
-#: includes/B2S/Post/Filter.php:58 includes/B2S/Post/Item.php:338
+#: includes/B2S/Post/Filter.php:58 includes/B2S/Post/Item.php:340
 #: includes/PRG/Post/Filter.php:37 includes/PRG/Post/Item.php:86
 msgid "scheduled"
 msgstr "geplant"
 
 #: views/b2s/post.calendar.php:70 views/b2s/post.sched.php:189
-#: views/b2s/repost.php:73 includes/B2S/Network/Item.php:640
-#: includes/B2S/Network/Item.php:643 includes/B2S/Settings/Item.php:244
+#: views/b2s/repost.php:73 includes/B2S/Network/Item.php:673
+#: includes/B2S/Network/Item.php:676 includes/B2S/Settings/Item.php:244
 #: views/b2s/html/footer.php:128
 msgid "Image with frame"
 msgstr "Bild mit Rahmen"
 
 #: views/b2s/post.calendar.php:70 views/b2s/post.sched.php:189
-#: views/b2s/repost.php:73 includes/B2S/Network/Item.php:641
-#: includes/B2S/Network/Item.php:644 includes/B2S/Settings/Item.php:258
+#: views/b2s/repost.php:73 includes/B2S/Network/Item.php:674
+#: includes/B2S/Network/Item.php:677 includes/B2S/Settings/Item.php:258
 #: views/b2s/html/footer.php:133
 msgid "Image cut out"
 msgstr "Bild zuschneiden"
@@ -2013,7 +2013,7 @@ msgstr "Entwurf löschen"
 msgid "Are you sure you want to delete this Social Media draft?"
 msgstr "Bist Du Dir sicher, dass du Deinen Entwurf löschen möchtest? "
 
-#: views/b2s/post.favorites.php:67 includes/B2S/Post/Item.php:344
+#: views/b2s/post.favorites.php:67 includes/B2S/Post/Item.php:346
 msgid "You have not saved any favorites."
 msgstr "Du hast keine Favoriten gespeichert."
 
@@ -2027,7 +2027,7 @@ msgstr "Einträge aus dem Reporting löschen"
 msgid "You are sure, you want to delete entries from the reporting?"
 msgstr "Bist Du sicher, dass Du Einträge aus dem Reporting löschen möchtest?"
 
-#: views/b2s/post.sched.php:33 includes/B2S/Network/Item.php:135
+#: views/b2s/post.sched.php:33 includes/B2S/Network/Item.php:137
 msgid "Uhr"
 msgstr "Uhr"
 
@@ -2142,8 +2142,8 @@ msgstr ""
 "Verwende den Beste-Zeiten-Manager, um Deine Beiträge automatisch zu planen "
 "oder Dein eigenes bestes Zeitschema zu definieren."
 
-#: views/b2s/premium.php:109 includes/B2S/Post/Item.php:685
-#: includes/B2S/Post/Item.php:826
+#: views/b2s/premium.php:109 includes/B2S/Post/Item.php:687
+#: includes/B2S/Post/Item.php:828
 msgid "Auto-Posting"
 msgstr "Auto-Posting"
 
@@ -2320,7 +2320,7 @@ msgstr ""
 "Blogbeitrags zieht."
 
 #: views/b2s/ship.php:18 includes/B2S/Post/Filter.php:58
-#: includes/B2S/Post/Item.php:338 includes/PRG/Post/Item.php:86
+#: includes/B2S/Post/Item.php:340 includes/PRG/Post/Item.php:86
 msgid "draft"
 msgstr "Entwurf"
 
@@ -2335,8 +2335,8 @@ msgstr "Beitrag auf Social Media planen und teilen"
 msgid "Title"
 msgstr "Titel"
 
-#: views/b2s/ship.php:55 includes/B2S/Post/Item.php:394
-#: includes/B2S/Post/Item.php:537
+#: views/b2s/ship.php:55 includes/B2S/Post/Item.php:396
+#: includes/B2S/Post/Item.php:539
 msgid "on blog"
 msgstr "auf dem Blog"
 
@@ -2597,99 +2597,111 @@ msgid "Frequently asked questions"
 msgstr "Oft gestellte Fragen (FAQ)"
 
 #: views/b2s/support.php:114
-msgid "Welcome to the Blog2Social Community"
-msgstr "Willkommen in der Blog2Social Community"
+msgid "Couldn't find your answer?"
+msgstr "Die richtige Antwort nicht gefunden?"
 
-#: views/b2s/support.php:116
-msgid "Find answers or join the conversation"
-msgstr "Finde Antworten oder bringe dich in Gespräche ein"
+#: views/b2s/support.php:115
+#, php-format
+msgid ""
+"To get technical help, please create your account to access the Blog2Social "
+"support community to find more answers or to ask your question. (<a "
+"href=\"%s\" target=\"_blank\">Info</a>)"
+msgstr ""
+"Für technische Hilfestellung, registriere Dich einfach für die Blog2Social "
+"Support Community, um noch mehr Antworten zu finden und Deine Fragen zu "
+"stellen. (<a href=\"%s\" target=\"_blank\">Info</a>)"
 
 #: views/b2s/support.php:118
-msgid "Ask the Community"
-msgstr "Frage die Community"
+msgid "Create your support account to ask questions and get help"
+msgstr ""
+"Erstelle Deinen Support Account, um Fragen zu stellen und Hilfe zu erhalten"
 
-#: views/b2s/support.php:120
-msgid "Forgot Username or Password?"
-msgstr "Benutzername oder Passwort vergessen?"
-
-#: views/b2s/support.php:124 views/b2s/support.php:145
-msgid "Create Account"
-msgstr "Account erstellen"
-
-#: views/b2s/support.php:125
+#: views/b2s/support.php:119
 msgid "Unknown error has occurred. Please try again."
 msgstr "Ein unbekannter Fehler ist aufgetreten. Bitte versuche es erneut."
 
-#: views/b2s/support.php:126
+#: views/b2s/support.php:120
 msgid "Enter at least 8 characters"
 msgstr "Bitte gib mindestens 8 Zeichen ein"
 
-#: views/b2s/support.php:127
+#: views/b2s/support.php:121
 msgid "Invalid email address"
 msgstr "Ungültige E-Mail Adresse"
 
-#: views/b2s/support.php:128
+#: views/b2s/support.php:122
 msgid "Email address is taken."
 msgstr "Diese E-Mail Adresse ist bereits belegt"
 
-#: views/b2s/support.php:128 views/b2s/support.php:129
+#: views/b2s/support.php:122 views/b2s/support.php:123
 msgid "Forgot Password?"
 msgstr "Passwort vergessen?"
 
-#: views/b2s/support.php:129
+#: views/b2s/support.php:123
 msgid "Username is taken."
 msgstr "Dieser Benutzername ist bereits belegt"
 
-#: views/b2s/support.php:132
+#: views/b2s/support.php:126
 msgid "User name"
 msgstr "Benutzername"
 
-#: views/b2s/support.php:136
+#: views/b2s/support.php:130
 msgid "Email address"
 msgstr "E-Mail-Adresse"
 
-#: views/b2s/support.php:140
+#: views/b2s/support.php:134
 msgid "Create password"
 msgstr "Passwort festlegen"
 
-#: views/b2s/support.php:143
+#: views/b2s/support.php:137
 #, php-format
 msgid "I agree to the <a href=\"%s\" target=\"_blank\">community rules</a>"
 msgstr ""
 "Ich habe die <a href=\"%s\" target=\"_blank\">Community-Regeln</a> zur "
 "Kenntnis genommen und willige ein."
 
-#: views/b2s/support.php:153
+#: views/b2s/support.php:139
+msgid "Create Account"
+msgstr "Account erstellen"
+
+#: views/b2s/support.php:147
 msgid "Yay :) You successfully registered for the Blog2Social Community!"
 msgstr ""
 "Hurra :) Deine Registrierung für die Blog2Social Community war erfolgreich!"
 
-#: views/b2s/support.php:155
+#: views/b2s/support.php:149
 msgid "Go to the Blog2Social Community"
 msgstr "Zur Blog2Social Community"
 
-#: views/b2s/support.php:164
-msgid "Sales Support"
-msgstr "Kontaktiere unser Vertriebsteam:"
+#: views/b2s/support.php:154
+msgid "Browse the Blog2Social support community"
+msgstr "Durchstöbere die Blog2Social Support Community"
+
+#: views/b2s/support.php:156
+#, php-format
+msgid ""
+"<b>Already registered?</b> <a href=\"%s\" target=\"_blank\">Login to your "
+"support account</a> to ask questions or join the discussion."
+msgstr ""
+"Schon registriert? Log Dich in Deinen Support Konto ein, um Fragen zu "
+"stellen oder an Diskussionen teilzunehmen"
+
+#: views/b2s/support.php:159
+msgid "Forgot username or password?"
+msgstr "Username oder Passwort vergessen?"
 
 #: views/b2s/support.php:168
-msgid "Call Us"
-msgstr "Ruf uns an"
+msgid "Sales Support"
+msgstr "Kontaktiere unser Vertriebsteam"
 
 #: views/b2s/support.php:170
-msgid "M-F 9AM-5PM (CET)"
-msgstr "M-F 9:00-17:00 (CET)"
-
-#: views/b2s/support.php:178
-msgid "Send an email"
-msgstr "Schreib uns eine E-Mail"
-
-#: views/b2s/support.php:180
-msgid "Find the right license for your business"
+msgid ""
+"Click here to find the right license for your needs or to contact the sales "
+"team for any payment issues."
 msgstr ""
-"Finde die richtige Lizenz für Dein Business\n"
+"Klicke hier, um die richtige Lizenz für Dich zu finden oder unser Sales Team "
+"für Fragen zur Zahlung zu kontaktieren."
 
-#: views/b2s/support.php:194
+#: views/b2s/support.php:184
 msgid ""
 "You need admin rights to use the Troubleshooting-Tool. Please contact your "
 "administrator."
@@ -2697,61 +2709,61 @@ msgstr ""
 "Für die Nutzung des Problemanalyse-Tools werden Adminrechte benötigt. Bitte "
 "wende Dich an Deinen Administrator."
 
-#: views/b2s/support.php:201
+#: views/b2s/support.php:191
 msgid "Needed"
 msgstr "Erforderlich"
 
-#: views/b2s/support.php:204
+#: views/b2s/support.php:194
 msgid "Current"
 msgstr "Aktuell"
 
-#: views/b2s/support.php:207
+#: views/b2s/support.php:197
 msgid "reload"
 msgstr "neu laden"
 
-#: views/b2s/support.php:208
+#: views/b2s/support.php:198
 msgid "Export as txt-file"
 msgstr "Als txt-Datei exportieren"
 
-#: views/b2s/support.php:221
+#: views/b2s/support.php:211
 msgid "Enter a URL to see how your link preview will look on social media."
 msgstr ""
 "Gib eine URL ein, um zu sehen, wie die Link-Vorschau auf Social Media "
 "aussehen wird"
 
-#: views/b2s/support.php:226
+#: views/b2s/support.php:216
 msgid "Facebook Open Graph Meta Tags"
 msgstr "Facebook Open Graph Meta Tags"
 
-#: views/b2s/support.php:227
+#: views/b2s/support.php:217
 msgid "Learn how to edit and adjust Open Graph tags."
 msgstr "So kannst Du Deine Open Graph Tags bearbeiten und anpassen."
 
-#: views/b2s/support.php:231 views/b2s/support.php:242
+#: views/b2s/support.php:221 views/b2s/support.php:232
 msgid "For example your Wordpress Home Page"
 msgstr "zum Beispiel Deine Blogseite"
 
-#: views/b2s/support.php:233
+#: views/b2s/support.php:223
 msgid "Debug & Preview"
 msgstr "Link prüfen"
 
-#: views/b2s/support.php:239
+#: views/b2s/support.php:229
 msgid "LinkedIn Post Inspector"
 msgstr "LinkedIn Post Inspector"
 
-#: views/b2s/support.php:244
+#: views/b2s/support.php:234
 msgid "Inspect Post"
 msgstr "Link prüfen"
 
-#: views/b2s/support.php:250
+#: views/b2s/support.php:240
 msgid "Twitter Card Validator"
 msgstr "Twitter Card Validator"
 
-#: views/b2s/support.php:251
+#: views/b2s/support.php:241
 msgid "Learn how to edit and adjust Twitter Card tags."
 msgstr "So kannst Du Deine Twitter Card Tags bearbeiten und anpassen."
 
-#: views/b2s/support.php:255
+#: views/b2s/support.php:245
 msgid "Validate directly on Twitter"
 msgstr "Direkt bei Twitter prüfen"
 
@@ -2984,7 +2996,7 @@ msgstr "Minuten"
 msgid "Save"
 msgstr " Speichern"
 
-#: includes/B2S/AutoPost/Item.php:190 includes/B2S/Network/Item.php:171
+#: includes/B2S/AutoPost/Item.php:190 includes/B2S/Network/Item.php:173
 msgid "Connections"
 msgstr "Verbindungen"
 
@@ -3024,7 +3036,7 @@ msgid "at scheduled times"
 msgstr "zu geplanten Zeiten"
 
 #: includes/B2S/Curation/View.php:69 includes/B2S/Curation/View.php:70
-#: includes/B2S/RePost/Item.php:193 includes/B2S/Ship/Item.php:1119
+#: includes/B2S/RePost/Item.php:193 includes/B2S/Ship/Item.php:1130
 #: views/b2s/partials/post-edit-modal.php:62
 #: views/b2s/partials/post-edit-modal.php:65
 msgid "Date"
@@ -3034,122 +3046,122 @@ msgstr "Startdatum"
 msgid "Customize & Schedule"
 msgstr "Anpassen & Planen"
 
-#: includes/B2S/Network/Item.php:61
+#: includes/B2S/Network/Item.php:63
 msgid "Default"
 msgstr "Standard"
 
-#: includes/B2S/Network/Item.php:61
+#: includes/B2S/Network/Item.php:63
 msgid "Show all"
 msgstr "alle anzeigen"
 
-#: includes/B2S/Network/Item.php:62 includes/B2S/Network/Item.php:178
+#: includes/B2S/Network/Item.php:64 includes/B2S/Network/Item.php:180
 msgid "My profile"
 msgstr "Mein Profil"
 
-#: includes/B2S/Network/Item.php:64
+#: includes/B2S/Network/Item.php:66
 msgid "Your profiles:"
 msgstr "weitere Profile:"
 
-#: includes/B2S/Network/Item.php:139
+#: includes/B2S/Network/Item.php:141
 msgid "Best times"
 msgstr "Beste Zeiten"
 
-#: includes/B2S/Network/Item.php:147 includes/B2S/Network/Item.php:218
-#: includes/B2S/Ship/Item.php:316 includes/B2S/Ship/Navbar.php:86
+#: includes/B2S/Network/Item.php:149 includes/B2S/Network/Item.php:220
+#: includes/B2S/Ship/Item.php:325 includes/B2S/Ship/Navbar.php:86
 #: includes/B2S/Ship/Portale.php:38
 msgid "Blog"
 msgstr "Blog"
 
-#: includes/B2S/Network/Item.php:151 includes/B2S/Ship/Portale.php:42
+#: includes/B2S/Network/Item.php:153 includes/B2S/Ship/Portale.php:42
 msgid "You want to connect a network profile?"
 msgstr "Du möchtest Dich mit einem Netzwerkprofil verbinden?"
 
-#: includes/B2S/Network/Item.php:155 includes/B2S/Ship/Portale.php:35
+#: includes/B2S/Network/Item.php:157 includes/B2S/Ship/Portale.php:35
 msgid "You want to connect a network page?"
 msgstr "Du möchtest eine Netzwerk-Seite verbinden?"
 
-#: includes/B2S/Network/Item.php:158 includes/B2S/Network/Item.php:351
+#: includes/B2S/Network/Item.php:160 includes/B2S/Network/Item.php:353
 #: includes/B2S/Ship/Portale.php:31
 msgid "Publication"
 msgstr "Publication"
 
-#: includes/B2S/Network/Item.php:159 includes/B2S/Ship/Portale.php:32
+#: includes/B2S/Network/Item.php:161 includes/B2S/Ship/Portale.php:32
 msgid "You want to connect a social media group?"
 msgstr "Du möchtest eine Social-Media-Gruppe verbinden?"
 
-#: includes/B2S/Network/Item.php:172 views/b2s/html/footer.php:192
+#: includes/B2S/Network/Item.php:174 views/b2s/html/footer.php:192
 msgid "Best Time Manager"
 msgstr "Best Time Manager"
 
-#: includes/B2S/Network/Item.php:209 includes/B2S/Network/Item.php:275
-#: includes/B2S/Network/Item.php:342
+#: includes/B2S/Network/Item.php:211 includes/B2S/Network/Item.php:277
+#: includes/B2S/Network/Item.php:344
 msgid "To reactivate this connection,"
 msgstr "Um die Verbindung wieder zu aktivieren,"
 
-#: includes/B2S/Network/Item.php:209 includes/B2S/Network/Item.php:275
-#: includes/B2S/Network/Item.php:342 includes/B2S/Ship/Image.php:30
+#: includes/B2S/Network/Item.php:211 includes/B2S/Network/Item.php:277
+#: includes/B2S/Network/Item.php:344 includes/B2S/Ship/Image.php:30
 msgid "please upgrade"
 msgstr "Bitte upgraden"
 
-#: includes/B2S/Network/Item.php:212 includes/B2S/Network/Item.php:278
-#: includes/B2S/Network/Item.php:345
+#: includes/B2S/Network/Item.php:214 includes/B2S/Network/Item.php:280
+#: includes/B2S/Network/Item.php:347
 msgid "Authorization is interrupted since"
 msgstr "Autorisierung ist unterbrochen seit"
 
-#: includes/B2S/Network/Item.php:216 includes/B2S/Network/Item.php:282
-#: includes/B2S/Network/Item.php:349
+#: includes/B2S/Network/Item.php:218 includes/B2S/Network/Item.php:284
+#: includes/B2S/Network/Item.php:351
 msgid "Assigned by"
 msgstr "Zugewiesen von"
 
-#: includes/B2S/Network/Item.php:254 includes/B2S/Network/Item.php:320
-#: includes/B2S/Network/Item.php:382 includes/B2S/Ship/Item.php:1067
+#: includes/B2S/Network/Item.php:256 includes/B2S/Network/Item.php:322
+#: includes/B2S/Network/Item.php:384 includes/B2S/Ship/Item.php:1078
 msgid "Days"
 msgstr "Tage"
 
-#: includes/B2S/Network/Item.php:284 includes/B2S/Ship/Item.php:316
+#: includes/B2S/Network/Item.php:286 includes/B2S/Ship/Item.php:325
 msgid "Employer Branding"
 msgstr "Employer Branding"
 
-#: includes/B2S/Network/Item.php:463
+#: includes/B2S/Network/Item.php:465
 msgid "Connection currently assigned to"
 msgstr "Diese Verbindung ist aktuell zugewiesen an"
 
-#: includes/B2S/Network/Item.php:508 views/prg/html/form.php:84
+#: includes/B2S/Network/Item.php:510 views/prg/html/form.php:84
 #: views/prg/html/form.php:86 views/prg/html/form.php:161
 #: views/prg/html/form.php:163
 msgid "Name"
 msgstr "Name"
 
-#: includes/B2S/Network/Item.php:509
+#: includes/B2S/Network/Item.php:511
 msgid "Value"
 msgstr "Zugeordneter Wert"
 
-#: includes/B2S/Network/Item.php:533
+#: includes/B2S/Network/Item.php:535
 msgid "+ add Parameter"
 msgstr "+ Parameter hinzufügen"
 
-#: includes/B2S/Network/Item.php:534
+#: includes/B2S/Network/Item.php:536
 #, php-format
 msgid "Apply for all %s connections"
 msgstr "Für alle %s Verbindungen übernehmen"
 
-#: includes/B2S/Network/Item.php:535
+#: includes/B2S/Network/Item.php:537
 msgid "Apply for all connections"
 msgstr "Für alle Verbindungen übernehmen"
 
-#: includes/B2S/Network/Item.php:556
+#: includes/B2S/Network/Item.php:558
 msgid "Successfully saved"
 msgstr "Erfolgreich gespeichert"
 
-#: includes/B2S/Network/Item.php:557
+#: includes/B2S/Network/Item.php:559
 msgid "Failed to save"
 msgstr "Speichern fehlgeschlagen"
 
-#: includes/B2S/Network/Item.php:558
+#: includes/B2S/Network/Item.php:560
 msgid "Failed to load the default template"
 msgstr "Fehler beim Laden der Standardeinstellungen"
 
-#: includes/B2S/Network/Item.php:565
+#: includes/B2S/Network/Item.php:598
 msgid ""
 "Upgrade to Blog2Social Smart or higher to customize your individual post "
 "templates that will automatically pre-format the structure of your social "
@@ -3169,36 +3181,36 @@ msgstr ""
 "auch statische Inhalte (z.B. individuelle Hashtags oder Slogans) zu Deinen "
 "Beitragsvorlagen hinzu."
 
-#: includes/B2S/Network/Item.php:566
+#: includes/B2S/Network/Item.php:599
 msgid "Upgrade to Blog2Social Smart"
 msgstr "Upgrade auf Blog2Social Smart"
 
-#: includes/B2S/Network/Item.php:587
+#: includes/B2S/Network/Item.php:620
 msgid "Activate Instant Caching"
 msgstr "Instant Caching aktivieren"
 
-#: includes/B2S/Network/Item.php:633
+#: includes/B2S/Network/Item.php:666
 msgid "Format"
 msgstr "Format"
 
-#: includes/B2S/Network/Item.php:634 includes/B2S/Network/Item.php:655
+#: includes/B2S/Network/Item.php:667 includes/B2S/Network/Item.php:688
 msgid "Load default settings"
 msgstr "Lade Standardeinstellungen"
 
-#: includes/B2S/Network/Item.php:640 includes/B2S/Network/Item.php:643
-#: includes/B2S/Ship/Item.php:813 includes/B2S/Ship/Item.php:815
+#: includes/B2S/Network/Item.php:673 includes/B2S/Network/Item.php:676
+#: includes/B2S/Ship/Item.php:828 includes/B2S/Ship/Item.php:830
 msgid "Link"
 msgstr "Link"
 
-#: includes/B2S/Network/Item.php:641 includes/B2S/Network/Item.php:644
+#: includes/B2S/Network/Item.php:674 includes/B2S/Network/Item.php:677
 msgid "Image"
 msgstr "Bild"
 
-#: includes/B2S/Network/Item.php:653 includes/B2S/Settings/Item.php:66
+#: includes/B2S/Network/Item.php:686 includes/B2S/Settings/Item.php:66
 msgid "Content"
 msgstr "Inhalt"
 
-#: includes/B2S/Network/Item.php:662 includes/B2S/Ship/Item.php:357
+#: includes/B2S/Network/Item.php:695 includes/B2S/Ship/Item.php:366
 msgid ""
 "Instagram supports up to 30 hashtags. Please reduce the number of hashtags "
 "in your post."
@@ -3206,34 +3218,43 @@ msgstr ""
 "Instagram unterstützt bis zu 30 Hashtags. Bitte reduziere die Anzahl der "
 "Hashtags in Deinem Beitrag."
 
-#: includes/B2S/Network/Item.php:674
+#: includes/B2S/Network/Item.php:707
 msgid "clear"
 msgstr "löschen"
 
-#: includes/B2S/Network/Item.php:683
+#: includes/B2S/Network/Item.php:717
 msgid "The link will be added automatically at the end of the post."
 msgstr "Der Link wird automatisch am Ende des Posts eingefügt."
 
-#: includes/B2S/Network/Item.php:685 includes/B2S/Network/Item.php:711
+#: includes/B2S/Network/Item.php:722 includes/B2S/Network/Item.php:755
 msgid "Network limit"
 msgstr "Netzwerkbegrenzung"
 
-#: includes/B2S/Network/Item.php:685 includes/B2S/Network/Item.php:711
-#: includes/B2S/Network/Item.php:711 includes/B2S/Ship/Item.php:201
-#: includes/B2S/Ship/Item.php:205 includes/B2S/Ship/Item.php:247
-#: includes/B2S/Ship/Item.php:251 includes/B2S/Ship/Item.php:284
-#: includes/B2S/Ship/Item.php:288 includes/B2S/Ship/Item.php:1146
-#: includes/B2S/Ship/Item.php:1148
+#: includes/B2S/Network/Item.php:722 includes/B2S/Network/Item.php:755
+#: includes/B2S/Network/Item.php:755 includes/B2S/Ship/Item.php:210
+#: includes/B2S/Ship/Item.php:214 includes/B2S/Ship/Item.php:256
+#: includes/B2S/Ship/Item.php:260 includes/B2S/Ship/Item.php:293
+#: includes/B2S/Ship/Item.php:297 includes/B2S/Ship/Item.php:1157
+#: includes/B2S/Ship/Item.php:1159
 msgid "characters"
 msgstr "Zeichen"
 
-#: includes/B2S/Network/Item.php:711
+#: includes/B2S/Network/Item.php:729
+msgid "Add Link to the end of the post"
+msgstr "Link automatisch am Ende des Posts einfügen"
+
+#: includes/B2S/Network/Item.php:755
 msgid "recommended length"
 msgstr "Empfohlene Länge"
 
-#: includes/B2S/Network/Item.php:731 includes/B2S/Network/Item.php:783
-#: includes/B2S/Network/Item.php:837 includes/B2S/Network/Item.php:889
-#: includes/B2S/Network/Item.php:923
+#: includes/B2S/Network/Item.php:775 includes/B2S/Network/Item.php:827
+#: includes/B2S/Network/Item.php:896 includes/B2S/Network/Item.php:948
+#: includes/B2S/Network/Item.php:982 includes/B2S/Network/Item.php:1033
+#: includes/B2S/Network/Item.php:1063 includes/B2S/Network/Item.php:1117
+#: includes/B2S/Network/Item.php:1136 includes/B2S/Network/Item.php:1170
+#: includes/B2S/Network/Item.php:1186 includes/B2S/Network/Item.php:1202
+#: includes/B2S/Network/Item.php:1218 includes/B2S/Network/Item.php:1234
+#: includes/B2S/Network/Item.php:1253
 msgid "Preview"
 msgstr "Vorschau"
 
@@ -3261,7 +3282,7 @@ msgstr "geplant"
 msgid "autopost"
 msgstr "Auto-Post"
 
-#: includes/B2S/Post/Filter.php:70 includes/B2S/Post/Item.php:732
+#: includes/B2S/Post/Filter.php:70 includes/B2S/Post/Item.php:734
 msgid "re-share"
 msgstr "erneut teilen"
 
@@ -3281,191 +3302,191 @@ msgstr "älteste zuerst"
 msgid "all categories & tags"
 msgstr "alle Kategorien & Schlagwörter"
 
-#: includes/B2S/Post/Filter.php:129 includes/PRG/Post/Filter.php:49
+#: includes/B2S/Post/Filter.php:147 includes/PRG/Post/Filter.php:49
 msgid "all post types"
 msgstr "alle Typen"
 
-#: includes/B2S/Post/Filter.php:156
+#: includes/B2S/Post/Filter.php:174
 msgid "shared by user"
 msgstr "geteilt von Nutzer"
 
-#: includes/B2S/Post/Filter.php:173 includes/PRG/Post/Filter.php:70
+#: includes/B2S/Post/Filter.php:191 includes/PRG/Post/Filter.php:70
 msgid "Search Title"
 msgstr "Suche nach Titel"
 
-#: includes/B2S/Post/Filter.php:201 includes/PRG/Post/Filter.php:81
+#: includes/B2S/Post/Filter.php:219 includes/PRG/Post/Filter.php:81
 msgid "sort"
 msgstr "sortieren"
 
-#: includes/B2S/Post/Filter.php:202 includes/PRG/Post/Filter.php:82
+#: includes/B2S/Post/Filter.php:220 includes/PRG/Post/Filter.php:82
 msgid "reset"
 msgstr "zurücksetzen"
 
-#: includes/B2S/Post/Filter.php:207
+#: includes/B2S/Post/Filter.php:225
 msgid "selected date"
 msgstr "ausgewähltes Datum"
 
-#: includes/B2S/Post/Filter.php:207
+#: includes/B2S/Post/Filter.php:225
 msgid "scheduled post(s)"
 msgstr "geplante Beiträge"
 
-#: includes/B2S/Post/Item.php:342
+#: includes/B2S/Post/Item.php:344
 msgid "You have not saved any drafts."
 msgstr "Du hast keine Entwürfe gespeichert."
 
-#: includes/B2S/Post/Item.php:346
+#: includes/B2S/Post/Item.php:348
 msgid "You have no posts in your queue."
 msgstr "Du hast noch keine Beiträge in Deiner Warteschlange."
 
-#: includes/B2S/Post/Item.php:348
+#: includes/B2S/Post/Item.php:350
 msgid "You have not published or scheduled any posts."
 msgstr "Du hast keine Beiträge veröffentlicht oder geplant."
 
-#: includes/B2S/Post/Item.php:371
+#: includes/B2S/Post/Item.php:373
 msgid "curated post"
 msgstr "kuratierter Beitrag"
 
-#: includes/B2S/Post/Item.php:376 includes/B2S/Post/Item.php:474
-#: includes/B2S/Post/Item.php:522
+#: includes/B2S/Post/Item.php:378 includes/B2S/Post/Item.php:476
+#: includes/B2S/Post/Item.php:524
 msgid "last shared on social media"
 msgstr "zuletzt auf Social Media geteilt"
 
-#: includes/B2S/Post/Item.php:388 includes/B2S/Post/Item.php:485
-#: includes/B2S/Post/Item.php:487 includes/B2S/Post/Item.php:508
-#: includes/B2S/Post/Item.php:531
+#: includes/B2S/Post/Item.php:390 includes/B2S/Post/Item.php:487
+#: includes/B2S/Post/Item.php:489 includes/B2S/Post/Item.php:510
+#: includes/B2S/Post/Item.php:533
 msgid "Share on Social Media"
 msgstr "auf Social Media teilen"
 
-#: includes/B2S/Post/Item.php:392 includes/B2S/Post/Item.php:535
+#: includes/B2S/Post/Item.php:394 includes/B2S/Post/Item.php:537
 msgid "load Draft"
 msgstr "Entwurf aufrufen"
 
-#: includes/B2S/Post/Item.php:394 includes/B2S/Post/Item.php:493
-#: includes/B2S/Post/Item.php:513 includes/B2S/Post/Item.php:537
+#: includes/B2S/Post/Item.php:396 includes/B2S/Post/Item.php:495
+#: includes/B2S/Post/Item.php:515 includes/B2S/Post/Item.php:539
 #: includes/PRG/Post/Item.php:121
 msgid "Author"
 msgstr "Autor"
 
-#: includes/B2S/Post/Item.php:412 includes/B2S/Post/Item.php:436
-#: includes/B2S/Post/Item.php:458 includes/B2S/Post/Item.php:555
+#: includes/B2S/Post/Item.php:414 includes/B2S/Post/Item.php:438
+#: includes/B2S/Post/Item.php:460 includes/B2S/Post/Item.php:557
 msgid "Details"
 msgstr "Details"
 
-#: includes/B2S/Post/Item.php:414
+#: includes/B2S/Post/Item.php:416
 msgid "shared social media posts"
 msgstr "geteilte Beiträge"
 
-#: includes/B2S/Post/Item.php:414
+#: includes/B2S/Post/Item.php:416
 #, php-format
 msgid "latest share by %s"
 msgstr "zuletzt von %s geteilt"
 
-#: includes/B2S/Post/Item.php:438 includes/B2S/Post/Item.php:558
+#: includes/B2S/Post/Item.php:440 includes/B2S/Post/Item.php:560
 #: views/b2s/widgets/activity.php:10
 msgid "scheduled social media posts"
 msgstr "geplante Beiträge"
 
-#: includes/B2S/Post/Item.php:438 includes/B2S/Post/Item.php:558
+#: includes/B2S/Post/Item.php:440 includes/B2S/Post/Item.php:560
 #, php-format
 msgid "next share by %s"
 msgstr "wird als nächstes von %s geteilt"
 
-#: includes/B2S/Post/Item.php:460
+#: includes/B2S/Post/Item.php:462
 msgid "social media posts ready to be shared"
 msgstr "Social Media Posts sind bereit, geteilt zu werden"
 
-#: includes/B2S/Post/Item.php:471
+#: includes/B2S/Post/Item.php:473
 msgid "via Browser-Extension"
 msgstr "via Browser-Extension"
 
-#: includes/B2S/Post/Item.php:493
+#: includes/B2S/Post/Item.php:495
 msgid "saved"
 msgstr "gespeichert"
 
-#: includes/B2S/Post/Item.php:513
+#: includes/B2S/Post/Item.php:515
 msgid "last saved"
 msgstr "zuletzt gespeichert:"
 
-#: includes/B2S/Post/Item.php:685 includes/B2S/Post/Item.php:826
+#: includes/B2S/Post/Item.php:687 includes/B2S/Post/Item.php:828
 #: includes/B2S/Ship/Save.php:427
 msgid "Retweet"
 msgstr "Retweet"
 
-#: includes/B2S/Post/Item.php:685 includes/B2S/Post/Item.php:826
+#: includes/B2S/Post/Item.php:687 includes/B2S/Post/Item.php:828
 msgid "Re-Share"
 msgstr "Wiederholt geteilt"
 
-#: includes/B2S/Post/Item.php:691 includes/B2S/Post/Item.php:761
-#: includes/B2S/Post/Item.php:832 includes/B2S/RePost/Item.php:127
+#: includes/B2S/Post/Item.php:693 includes/B2S/Post/Item.php:763
+#: includes/B2S/Post/Item.php:834 includes/B2S/RePost/Item.php:127
 msgid "select all"
 msgstr "alle auswählen"
 
-#: includes/B2S/Post/Item.php:694
+#: includes/B2S/Post/Item.php:696
 msgid "show"
 msgstr "ansehen"
 
-#: includes/B2S/Post/Item.php:701 includes/B2S/Ship/Save.php:438
+#: includes/B2S/Post/Item.php:703 includes/B2S/Ship/Save.php:438
 msgid "Please see"
 msgstr "siehe"
 
-#: includes/B2S/Post/Item.php:701 includes/B2S/Ship/Save.php:438
+#: includes/B2S/Post/Item.php:703 includes/B2S/Ship/Save.php:438
 msgid "FAQ"
 msgstr "FAQ"
 
-#: includes/B2S/Post/Item.php:707
+#: includes/B2S/Post/Item.php:709
 #, php-format
 msgid "sharing in progress by %s"
 msgstr "wird gerade von %s geteilt"
 
-#: includes/B2S/Post/Item.php:707
+#: includes/B2S/Post/Item.php:709
 #, php-format
 msgid "shared by %s"
 msgstr "von %s geteilt"
 
-#: includes/B2S/Post/Item.php:728 includes/B2S/Post/Item.php:741
+#: includes/B2S/Post/Item.php:730 includes/B2S/Post/Item.php:743
 msgid "You want to delete a publish post entry?"
 msgstr "Du möchtest einen veröffentlichten Beitrag löschen?"
 
-#: includes/B2S/Post/Item.php:729 includes/B2S/Post/Item.php:742
+#: includes/B2S/Post/Item.php:731 includes/B2S/Post/Item.php:744
 msgid "delete from reporting"
 msgstr "aus Reporting löschen"
 
-#: includes/B2S/Post/Item.php:764
+#: includes/B2S/Post/Item.php:766
 #, php-format
 msgid "is waiting to shared by %s"
 msgstr "wartet darauf von %s geteilt zu werden"
 
-#: includes/B2S/Post/Item.php:794 includes/B2S/Ship/Save.php:408
+#: includes/B2S/Post/Item.php:796 includes/B2S/Ship/Save.php:408
 msgid "share"
 msgstr "teilen"
 
-#: includes/B2S/Post/Item.php:802
+#: includes/B2S/Post/Item.php:804
 msgid "You want to delete your Social Media post?"
 msgstr "Du möchtest Deinen Social Media Post löschen?"
 
-#: includes/B2S/Post/Item.php:845
+#: includes/B2S/Post/Item.php:847
 #, php-format
 msgid "last modified by %s"
 msgstr "zuletzt von %s bearbeitet"
 
-#: includes/B2S/Post/Item.php:847
+#: includes/B2S/Post/Item.php:849
 msgid "is processed by the network"
 msgstr "wird vom Netzwerk verarbeitet"
 
-#: includes/B2S/Post/Item.php:852
+#: includes/B2S/Post/Item.php:854
 #, php-format
 msgid "scheduled by %s"
 msgstr "von %s vorgeplant "
 
-#: includes/B2S/Post/Item.php:857
+#: includes/B2S/Post/Item.php:859
 msgid "You want to edit your scheduled post?"
 msgstr "Sie möchten Ihre vorgeplanten Beiträge bearbeiten?"
 
-#: includes/B2S/Post/Item.php:858
+#: includes/B2S/Post/Item.php:860
 msgid "edit"
 msgstr "edit"
 
-#: includes/B2S/Post/Item.php:870
+#: includes/B2S/Post/Item.php:872
 msgid "delete scheduling"
 msgstr "Planung löschen"
 
@@ -3518,31 +3539,31 @@ msgstr "Tage um"
 msgid "on"
 msgstr " "
 
-#: includes/B2S/RePost/Item.php:69 includes/B2S/Ship/Item.php:1125
+#: includes/B2S/RePost/Item.php:69 includes/B2S/Ship/Item.php:1136
 msgid "Mon"
 msgstr "Mo"
 
-#: includes/B2S/RePost/Item.php:70 includes/B2S/Ship/Item.php:1126
+#: includes/B2S/RePost/Item.php:70 includes/B2S/Ship/Item.php:1137
 msgid "Tue"
 msgstr "Di"
 
-#: includes/B2S/RePost/Item.php:71 includes/B2S/Ship/Item.php:1127
+#: includes/B2S/RePost/Item.php:71 includes/B2S/Ship/Item.php:1138
 msgid "Wed"
 msgstr "Mi"
 
-#: includes/B2S/RePost/Item.php:72 includes/B2S/Ship/Item.php:1128
+#: includes/B2S/RePost/Item.php:72 includes/B2S/Ship/Item.php:1139
 msgid "Thu"
 msgstr "Do"
 
-#: includes/B2S/RePost/Item.php:73 includes/B2S/Ship/Item.php:1129
+#: includes/B2S/RePost/Item.php:73 includes/B2S/Ship/Item.php:1140
 msgid "Fri"
 msgstr "Fr"
 
-#: includes/B2S/RePost/Item.php:74 includes/B2S/Ship/Item.php:1130
+#: includes/B2S/RePost/Item.php:74 includes/B2S/Ship/Item.php:1141
 msgid "Sat"
 msgstr "Sa"
 
-#: includes/B2S/RePost/Item.php:75 includes/B2S/Ship/Item.php:1131
+#: includes/B2S/RePost/Item.php:75 includes/B2S/Ship/Item.php:1142
 msgid "Sun"
 msgstr "So"
 
@@ -3623,7 +3644,7 @@ msgid "Authors"
 msgstr "Autoren"
 
 #: includes/B2S/Settings/Item.php:52 includes/B2S/Settings/Item.php:78
-#: includes/B2S/Ship/Item.php:969
+#: includes/B2S/Ship/Item.php:980
 msgid "Account"
 msgstr "Konto"
 
@@ -3663,7 +3684,7 @@ msgstr "Shortcodes"
 msgid "allow shortcodes in my post"
 msgstr "berücksichtige Shortcodes in meinen Beiträgen"
 
-#: includes/B2S/Settings/Item.php:101 includes/B2S/Ship/Item.php:912
+#: includes/B2S/Settings/Item.php:101 includes/B2S/Ship/Item.php:925
 msgid "Hashtags"
 msgstr "Hashtags"
 
@@ -3938,56 +3959,56 @@ msgstr "Bild für diesen Post übernehmen"
 msgid "Apply image for all og-meta networks"
 msgstr "Bild für alle og-meta-Netzwerke anwenden"
 
-#: includes/B2S/Ship/Item.php:153
+#: includes/B2S/Ship/Item.php:162
 msgid "Network does not support image for profiles"
 msgstr "Netzwerk unterstützt keine Bilder für Profile"
 
-#: includes/B2S/Ship/Item.php:154 includes/B2S/Ship/Item.php:217
+#: includes/B2S/Ship/Item.php:163 includes/B2S/Ship/Item.php:226
 msgid "Network defines image by link"
 msgstr "Netzwerk wählt selber das Bild aus"
 
-#: includes/B2S/Ship/Item.php:156
+#: includes/B2S/Ship/Item.php:165
 msgid "Supported HTML tags"
 msgstr "Erlaubte HTML-Elemente"
 
-#: includes/B2S/Ship/Item.php:157 includes/B2S/Ship/Item.php:216
+#: includes/B2S/Ship/Item.php:166 includes/B2S/Ship/Item.php:225
 msgid "Network does not support emojis"
 msgstr "Netzwerk unterstützt keine Emojis"
 
-#: includes/B2S/Ship/Item.php:158 includes/B2S/Ship/Item.php:218
+#: includes/B2S/Ship/Item.php:167 includes/B2S/Ship/Item.php:227
 msgid "Network does not support GIFs"
 msgstr "Das Netzwerk unterstützt keine GIFs"
 
-#: includes/B2S/Ship/Item.php:200
+#: includes/B2S/Ship/Item.php:209
 msgid "Text only"
 msgstr "nur Text"
 
-#: includes/B2S/Ship/Item.php:215
+#: includes/B2S/Ship/Item.php:224
 msgid "Network does not support image for pages"
 msgstr "Netzwerk unterstützt keine Bilder für Seiten"
 
-#: includes/B2S/Ship/Item.php:308
+#: includes/B2S/Ship/Item.php:317
 msgid "Connection expires on 31 March 2019"
 msgstr "Die Verbindung endet am 31. März 2019."
 
-#: includes/B2S/Ship/Item.php:312
+#: includes/B2S/Ship/Item.php:321
 msgid "Connection expires on 2 April 2019"
 msgstr "Die Verbindung endet am 2. April 2019."
 
-#: includes/B2S/Ship/Item.php:325
+#: includes/B2S/Ship/Item.php:334
 msgid "post format"
 msgstr "Postformat"
 
-#: includes/B2S/Ship/Item.php:340 includes/B2S/Ship/Item.php:1154
+#: includes/B2S/Ship/Item.php:349 includes/B2S/Ship/Item.php:1165
 msgid "Insert full-text"
 msgstr "ganzen Text einfügen"
 
-#: includes/B2S/Ship/Item.php:342 includes/B2S/Ship/Item.php:1156
+#: includes/B2S/Ship/Item.php:351 includes/B2S/Ship/Item.php:1167
 msgid "Delete text"
 msgstr "Text löschen"
 
-#: includes/B2S/Ship/Item.php:349 includes/B2S/Ship/Item.php:651
-#: includes/B2S/Ship/Item.php:1020
+#: includes/B2S/Ship/Item.php:358 includes/B2S/Ship/Item.php:660
+#: includes/B2S/Ship/Item.php:1031
 msgid ""
 "Please keep in mind that according to Twitter’s new TOS, users are no longer "
 "allowed to post identical or substantially similar content to multiple "
@@ -3998,8 +4019,8 @@ msgstr ""
 "Accounts oder mehrere identische Updates auf einem Twitter Account oder auch "
 "mehreren Accounts zu posten."
 
-#: includes/B2S/Ship/Item.php:349 includes/B2S/Ship/Item.php:651
-#: includes/B2S/Ship/Item.php:1020
+#: includes/B2S/Ship/Item.php:358 includes/B2S/Ship/Item.php:660
+#: includes/B2S/Ship/Item.php:1031
 msgid ""
 "Violating these rules can result in Twitter suspending your account. Always "
 "vary your Tweets with different comments, hashtags or handles to prevent "
@@ -4009,12 +4030,12 @@ msgstr ""
 "sperrt. Variieren Sie Ihre Tweets mit unterschiedlichen Kommentaren, "
 "Hashtags und Handles um doppelte Beiträge zu vermeiden."
 
-#: includes/B2S/Ship/Item.php:349 includes/B2S/Ship/Item.php:651
-#: includes/B2S/Ship/Item.php:1020
+#: includes/B2S/Ship/Item.php:358 includes/B2S/Ship/Item.php:660
+#: includes/B2S/Ship/Item.php:1031
 msgid "Learn more about this"
 msgstr "Erfahre mehr darüber"
 
-#: includes/B2S/Ship/Item.php:353
+#: includes/B2S/Ship/Item.php:362
 msgid ""
 "Please note: XING allows identical posts to be published only once within a "
 "group and no more than three times across different groups."
@@ -4023,11 +4044,11 @@ msgstr ""
 "einmal innerhalb einer Gruppe und nicht mehr als dreimal in verschiedenen "
 "Gruppen."
 
-#: includes/B2S/Ship/Item.php:353
+#: includes/B2S/Ship/Item.php:362
 msgid "Read more"
 msgstr "Weiterlesen"
 
-#: includes/B2S/Ship/Item.php:358
+#: includes/B2S/Ship/Item.php:367
 msgid ""
 "Please keep in mind that users are not allowed to post identical or "
 "substantially similar content to multiple accounts or multiple duplicate "
@@ -4037,7 +4058,7 @@ msgstr ""
 "im Wesentlichen ähnliche Inhalte in mehreren Konten oder mehrere doppelte "
 "Updates in einem Konto zu veröffentlichen."
 
-#: includes/B2S/Ship/Item.php:358
+#: includes/B2S/Ship/Item.php:367
 msgid ""
 "Violating these rules can result in suspending your account. Always vary "
 "your content with different images, comments, hashtags or handles to prevent "
@@ -4047,51 +4068,51 @@ msgstr ""
 "Variieren Sie Ihre Inhalte immer mit unterschiedlichen Bildern, Kommentaren, "
 "Hashtags oder Handles, um doppelte Beiträge zu vermeiden."
 
-#: includes/B2S/Ship/Item.php:378
+#: includes/B2S/Ship/Item.php:387
 msgid "hide calendar"
 msgstr "Planungskalender verbergen"
 
-#: includes/B2S/Ship/Item.php:435 includes/B2S/Ship/Item.php:464
-#: includes/B2S/Ship/Item.php:494 includes/B2S/Ship/Item.php:523
-#: includes/B2S/Ship/Item.php:552 includes/B2S/Ship/Item.php:580
-#: includes/B2S/Ship/Item.php:608 includes/B2S/Ship/Item.php:639
-#: includes/B2S/Ship/Item.php:662 includes/B2S/Ship/Item.php:683
-#: includes/B2S/Ship/Item.php:704 includes/B2S/Ship/Item.php:725
-#: includes/B2S/Ship/Item.php:746 includes/B2S/Ship/Item.php:767
-#: includes/B2S/Ship/Item.php:777
+#: includes/B2S/Ship/Item.php:444 includes/B2S/Ship/Item.php:473
+#: includes/B2S/Ship/Item.php:503 includes/B2S/Ship/Item.php:532
+#: includes/B2S/Ship/Item.php:561 includes/B2S/Ship/Item.php:589
+#: includes/B2S/Ship/Item.php:617 includes/B2S/Ship/Item.php:648
+#: includes/B2S/Ship/Item.php:671 includes/B2S/Ship/Item.php:692
+#: includes/B2S/Ship/Item.php:713 includes/B2S/Ship/Item.php:734
+#: includes/B2S/Ship/Item.php:755 includes/B2S/Ship/Item.php:776
+#: includes/B2S/Ship/Item.php:786
 msgid "Write something about your post..."
 msgstr "Schreibe etwas..."
 
-#: includes/B2S/Ship/Item.php:450 includes/B2S/Ship/Item.php:509
-#: includes/B2S/Ship/Item.php:539 includes/B2S/Ship/Item.php:567
-#: includes/B2S/Ship/Item.php:595
+#: includes/B2S/Ship/Item.php:459 includes/B2S/Ship/Item.php:518
+#: includes/B2S/Ship/Item.php:548 includes/B2S/Ship/Item.php:576
+#: includes/B2S/Ship/Item.php:604
 msgid ""
 "Info: Change Open Graph Meta tags image, title and description for this "
 "network"
 msgstr "Info: Ändere die Open Graph Parameter für diese Netzwerk"
 
-#: includes/B2S/Ship/Item.php:453 includes/B2S/Ship/Item.php:483
-#: includes/B2S/Ship/Item.php:512 includes/B2S/Ship/Item.php:542
-#: includes/B2S/Ship/Item.php:570 includes/B2S/Ship/Item.php:598
+#: includes/B2S/Ship/Item.php:462 includes/B2S/Ship/Item.php:492
+#: includes/B2S/Ship/Item.php:521 includes/B2S/Ship/Item.php:551
+#: includes/B2S/Ship/Item.php:579 includes/B2S/Ship/Item.php:607
 msgid ""
 "You want to change your link image, link title and link description for this "
 "network? Click here."
 msgstr ""
 "Du möchtest das Bild, den Titel und die Beschreibung ändern?  Hier Klicken."
 
-#: includes/B2S/Ship/Item.php:455 includes/B2S/Ship/Item.php:514
-#: includes/B2S/Ship/Item.php:544 includes/B2S/Ship/Item.php:572
-#: includes/B2S/Ship/Item.php:600
+#: includes/B2S/Ship/Item.php:464 includes/B2S/Ship/Item.php:523
+#: includes/B2S/Ship/Item.php:553 includes/B2S/Ship/Item.php:581
+#: includes/B2S/Ship/Item.php:609
 msgid "OG Meta title"
 msgstr "OG Titel"
 
-#: includes/B2S/Ship/Item.php:456 includes/B2S/Ship/Item.php:515
-#: includes/B2S/Ship/Item.php:545 includes/B2S/Ship/Item.php:573
-#: includes/B2S/Ship/Item.php:601
+#: includes/B2S/Ship/Item.php:465 includes/B2S/Ship/Item.php:524
+#: includes/B2S/Ship/Item.php:554 includes/B2S/Ship/Item.php:582
+#: includes/B2S/Ship/Item.php:610
 msgid "OG Meta description"
 msgstr "OG Beschreibung"
 
-#: includes/B2S/Ship/Item.php:478
+#: includes/B2S/Ship/Item.php:487
 msgid ""
 "Please note: Twitter stores the Card parameters of a link for up to 7 days. "
 "Changes may not be immediately visible on Twitter."
@@ -4099,20 +4120,20 @@ msgstr ""
 "Hinweis: Twitter speichert die Card Parameter eines Links für bis zu 7 Tage. "
 "Änderungen werden daher möglicherweise nicht sofort auf Twitter dargestellt."
 
-#: includes/B2S/Ship/Item.php:480
+#: includes/B2S/Ship/Item.php:489
 msgid ""
 "Info: Change Card Meta tags image, title and description for this network"
 msgstr "Info: Ändere die Twitter Card Parameter für diese Netzwerk"
 
-#: includes/B2S/Ship/Item.php:485
+#: includes/B2S/Ship/Item.php:494
 msgid "Card Meta title"
 msgstr "Card Titel"
 
-#: includes/B2S/Ship/Item.php:486
+#: includes/B2S/Ship/Item.php:495
 msgid "Card Meta description"
 msgstr "Card Beschreibung"
 
-#: includes/B2S/Ship/Item.php:537
+#: includes/B2S/Ship/Item.php:546
 msgid ""
 "Please note: XING stores the Open Graph parameters of a link for up to 7 "
 "days. Changes may not be immediately visible on XING."
@@ -4121,49 +4142,49 @@ msgstr ""
 "Tage. Änderungen werden daher möglicherweise nicht sofort auf XING "
 "dargestellt."
 
-#: includes/B2S/Ship/Item.php:793
+#: includes/B2S/Ship/Item.php:802
 msgid "required"
 msgstr "erforderlich"
 
-#: includes/B2S/Ship/Item.php:886
+#: includes/B2S/Ship/Item.php:899
 msgid "Jobs & Projects"
 msgstr "Stellenangebote & Projekte"
 
-#: includes/B2S/Ship/Item.php:887
+#: includes/B2S/Ship/Item.php:900
 msgid "Events"
 msgstr "Events"
 
-#: includes/B2S/Ship/Item.php:888
+#: includes/B2S/Ship/Item.php:901
 msgid "Classified Ads"
 msgstr "Kleinanzeigen"
 
-#: includes/B2S/Ship/Item.php:890
+#: includes/B2S/Ship/Item.php:903
 msgid "Offer"
 msgstr "Angebot"
 
-#: includes/B2S/Ship/Item.php:891
+#: includes/B2S/Ship/Item.php:904
 msgid "Request"
 msgstr "Anfrage"
 
-#: includes/B2S/Ship/Item.php:902
+#: includes/B2S/Ship/Item.php:915
 msgid "The Headline..."
 msgstr "Die Überschrift..."
 
-#: includes/B2S/Ship/Item.php:910
+#: includes/B2S/Ship/Item.php:923
 #, php-format
 msgid "max. %s Tags"
 msgstr "max. %s Tags"
 
-#: includes/B2S/Ship/Item.php:951
+#: includes/B2S/Ship/Item.php:962
 msgid "Enable Retweets for all Tweets with the selected profile"
 msgstr "Retweets für alle Tweets mit dem gewählten Profil aktivieren"
 
-#: includes/B2S/Ship/Item.php:970 views/b2s/partials/post-edit-modal.php:73
+#: includes/B2S/Ship/Item.php:981 views/b2s/partials/post-edit-modal.php:73
 msgid "Delay"
 msgstr "Verzögerung"
 
-#: includes/B2S/Ship/Item.php:980 includes/B2S/Ship/Item.php:981
-#: includes/B2S/Ship/Item.php:982 includes/B2S/Ship/Item.php:983
+#: includes/B2S/Ship/Item.php:991 includes/B2S/Ship/Item.php:992
+#: includes/B2S/Ship/Item.php:993 includes/B2S/Ship/Item.php:994
 #: views/b2s/partials/post-edit-modal.php:77
 #: views/b2s/partials/post-edit-modal.php:78
 #: views/b2s/partials/post-edit-modal.php:79
@@ -4171,19 +4192,19 @@ msgstr "Verzögerung"
 msgid "min"
 msgstr "min"
 
-#: includes/B2S/Ship/Item.php:988
+#: includes/B2S/Ship/Item.php:999
 msgid "Add Retweet"
 msgstr "Retweet hinzufügen"
 
-#: includes/B2S/Ship/Item.php:1008
+#: includes/B2S/Ship/Item.php:1019
 msgid "Share Now"
 msgstr "Sofort teilen"
 
-#: includes/B2S/Ship/Item.php:1013
+#: includes/B2S/Ship/Item.php:1024
 msgid "Schedule Recurrent Post"
 msgstr "regelmäßig Planen"
 
-#: includes/B2S/Ship/Item.php:1049 views/b2s/partials/post-edit-modal.php:47
+#: includes/B2S/Ship/Item.php:1060 views/b2s/partials/post-edit-modal.php:47
 msgid ""
 "Please note: Your account is connected via an old XING API that is no longer "
 "supported by XING after March 31. Please connect your XING profile, as well "
@@ -4198,7 +4219,7 @@ msgstr ""
 "mit der neuen XING-Schnittstelle. Gehe dazu in den Bereich Blog2Social "
 "\"Netzwerke\" und verbinde Dein XING-Konto über die neue XING-Schnittstelle."
 
-#: includes/B2S/Ship/Item.php:1053 views/b2s/partials/post-edit-modal.php:51
+#: includes/B2S/Ship/Item.php:1064 views/b2s/partials/post-edit-modal.php:51
 msgid ""
 "Please note: Google will shut down Google+ for all private accounts "
 "(profiles, pages, groups) on 2nd April 2019. You can find further "
@@ -4210,88 +4231,88 @@ msgstr ""
 "Informationen zu den nächsten Schritten, u. a. dazu, wie Du Deine Fotos und "
 "andere Inhalte herunterladen kannst:"
 
-#: includes/B2S/Ship/Item.php:1056
+#: includes/B2S/Ship/Item.php:1067
 msgid "Repeats"
 msgstr "Wiederholen"
 
-#: includes/B2S/Ship/Item.php:1057 includes/B2S/Ship/Item.php:1060
+#: includes/B2S/Ship/Item.php:1068 includes/B2S/Ship/Item.php:1071
 msgid "Duration"
 msgstr "Dauer"
 
-#: includes/B2S/Ship/Item.php:1061
+#: includes/B2S/Ship/Item.php:1072
 msgid "Number of repeats"
 msgstr "Anzahl der Wiederholungen"
 
-#: includes/B2S/Ship/Item.php:1062
+#: includes/B2S/Ship/Item.php:1073
 msgid "Day of month"
 msgstr "Tag im Monat"
 
-#: includes/B2S/Ship/Item.php:1063
+#: includes/B2S/Ship/Item.php:1074
 msgid "Repeats every (days)"
 msgstr "Wiederholt sich alle X Tage"
 
-#: includes/B2S/Ship/Item.php:1065
+#: includes/B2S/Ship/Item.php:1076
 msgid "Start date"
 msgstr "Startdatum"
 
-#: includes/B2S/Ship/Item.php:1066
+#: includes/B2S/Ship/Item.php:1077
 msgid "Time to publish"
 msgstr "Veröffentlichungszeitpunkt"
 
-#: includes/B2S/Ship/Item.php:1075
+#: includes/B2S/Ship/Item.php:1086
 msgid "weekly"
 msgstr "wöchentlich"
 
-#: includes/B2S/Ship/Item.php:1076
+#: includes/B2S/Ship/Item.php:1087
 msgid "monthly"
 msgstr "monatlich"
 
-#: includes/B2S/Ship/Item.php:1077
+#: includes/B2S/Ship/Item.php:1088
 msgid "own period"
 msgstr "Eigener Zeitraum"
 
-#: includes/B2S/Ship/Item.php:1083
+#: includes/B2S/Ship/Item.php:1094
 msgid "Week"
 msgstr "Woche"
 
-#: includes/B2S/Ship/Item.php:1083
+#: includes/B2S/Ship/Item.php:1094
 msgid "Weeks"
 msgstr "Wochen"
 
-#: includes/B2S/Ship/Item.php:1092
+#: includes/B2S/Ship/Item.php:1103
 msgid "Month"
 msgstr "Monat"
 
-#: includes/B2S/Ship/Item.php:1092
+#: includes/B2S/Ship/Item.php:1103
 msgid "Months"
 msgstr "Monate"
 
-#: includes/B2S/Ship/Item.php:1112
+#: includes/B2S/Ship/Item.php:1123
 msgid "End Of Month"
 msgstr "Monatsende"
 
-#: includes/B2S/Ship/Item.php:1117
+#: includes/B2S/Ship/Item.php:1128
 msgid "Timespan"
 msgstr "Zeitspanne"
 
-#: includes/B2S/Ship/Item.php:1120 views/b2s/partials/post-edit-modal.php:63
+#: includes/B2S/Ship/Item.php:1131 views/b2s/partials/post-edit-modal.php:63
 #: views/b2s/partials/post-edit-modal.php:66
 msgid "Time"
 msgstr "Mal"
 
-#: includes/B2S/Ship/Item.php:1138
+#: includes/B2S/Ship/Item.php:1149
 msgid "add another post"
 msgstr "einen weiteren Post anlegen"
 
-#: includes/B2S/Ship/Item.php:1152
+#: includes/B2S/Ship/Item.php:1163
 msgid "Copy from original"
 msgstr "Originaltext kopieren"
 
-#: includes/B2S/Ship/Item.php:1168
+#: includes/B2S/Ship/Item.php:1179
 msgid "Apply Settings To All Networks"
 msgstr "Planung für alle Netzwerke übernehmen"
 
-#: includes/B2S/Ship/Item.php:1169
+#: includes/B2S/Ship/Item.php:1180
 msgid "Save as best time for this network"
 msgstr "Diese Zeit als \"Beste Zeit\" für dieses Netzwerk speichern"
 

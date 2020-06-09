@@ -17,6 +17,7 @@ class B2S_AutoPost {
     private $optionPostFormat;
     private $allowHashTag;
     private $userVersion;
+    private $allowHtml = array(4, 11, 14);
 
     function __construct($postId = 0, $blogPostData = array(), $current_user_date = '0000-00-00 00:00:00', $myTimeSettings = false, $title = '', $content = '', $excerpt = '', $url = '', $imageUrl = '', $keywords = '', $b2sPostLang = 'en', $optionPostFormat = array(), $allowHashTag = true, $userVersion=0) {
         $this->postId = $postId;
@@ -55,14 +56,16 @@ class B2S_AutoPost {
             $postData = array('content' => '', 'custom_title' => '', 'tags' => array(), 'network_auth_id' => (int) $networkAuthId);
 
             if ((int)$this->userVersion < 1 || $this->optionPostFormat == false || !isset($this->optionPostFormat[$networkId][$networkType])) {
-                $this->optionPostFormat = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
+                $tempOptionPostFormat = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
+            } else {
+                $tempOptionPostFormat = $this->optionPostFormat;
             }
             
             //PostFormat
-            if (in_array($networkId, array(1, 2, 3, 12, 19))) {
+            if (in_array($networkId, array(1, 2, 3, 12, 17, 19))) {
                 //Get: client settings
-                if (isset($this->optionPostFormat[$networkId][$networkType]['format']) && ((int) $this->optionPostFormat[$networkId][$networkType]['format'] === 0 || (int) $this->optionPostFormat[$networkId][$networkType]['format'] === 1)) {
-                    $postData['post_format'] = (int) $this->optionPostFormat[$networkId][$networkType]['format'];
+                if (isset($tempOptionPostFormat[$networkId][$networkType]['format']) && ((int) $tempOptionPostFormat[$networkId][$networkType]['format'] === 0 || (int) $tempOptionPostFormat[$networkId][$networkType]['format'] === 1)) {
+                    $postData['post_format'] = (int) $tempOptionPostFormat[$networkId][$networkType]['format'];
                 } else {
                     //Set: default settings
                     $defaultPostFormat = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
@@ -70,26 +73,26 @@ class B2S_AutoPost {
                 }
             }
             //Special
-            if (in_array($networkId, array(1, 2, 3, 12, 19))) {
+            if (array_key_exists($networkId, $tempOptionPostFormat)) {
                 if ($networkId == 12 && $this->imageUrl == false) {
                     return false;
                 }
-                $postData['content'] = $this->optionPostFormat[$networkId][$networkType]['content'];
+                $postData['content'] = $tempOptionPostFormat[$networkId][$networkType]['content'];
 
-                $preContent = addcslashes(B2S_Util::getExcerpt($this->content, (int) $this->optionPostFormat[$networkId][$networkType]['short_text']['range_min'], (int) $this->optionPostFormat[$networkId][$networkType]['short_text']['range_max']),"\\$");   
+                $preContent = addcslashes(B2S_Util::getExcerpt($this->content, (int) $tempOptionPostFormat[$networkId][$networkType]['short_text']['range_min'], (int) $tempOptionPostFormat[$networkId][$networkType]['short_text']['range_max']),"\\$");   
                 $postData['content'] = preg_replace("/\{CONTENT\}/", $preContent, $postData['content']);
 
                 $title = sanitize_text_field($this->title);
                 $postData['content'] = preg_replace("/\{TITLE\}/", addcslashes($title,"\\$"), $postData['content']);
 
                 $defaultSchema = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
-                if (!isset($this->optionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_max'])) {
-                    $this->optionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_max'] = $defaultSchema[$networkId][$networkType]['short_text']['excerpt_range_max'];
+                if (!isset($tempOptionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_max'])) {
+                    $tempOptionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_max'] = $defaultSchema[$networkId][$networkType]['short_text']['excerpt_range_max'];
                 }
-                if (!isset($this->optionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_min'])) {
-                    $this->optionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_min'] = $defaultSchema[$networkId][$networkType]['short_text']['excerpt_range_min'];
+                if (!isset($tempOptionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_min'])) {
+                    $tempOptionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_min'] = $defaultSchema[$networkId][$networkType]['short_text']['excerpt_range_min'];
                 }
-                $excerpt = (isset($this->excerpt) && !empty($this->excerpt)) ? addcslashes(B2S_Util::getExcerpt($this->excerpt, (int) $this->optionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_min'], (int) $this->optionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_max']),"\\$") : '';
+                $excerpt = (isset($this->excerpt) && !empty($this->excerpt)) ? addcslashes(B2S_Util::getExcerpt($this->excerpt, (int) $tempOptionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_min'], (int) $tempOptionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_max']),"\\$") : '';
                
                 $postData['content'] = preg_replace("/\{EXCERPT\}/", $excerpt, $postData['content']);
 
@@ -111,85 +114,19 @@ class B2S_AutoPost {
                 } else {
                     $postData['content'] = preg_replace("/\{AUTHOR\}/", "", $postData['content']);
                 }
-            }
-
-            if ($networkId == 4) {
-                $postData['custom_title'] = strip_tags($this->title);
-                $postData['content'] = $this->contentHtml;
-                if ($this->allowHashTag) {
-                    if (is_array($this->keywords) && !empty($this->keywords)) {
-                        foreach ($this->keywords as $tag) {
-                            $postData['tags'][] = str_replace(" ", "", $tag->name);
-                        }
-                    }
+                
+                if (in_array($networkId, $this->allowHtml)) {
+                    $postData['content'] = preg_replace("/\\n/", "<br>", $postData['content']);
                 }
-            }
-
-            if ($networkId == 6 || $networkId == 20) {
-                if ($this->imageUrl !== false) {
-                    $postData['content'] = (isset($this->setPreFillText[$networkType][$networkId])) ? B2S_Util::getExcerpt($this->content, (int) $this->setPreFillText[$networkType][$networkId], (int) $this->setPreFillTextLimit[$networkType][$networkId]) : $this->content;
-                    if ($this->allowHashTag) {
-                        $postData['content'] .= $this->getHashTagsString();
-                    }
+                
+                if(isset($tempOptionPostFormat[$networkId][$networkType]['short_text']['limit']) && (int) $tempOptionPostFormat[$networkId][$networkType]['short_text']['limit'] > 0) {
+                    $postData['content'] = B2S_Util::getExcerpt($postData['content'], 0, $tempOptionPostFormat[$networkId][$networkType]['short_text']['limit']);
+                }
+                
+            } else {
+                if ($networkId == 4) {
                     $postData['custom_title'] = strip_tags($this->title);
-                } else {
-                    return false;
-                }
-            }
-
-            if ($networkId == 7) {
-                if ($this->imageUrl !== false) {
-                    $postData['custom_title'] = strip_tags($this->title);
-                } else {
-                    return false;
-                }
-            }
-            if ($networkId == 8) {
-                $postData['content'] = (isset($this->setPreFillText[$networkType][$networkId])) ? B2S_Util::getExcerpt($this->content, (int) $this->setPreFillText[$networkType][$networkId], (int) $this->setPreFillTextLimit[$networkType][$networkId]) : $this->content;
-                $postData['custom_title'] = strip_tags($this->title);
-            }
-            if ($networkId == 9 || $networkId == 16) {
-                $postData['custom_title'] = $this->title;
-                $postData['content'] = (isset($this->setPreFillText[$networkType][$networkId])) ? B2S_Util::getExcerpt($this->content, (int) $this->setPreFillText[$networkType][$networkId], (int) $this->setPreFillTextLimit[$networkType][$networkId]) : $this->content;
-                if ($this->allowHashTag) {
-                    if (is_array($this->keywords) && !empty($this->keywords)) {
-                        foreach ($this->keywords as $tag) {
-                            $postData['tags'][] = str_replace(" ", "", $tag->name);
-                        }
-                    }
-                }
-            }
-
-            if ($networkId == 10 || $networkId == 17 || $networkId == 18) {
-                $postData['content'] = (isset($this->setPreFillText[$networkType][$networkId])) ? B2S_Util::getExcerpt($this->content, (int) $this->setPreFillText[$networkType][$networkId], (isset($this->setPreFillTextLimit[$networkType][$networkId]) ? (int) $this->setPreFillTextLimit[$networkType][$networkId] : false)) : $this->content;
-                if ($this->allowHashTag) {
-                    $postData['content'] .= $this->getHashTagsString();
-                }
-            }
-
-            if ($networkId == 11 || $networkId == 14) {
-                $postData['custom_title'] = strip_tags($this->title);
-                $postData['content'] = $this->contentHtml;
-            }
-
-            if ($networkId == 11) {
-                if ($this->allowHashTag) {
-                    if (is_array($this->keywords) && !empty($this->keywords)) {
-                        foreach ($this->keywords as $tag) {
-                            $postData['tags'][] = str_replace(" ", "", $tag->name);
-                        }
-                    }
-                }
-            }
-
-            if ($networkId == 13 || $networkId == 15) {
-                $postData['content'] = strip_tags($this->title);
-            }
-            
-            if ($networkId == 21) {
-                if ($this->imageUrl !== false) {
-                    $postData['content'] = (isset($this->setPreFillText[$networkType][$networkId])) ? B2S_Util::getExcerpt($this->content, (int) $this->setPreFillText[$networkType][$networkId], (isset($this->setPreFillTextLimit[$networkType][$networkId]) ? (int) $this->setPreFillTextLimit[$networkType][$networkId] : false)) : $this->content;
-                    $postData['custom_title'] = strip_tags($this->title);
+                    $postData['content'] = $this->contentHtml;
                     if ($this->allowHashTag) {
                         if (is_array($this->keywords) && !empty($this->keywords)) {
                             foreach ($this->keywords as $tag) {
@@ -197,8 +134,83 @@ class B2S_AutoPost {
                             }
                         }
                     }
-                } else {
-                    return false;
+                }
+
+                if ($networkId == 6 || $networkId == 20) {
+                    if ($this->imageUrl !== false) {
+                        $postData['content'] = (isset($this->setPreFillText[$networkType][$networkId])) ? B2S_Util::getExcerpt($this->content, (int) $this->setPreFillText[$networkType][$networkId], (int) $this->setPreFillTextLimit[$networkType][$networkId]) : $this->content;
+                        if ($this->allowHashTag) {
+                            $postData['content'] .= $this->getHashTagsString();
+                        }
+                        $postData['custom_title'] = strip_tags($this->title);
+                    } else {
+                        return false;
+                    }
+                }
+
+                if ($networkId == 7) {
+                    if ($this->imageUrl !== false) {
+                        $postData['custom_title'] = strip_tags($this->title);
+                    } else {
+                        return false;
+                    }
+                }
+                if ($networkId == 8) {
+                    $postData['content'] = (isset($this->setPreFillText[$networkType][$networkId])) ? B2S_Util::getExcerpt($this->content, (int) $this->setPreFillText[$networkType][$networkId], (int) $this->setPreFillTextLimit[$networkType][$networkId]) : $this->content;
+                    $postData['custom_title'] = strip_tags($this->title);
+                }
+                if ($networkId == 9 || $networkId == 16) {
+                    $postData['custom_title'] = $this->title;
+                    $postData['content'] = (isset($this->setPreFillText[$networkType][$networkId])) ? B2S_Util::getExcerpt($this->content, (int) $this->setPreFillText[$networkType][$networkId], (int) $this->setPreFillTextLimit[$networkType][$networkId]) : $this->content;
+                    if ($this->allowHashTag) {
+                        if (is_array($this->keywords) && !empty($this->keywords)) {
+                            foreach ($this->keywords as $tag) {
+                                $postData['tags'][] = str_replace(" ", "", $tag->name);
+                            }
+                        }
+                    }
+                }
+
+                if ($networkId == 10 || $networkId == 17 || $networkId == 18) {
+                    $postData['content'] = (isset($this->setPreFillText[$networkType][$networkId])) ? B2S_Util::getExcerpt($this->content, (int) $this->setPreFillText[$networkType][$networkId], (isset($this->setPreFillTextLimit[$networkType][$networkId]) ? (int) $this->setPreFillTextLimit[$networkType][$networkId] : false)) : $this->content;
+                    if ($this->allowHashTag) {
+                        $postData['content'] .= $this->getHashTagsString();
+                    }
+                }
+
+                if ($networkId == 11 || $networkId == 14) {
+                    $postData['custom_title'] = strip_tags($this->title);
+                    $postData['content'] = $this->contentHtml;
+                }
+
+                if ($networkId == 11) {
+                    if ($this->allowHashTag) {
+                        if (is_array($this->keywords) && !empty($this->keywords)) {
+                            foreach ($this->keywords as $tag) {
+                                $postData['tags'][] = str_replace(" ", "", $tag->name);
+                            }
+                        }
+                    }
+                }
+
+                if ($networkId == 13 || $networkId == 15) {
+                    $postData['content'] = strip_tags($this->title);
+                }
+
+                if ($networkId == 21) {
+                    if ($this->imageUrl !== false) {
+                        $postData['content'] = (isset($this->setPreFillText[$networkType][$networkId])) ? B2S_Util::getExcerpt($this->content, (int) $this->setPreFillText[$networkType][$networkId], (isset($this->setPreFillTextLimit[$networkType][$networkId]) ? (int) $this->setPreFillTextLimit[$networkType][$networkId] : false)) : $this->content;
+                        $postData['custom_title'] = strip_tags($this->title);
+                        if ($this->allowHashTag) {
+                            if (is_array($this->keywords) && !empty($this->keywords)) {
+                                foreach ($this->keywords as $tag) {
+                                    $postData['tags'][] = str_replace(" ", "", $tag->name);
+                                }
+                            }
+                        }
+                    } else {
+                        return false;
+                    }
                 }
             }
             

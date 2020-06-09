@@ -55,7 +55,19 @@ class B2S_Loader {
             3 => array(0 => array('short_text' => array('active' => 0, 'range_min' => 239, 'range_max' => 400, 'excerpt_range_min' => 239, 'excerpt_range_max' => 400, 'limit' => 1300), 'content' => '{CONTENT}', 'format' => 0),
                 1 => array('short_text' => array('active' => 0, 'range_min' => 239, 'range_max' => 400, 'excerpt_range_min' => 239, 'excerpt_range_max' => 400, 'limit' => 1300), 'content' => '{CONTENT}', 'format' => 0),
             ),
-            12 => array(0 => array('short_text' => array('active' => 0, 'range_min' => 240, 'range_max' => 400, 'excerpt_range_min' => 240, 'excerpt_range_max' => 400, 'limit' => 2000), 'content' => '{CONTENT}', 'format' => 1)),
+            4 => array(0 => array('short_text' => array('active' => 0, 'range_min' => 1499, 'range_max' => 1500, 'excerpt_range_min' => 1499, 'excerpt_range_max' => 1500, 'limit' => 0), 'content' => '{CONTENT}', 'format' => false)),
+            6 => array(0 => array('short_text' => array('active' => 0, 'range_min' => 494, 'range_max' => 495, 'excerpt_range_min' => 494, 'excerpt_range_max' => 495, 'limit' => 495), 'content' => '{CONTENT}', 'format' => false)),
+            7 => array(0 => array('short_text' => array('active' => 0, 'range_min' => 1499, 'range_max' => 1500, 'excerpt_range_min' => 1499, 'excerpt_range_max' => 1500, 'limit' => 0), 'content' => '{CONTENT}', 'format' => false)),
+            9 => array(0 => array('short_text' => array('active' => 0, 'range_min' => 249, 'range_max' => 250, 'excerpt_range_min' => 249, 'excerpt_range_max' => 250, 'limit' => 250), 'content' => '{CONTENT}', 'format' => false)),
+            11 => array(0 => array('short_text' => array('active' => 0, 'range_min' => 1499, 'range_max' => 1500, 'excerpt_range_min' => 1499, 'excerpt_range_max' => 1500, 'limit' => 0), 'content' => '{CONTENT}', 'format' => false)),
+            12 => array(0 => array('short_text' => array('active' => 0, 'range_min' => 240, 'range_max' => 400, 'excerpt_range_min' => 240, 'excerpt_range_max' => 400, 'limit' => 2000), 'content' => '{CONTENT}', 'format' => 1, 'addLink' => false)),
+            14 => array(0 => array('short_text' => array('active' => 0, 'range_min' => 1499, 'range_max' => 1500, 'excerpt_range_min' => 1499, 'excerpt_range_max' => 1500, 'limit' => 0), 'content' => '{CONTENT}', 'format' => false)),
+            15 => array(0 => array('short_text' => array('active' => 0, 'range_min' => 299, 'range_max' => 300, 'excerpt_range_min' => 299, 'excerpt_range_max' => 300, 'limit' => 300), 'content' => '{CONTENT}', 'format' => false)),
+            16 => array(0 => array('short_text' => array('active' => 0, 'range_min' => 1499, 'range_max' => 1500, 'excerpt_range_min' => 1499, 'excerpt_range_max' => 1500, 'limit' => 0), 'content' => '{CONTENT}', 'format' => false)),
+            17 => array(0 => array('short_text' => array('active' => 0, 'range_min' => 1499, 'range_max' => 1500, 'excerpt_range_min' => 1499, 'excerpt_range_max' => 1500, 'limit' => 0), 'content' => '{CONTENT}', 'format' => 0),
+                1 => array('short_text' => array('active' => 0, 'range_min' => 1499, 'range_max' => 1500, 'excerpt_range_min' => 1499, 'excerpt_range_max' => 1500, 'limit' => 0), 'content' => '{CONTENT}', 'format' => 0),
+                2 => array('short_text' => array('active' => 0, 'range_min' => 1499, 'range_max' => 1500, 'excerpt_range_min' => 1499, 'excerpt_range_max' => 1500, 'limit' => 0), 'content' => '{CONTENT}', 'format' => 0)),
+            18 => array(0 => array('short_text' => array('active' => 0, 'range_min' => 1499, 'range_max' => 1500, 'excerpt_range_min' => 1499, 'excerpt_range_max' => 1500, 'limit' => 1500), 'content' => '{CONTENT}', 'format' => false)),
             19 => array(0 => array('short_text' => array('active' => 0, 'range_min' => 239, 'range_max' => 320, 'excerpt_range_min' => 239, 'excerpt_range_max' => 320, 'limit' => 420), 'content' => '{CONTENT}', 'format' => 0),
                 1 => array('short_text' => array('active' => 0, 'range_min' => 239, 'range_max' => 320, 'excerpt_range_min' => 239, 'excerpt_range_max' => 320, 'limit' => 420), 'content' => '{CONTENT}', 'format' => 1),
                 2 => array('short_text' => array('active' => 0, 'range_min' => 239, 'range_max' => 320, 'excerpt_range_min' => 239, 'excerpt_range_max' => 320, 'limit' => 10000), 'content' => '{CONTENT}', 'format' => 1))
@@ -270,10 +282,8 @@ class B2S_Loader {
                                     global $wpdb;
                                     $optionPostFormat = $options->_getOption('post_template');
                                     $image_url = wp_get_attachment_url(get_post_thumbnail_id((int) $post->ID));
-                                    $keywords = wp_get_post_tags((int) $post->ID);
-                                    if (($keywords == false || empty($keywords)) && taxonomy_exists($post->post_type . '_tag')) {
-                                        $keywords = wp_get_post_terms((int) $post->ID, $post->post_type . '_tag');
-                                    }
+                                    $hook_filter = new B2S_Hook_Filter();
+                                    $keywords = $hook_filter->get_wp_post_hashtag((int) $post->ID, $post->post_type);
                                     $url = get_permalink($post->ID);
                                     $title = isset($post->post_title) ? B2S_Util::getTitleByLanguage(strip_tags($post->post_title)) : '';
                                     $content = (isset($post->post_content) && !empty($post->post_content)) ? trim($post->post_content) : '';
@@ -547,10 +557,8 @@ class B2S_Loader {
 
                                             delete_option('B2S_PLUGIN_POST_CONTENT_' . (int) $_POST['post_ID']);
                                             $image_url = wp_get_attachment_url(get_post_thumbnail_id((int) $_POST['post_ID']));
-                                            $keywords = get_the_tags((int) $_POST['post_ID']);
-                                            if (($keywords == false || empty($keywords)) && taxonomy_exists(get_post_type((int) $_POST['post_ID']) . '_tag')) {
-                                                $keywords = get_the_terms((int) $_POST['post_ID'], get_post_type((int) $_POST['post_ID']) . '_tag');
-                                            }
+                                            $hook_filter = new B2S_Hook_Filter();
+                                            $keywords = $hook_filter->get_wp_post_hashtag((int) $_POST['post_ID'], get_post_type((int) $_POST['post_ID']));
                                             $url = get_permalink($_POST['post_ID']);
                                             $title = isset($_POST['post_title']) ? B2S_Util::getTitleByLanguage(strip_tags($_POST['post_title']), strtolower($b2sPostLang)) : '';
                                             $content = (isset($_POST['content']) && !empty($_POST['content'])) ? trim($_POST['content']) : '';

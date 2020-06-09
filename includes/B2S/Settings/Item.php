@@ -117,7 +117,7 @@ class B2S_Settings_Item {
         //$user_meta_author_data = $this->options->_getOption('meta_author_data');
         $og_isChecked = ($og !== false && $og == 1) ? 0 : 1;
         $card_isChecked = ($card !== false && $card == 1) ? 0 : 1;
-        $oembed_isChecked = ($oembed == false || $oembed == 1) ? 0 : 1;
+        $oembed_isChecked = ($oembed === false || $oembed == 1) ? 0 : 1;
         $selectCardType = $this->generalOptions->_getOption('card_default_type');
         $readonly = (B2S_PLUGIN_ADMIN) ? false : true;
 

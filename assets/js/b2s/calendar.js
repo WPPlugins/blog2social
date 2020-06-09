@@ -442,6 +442,7 @@ function b2sSortFormSubmit() {
         'action': 'b2s_sort_data',
         'b2sSortPostTitle': jQuery('#b2sSortPostTitle').val(),
         'b2sSortPostAuthor': jQuery('#b2sSortPostAuthor').val(),
+        'b2sSortPostSharedBy': jQuery('#b2sSortPostSharedBy').val(),
         'b2sSortPostCat': jQuery('#b2sSortPostCat').val(),
         'b2sSortPostType': jQuery('#b2sSortPostType').val(),
         'b2sSortPostSchedDate': jQuery('#b2sSortPostSchedDate').val(),

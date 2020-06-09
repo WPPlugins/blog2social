@@ -879,7 +879,7 @@ jQuery(document).on("click", ".b2s-network-select-btn", function () {
                                 }
                             });
                             jQuery('.b2s-post-item-details-preview-url-reload[data-network-auth-id="' + networkAuthId + '"]').show();
-                            if(jQuery('.b2s-network-select-btn[data-network-auth-id="'+networkAuthId+'"]').data('meta-type') == 'og' && changedOGImage == true) {
+                            if (jQuery('.b2s-network-select-btn[data-network-auth-id="' + networkAuthId + '"]').data('meta-type') == 'og' && changedOGImage == true) {
                                 if (currentOGImage != "") {
                                     jQuery('.b2s-post-item-details-url-image[data-network-auth-id="' + networkAuthId + '"]').attr('src', currentOGImage);
                                     jQuery('.b2s-image-url-hidden-field[data-network-auth-id="' + networkAuthId + '"]').val(currentOGImage);
@@ -1128,7 +1128,7 @@ jQuery(document).on("click", ".b2s-network-select-btn", function () {
                                             });
                                             jQuery('.b2s-post-item-details-preview-url-reload[data-network-auth-id="' + data.networkAuthId + '"]').show();
                                             if (data.draft == false) {
-                                                if(jQuery('.b2s-network-select-btn[data-network-auth-id="'+data.networkAuthId+'"]').data('meta-type') == 'og' && changedOGImage == true) {
+                                                if (jQuery('.b2s-network-select-btn[data-network-auth-id="' + data.networkAuthId + '"]').data('meta-type') == 'og' && changedOGImage == true) {
                                                     if (currentOGImage != "") {
                                                         jQuery('.b2s-post-item-details-url-image[data-network-auth-id="' + data.networkAuthId + '"]').attr('src', currentOGImage);
                                                         jQuery('.b2s-image-url-hidden-field[data-network-auth-id="' + data.networkAuthId + '"]').val(currentOGImage);
@@ -1140,7 +1140,7 @@ jQuery(document).on("click", ".b2s-network-select-btn", function () {
                                                 } else {
                                                     jQuery('.b2s-post-item-details-preview-url-reload[data-network-auth-id="' + data.networkAuthId + '"]').trigger("click");
                                                 }
-                                                
+
                                             }
                                         } else {
                                             jQuery('.b2s-post-item-details-preview-title[data-network-auth-id="' + data.networkAuthId + '"]').prop("readonly", true);
@@ -1162,6 +1162,12 @@ jQuery(document).on("click", ".b2s-network-select-btn", function () {
                                     //Twitter TOS 032018 - protected multiple accounts with same content to same time
                                     //delete comment field one more
                                     if (data.networkId == 2) {
+
+                                        //set original post
+                                        if (jQuery('#b2sTwitterOrginalPost').val() == "") {
+                                            jQuery('#b2sTwitterOrginalPost').val(jQuery('.tw-textarea-input[data-network-auth-id="' + data.networkAuthId + '"]').val());
+                                        }
+
                                         if (jQuery('.tw-textarea-input[data-network-id="' + data.networkId + '"]:visible').length >= 1) {
                                             var firstAuth = jQuery('.b2s-post-item[data-network-id="' + data.networkId + '"]:first').attr('data-network-auth-id');
                                             if (firstAuth != data.networkAuthId) {
@@ -1171,9 +1177,6 @@ jQuery(document).on("click", ".b2s-network-select-btn", function () {
                                                     jQuery('.tw-textarea-input[data-network-auth-id="' + data.networkAuthId + '"]').text("");
                                                 }
                                             }
-                                        } else {
-                                            //set original post
-                                            jQuery('#b2sTwitterOrginalPost').val(jQuery('.tw-textarea-input[data-network-auth-id="' + data.networkAuthId + '"]').val());
                                         }
                                     }
 
@@ -1570,7 +1573,7 @@ jQuery(document).on('change', '.b2s-post-item-details-release-input-date-select'
                 jQuery('.b2s-post-item-details-item-message-input[data-network-auth-id="' + jQuery(this).attr('data-network-auth-id') + '"]').val(content);
 
             }
-            
+
             checkSchedDateTime(jQuery(this).attr('data-network-auth-id'));
             if (dataNetworkCount == 2) {
                 jQuery('.b2s-post-item-details-release-input-add[data-network-auth-id="' + jQuery(this).attr('data-network-auth-id') + '"][data-network-count="0"]').hide();
@@ -2826,7 +2829,7 @@ function checkImageByImageNetworks() {
                         return false;
                     }
                     result = false;
-                } 
+                }
             });
         }
     });

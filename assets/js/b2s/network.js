@@ -883,6 +883,7 @@ jQuery(document).on('click', '.b2s-edit-template-btn', function () {
                 } else {
                     jQuery('.b2s-edit-template-save-btn').removeClass('b2s-btn-disabled');
                 }
+                jQuery('.b2s-edit-template-post-content').trigger('keyup');
             } else {
                 if (data.error == 'nonce') {
                     jQuery('.b2s-nonce-check-fail').show();
@@ -928,7 +929,18 @@ jQuery(window).on("load", function () {
         });
 
         jQuery(document).on('keyup', '.b2s-edit-template-post-content', function () {
-            jQuery('.b2s-edit-template-preview-content[data-network-type="' + jQuery(this).attr('data-network-type') + '"]').html(jQuery(this).val().replace(/\n/g, "<br>"));
+            var post = generateExamplePost(jQuery(this).val().replace(/\n/g, "<br>"), jQuery('.b2s-edit-template-range[data-network-type="' + jQuery(this).attr('data-network-type') + '"]').val(), jQuery('.b2s-edit-template-excerpt-range[data-network-type="' + jQuery(this).attr('data-network-type') + '"]').val());
+            jQuery('.b2s-edit-template-preview-content[data-network-type="' + jQuery(this).attr('data-network-type') + '"]').html(post);
+            if(typeof jQuery('#b2s_post_title').val() != 'undefined' && jQuery('#b2s_post_title').val() != '') {
+                jQuery('.b2s-edit-template-preview-title[data-network-type="' + jQuery(this).attr('data-network-type') + '"]').html(jQuery('#b2s_post_title').val());
+            }
+        });
+        
+        jQuery(document).on('change', '.b2s-edit-template-range', function() {
+            jQuery('.b2s-edit-template-post-content').trigger('keyup');
+        });
+        jQuery(document).on('change', '.b2s-edit-template-excerpt-range', function() {
+            jQuery('.b2s-edit-template-post-content').trigger('keyup');
         });
 
         jQuery(document).on('keydown', '.b2s-edit-template-post-content', function () {
@@ -1094,6 +1106,13 @@ jQuery(document).on('click', '.b2s-edit-template-save-btn', function () {
         template_data[networkType]['content'] = jQuery('.b2s-edit-template-post-content[data-network-type="' + networkType + '"]').val();
         template_data[networkType]['range_max'] = jQuery('.b2s-edit-template-range[data-network-type="' + networkType + '"]').val();
         template_data[networkType]['excerpt_range_max'] = jQuery('.b2s-edit-template-excerpt-range[data-network-type="' + networkType + '"]').val();
+        if (jQuery('#b2s-edit-template-network-id').val() == 12) {
+            if(jQuery('.b2s-edit-template-enable-link[data-network-type="' + networkType + '"]').is(':checked')) {
+                template_data[networkType]['addLink'] = true;
+            } else {
+                template_data[networkType]['addLink'] = false;
+            }
+        }
     });
 
     jQuery.ajax({
@@ -1586,3 +1605,42 @@ jQuery(document).on('click', '.b2s-network-add-page-info-btn', function() {
     });
     return false;
 });
+
+function generateExamplePost(template, content_range, exerpt_range) {
+    if(jQuery('#b2s_use_post').val() == 'true') {
+        var content = '';
+        var exerpt = '';
+        var title = '';
+        var author = '';
+        var keywords = '';
+        if(typeof jQuery('#b2s_post_content').val() != 'undefined' && jQuery('#b2s_post_content').val() != '') {
+            content = jQuery('#b2s_post_content').val().substring(0, content_range);
+            content = content.substring(0, content.lastIndexOf(' '));
+        }
+        if(typeof jQuery('#b2s_post_excerpt').val() != 'undefined' && jQuery('#b2s_post_excerpt').val() != '') {
+            exerpt = jQuery('#b2s_post_excerpt').val().substring(0, exerpt_range);
+            exerpt = exerpt.substring(0, exerpt.lastIndexOf(' '));
+        }
+        if(typeof jQuery('#b2s_post_title').val() != 'undefined' && jQuery('#b2s_post_title').val() != '') {
+            title = jQuery('#b2s_post_title').val();
+        }
+        if(typeof jQuery('#b2s_post_author').val() != 'undefined' && jQuery('#b2s_post_author').val() != '') {
+            author = jQuery('#b2s_post_author').val();
+        }
+        if(typeof jQuery('#b2s_post_keywords').val() != 'undefined' && jQuery('#b2s_post_keywords').val() != '') {
+            keywords = jQuery('#b2s_post_keywords').val();
+        }
+        template = template.replace(/{CONTENT}/g, content);
+        template = template.replace(/{EXCERPT}/g, exerpt);
+        template = template.replace(/{TITLE}/g, title);
+        template = template.replace(/{AUTHOR}/g, author);
+        template = template.replace(/{KEYWORDS}/g, keywords);
+    }
+    if(typeof jQuery('.b2s-edit-template-limit').val() != 'undefined' && jQuery('.b2s-edit-template-limit').val() > 0) {
+        if(template.length > jQuery('.b2s-edit-template-limit').val()) {
+            template = template.substring(0, jQuery('.b2s-edit-template-limit').val());
+            template = template.substring(0, template.lastIndexOf(' '));
+        }
+    }
+    return template;
+}

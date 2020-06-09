@@ -74,6 +74,8 @@ class B2S_Ship_Item {
     private $viewMode;
     private $userOptions;
     private $b2sPostType;
+    private $options;
+    private $post_template;
 
     public function __construct($postId, $userLang = 'en', $selSchedDate = "", $b2sPostType = "", $relayCount = 0) {
         $this->postId = $postId;
@@ -141,6 +143,13 @@ class B2S_Ship_Item {
                 }
             }
         }
+        
+        require_once(B2S_PLUGIN_DIR . 'includes/Options.php');
+        $this->options = new B2S_Options(get_current_user_id());
+        $this->post_template = $this->options->_getOption("post_template");
+        if (B2S_PLUGIN_USER_VERSION < 1 || $this->post_template == false || !isset($this->post_template[$data->networkId][$data->networkType])) {
+            $this->post_template = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
+        }
 
 //Settings
         switch ($data->networkType) {
@@ -164,7 +173,7 @@ class B2S_Ship_Item {
                 if ($isDraft && isset($draftData['content'])) {
                     $message = $draftData['content'];
                 } else {
-                    if ($data->networkId == 1 || $data->networkId == 2 || $data->networkId == 3 || $data->networkId == 12 || $data->networkId == 19) {
+                    if (array_key_exists($data->networkId, $this->post_template)) {
                         $message = $this->getMessagebyTemplate($data);
                     } else {
                         if (isset($this->setShortTextProfile[$data->networkId]) && (int) $this->setShortTextProfile[$data->networkId] > 0) {
@@ -221,7 +230,7 @@ class B2S_Ship_Item {
                 if ($isDraft && isset($draftData['content'])) {
                     $message = $draftData['content'];
                 } else {
-                    if ($data->networkId == 1 || $data->networkId == 2 || $data->networkId == 3 || $data->networkId == 12 || $data->networkId == 19) {
+                    if (array_key_exists($data->networkId, $this->post_template)) {
                         $message = $this->getMessagebyTemplate($data);
                     } else {
                         if (isset($this->setShortTextPage[$data->networkId]) && (int) $this->setShortTextPage[$data->networkId] > 0) {
@@ -261,7 +270,7 @@ class B2S_Ship_Item {
                 if ($isDraft && isset($draftData['content'])) {
                     $message = $draftData['content'];
                 } else {
-                    if ($data->networkId == 1 || $data->networkId == 2 || $data->networkId == 3 || $data->networkId == 12 || $data->networkId == 19) {
+                    if (array_key_exists($data->networkId, $this->post_template)) {
                         $message = $this->getMessagebyTemplate($data);
                     } else {
                         if (isset($this->setShortTextGroup[$data->networkId]) && (int) $this->setShortTextGroup[$data->networkId] > 0) {
@@ -428,7 +437,7 @@ class B2S_Ship_Item {
             $meta = (is_array($meta)) ? $meta : array();
             $meta = $this->hook_meta($meta);
             $imageUrl = $imageUrl ? $imageUrl : (isset($meta['image']) ? $meta['image'] : null);
-
+            
 
             if ($networkId == 1) {
                 $edit = '<div class="b2s-post-item-details-item-message-area" data-network-count="-1" data-network-id="' . esc_attr($networkId) . '" data-network-auth-id="' . esc_attr($networkAuthId) . '">';
@@ -808,11 +817,17 @@ class B2S_Ship_Item {
             }
 
             $url .= (!$hideInfo) ? '<div class="b2s-post-item-details-url-title hidden-xs">Link ' . $isRequiredText . '</div>' : '';
+            
+            if(isset($this->post_template[$networkId][$networkType]['addLink']) && $this->post_template[$networkId][$networkType]['addLink'] == false) {
+                $urlValue = '';
+            } else {
+                $urlValue = $this->postUrl;
+            }
 
             if ($refeshBtn && (trim(strtolower($this->postStatus)) == 'publish' || $this->b2sPostType == 'ex')) {
-                $url .= '<div class="input-group"><input class="form-control ' . esc_attr($class) . ' b2s-post-item-details-item-url-input ' . $isRequiredClass . ' complete_network_url" dir="ltr" name="b2s[' . esc_attr($networkAuthId) . '][url]" ' . $urlLimit . ' placeholder="' . esc_attr__('Link', 'blog2social') . '" data-network-count="-1" data-network-auth-id="' . esc_attr($networkAuthId) . '" data-network-id="' . esc_attr($networkId) . '" data-network-type="' . esc_attr($networkType) . '"  value="' . esc_attr($this->postUrl) . '" name="b2s[' . esc_attr($networkAuthId) . '][url]"/><span class="input-group-addon"><span class="glyphicon glyphicon-refresh b2s-post-item-details-preview-url-reload" data-network-auth-id="' . esc_attr($networkAuthId) . '" data-network-id="' . esc_attr($networkId) . '" aria-hidden="true"></span></span></div>';
+                $url .= '<div class="input-group"><input class="form-control ' . esc_attr($class) . ' b2s-post-item-details-item-url-input ' . $isRequiredClass . ' complete_network_url" dir="ltr" name="b2s[' . esc_attr($networkAuthId) . '][url]" ' . $urlLimit . ' placeholder="' . esc_attr__('Link', 'blog2social') . '" data-network-count="-1" data-network-auth-id="' . esc_attr($networkAuthId) . '" data-network-id="' . esc_attr($networkId) . '" data-network-type="' . esc_attr($networkType) . '"  value="' . esc_attr($urlValue) . '" name="b2s[' . esc_attr($networkAuthId) . '][url]"/><span class="input-group-addon"><span class="glyphicon glyphicon-refresh b2s-post-item-details-preview-url-reload" data-network-auth-id="' . esc_attr($networkAuthId) . '" data-network-id="' . esc_attr($networkId) . '" aria-hidden="true"></span></span></div>';
             } else {
-                $url .= '<input class="form-control ' . esc_attr($class) . ' b2s-post-item-details-item-url-input ' . $isRequiredClass . ' complete_network_url" dir="ltr" name="b2s[' . esc_attr($networkAuthId) . '][url]" ' . $urlLimit . ' placeholder="' . esc_attr__('Link', 'blog2social') . '" data-network-count="-1" data-network-auth-id="' . esc_attr($networkAuthId) . '" data-network-id="' . esc_attr($networkId) . '" data-network-type="' . esc_attr($networkType) . '" value="' . esc_attr($this->postUrl) . '" name="b2s[' . esc_attr($networkAuthId) . '][url]"/>';
+                $url .= '<input class="form-control ' . esc_attr($class) . ' b2s-post-item-details-item-url-input ' . $isRequiredClass . ' complete_network_url" dir="ltr" name="b2s[' . esc_attr($networkAuthId) . '][url]" ' . $urlLimit . ' placeholder="' . esc_attr__('Link', 'blog2social') . '" data-network-count="-1" data-network-auth-id="' . esc_attr($networkAuthId) . '" data-network-id="' . esc_attr($networkId) . '" data-network-type="' . esc_attr($networkType) . '" value="' . esc_attr($urlValue) . '" name="b2s[' . esc_attr($networkAuthId) . '][url]"/>';
             }
             if ((in_array($networkId, $this->showImageAreaProfile) && $networkType == 0) || (in_array($networkId, $this->showImageAreaPage) && $networkType == 1) || (in_array($networkId, $this->showImageAreaGroup) && $networkType == 2)) {
                 $url .= '</div>';
@@ -840,10 +855,8 @@ class B2S_Ship_Item {
     }
 
     private function getHashTagsString($add = "\n\n", $limit = 0) {
-        $hashTagsData = get_the_tags($this->postId);
-        if(($hashTagsData == false || empty($hashTagsData)) && taxonomy_exists($this->postData->post_type . '_tag')) {
-            $hashTagsData = get_the_terms($this->postId, $this->postData->post_type . '_tag');
-        }
+        $hook_filter = new B2S_Hook_Filter();
+        $hashTagsData = $hook_filter->get_wp_post_hashtag((int) $this->postId, $this->postData->post_type);
         $hashTags = '';
         if (is_array($hashTagsData) && !empty($hashTagsData)) {
             foreach ($hashTagsData as $tag) {
@@ -911,10 +924,8 @@ class B2S_Ship_Item {
         }
         $tags .= '<div class="b2s-post-item-details-tag-title"> ' . esc_html__('Hashtags', 'blog2social') .' '. $info.' </div>';
         $tags .= '<div class="b2s-post-item-details-tag-input form-inline">';
-        $posttags = get_the_tags($this->postId);
-        if(($posttags == false || empty($posttags)) && taxonomy_exists($this->postData->post_type . '_tag')) {
-            $posttags = get_the_terms($this->postId, $this->postData->post_type . '_tag');
-        }
+        $hook_filter = new B2S_Hook_Filter();
+        $posttags = $hook_filter->get_wp_post_hashtag((int) $this->postId, $this->postData->post_type);
         $countTags = 0;
         $limit = false;
         if ($posttags && $allowTags) {
@@ -1186,14 +1197,8 @@ class B2S_Ship_Item {
     }
 
     public function getMessagebyTemplate($data) {
-        require_once(B2S_PLUGIN_DIR . 'includes/Options.php');
-        $options = new B2S_Options(get_current_user_id());
-        $post_template = $options->_getOption("post_template");
-        if (B2S_PLUGIN_USER_VERSION < 1 || $post_template == false || !isset($post_template[$data->networkId][$data->networkType])) {
-            $post_template = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
-        }
-        $post_template = $post_template[$data->networkId][$data->networkType];
-
+        $post_template = $this->post_template[$data->networkId][$data->networkType];
+        
         //V5.6.1
         if (!isset($post_template['short_text']['excerpt_range_max'])) {
             $defaultSchema = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
@@ -1220,7 +1225,7 @@ class B2S_Ship_Item {
             }
             //B2S Customize    
         } else {
-            $allowUserHashTag = $options->_getOption('user_allow_hashtag');
+            $allowUserHashTag = $this->options->_getOption('user_allow_hashtag');
             if (isset($this->postData->post_content) && !empty($this->postData->post_content)) {
                 $preContent = B2S_Util::getExcerpt(B2S_Util::prepareContent($this->postId, $this->postData->post_content, $this->postUrl, false, (in_array($data->networkId, $this->allowNoEmoji) ? false : true), $this->userLang), (int) $post_template['short_text']['range_min'], (int) $post_template['short_text']['range_max']);
                 $message = preg_replace("/\{CONTENT\}/", addcslashes($preContent, "\\$"), $message);
@@ -1259,6 +1264,15 @@ class B2S_Ship_Item {
                 $message = preg_replace("/\{AUTHOR\}/", "", $message);
             }
         }
+        
+        if (in_array($data->networkId, $this->allowHtml)) {
+            $message = preg_replace("/\\n/", "<br>", $message);
+        }
+        
+        if(isset($post_template['short_text']['limit']) && (int) $post_template['short_text']['limit'] > 0) {
+            $message = B2S_Util::getExcerpt($message, 0, $post_template['short_text']['limit']);
+        }
+        
         return $message;
     }
 

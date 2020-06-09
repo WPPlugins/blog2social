@@ -111,17 +111,11 @@
                                             <div class="b2s-community-container">
                                                 <div class="row">
                                                     <div class="col-md-6">
-                                                        <h4 class="b2s-bold"><?php esc_html_e('Welcome to the Blog2Social Community', 'blog2social') ?></h4>
+                                                        <h4 class="b2s-bold"><?php esc_html_e('Couldn\'t find your answer?', 'blog2social') ?></h4>
+                                                        <p class="b2s-gray-text"><?php echo sprintf(__('To get technical help, please create your account to access the Blog2Social support community to find more answers or to ask your question. (<a href="%s" target="_blank">Info</a>)', 'blog2social'), 'https://community.blog2social.com/register'); ?></p>
                                                         <br>
-                                                        <p class="b2s-gray-text"><?php esc_html_e('Find answers or join the conversation', 'blog2social') ?></p>
-                                                        <br>
-                                                        <a target="_blank" href="<?php echo B2S_Tools::getSupportLink('community') ?>" class="btn btn-success b2s-community-btn"><?php esc_html_e('Ask the Community', 'blog2social') ?></a>
-                                                        <br><br>
-                                                        <a target="_blank" href="<?php echo B2S_Tools::getSupportLink('community_lostpw') ?>"><?php esc_html_e('Forgot Username or Password?', 'blog2social') ?></a>
-                                                    </div>
-                                                    <div class="col-md-6">
                                                         <div class="b2s-community-register-form">
-                                                            <h5 class="b2s-bold"><?php esc_html_e('Create Account', 'blog2social') ?></h5>
+                                                            <h5 class="b2s-bold"><?php echo esc_html_e('Create your support account to ask questions and get help', 'blog2social'); ?></h5>
                                                             <div class="alert alert-danger b2s-community-error" data-error-type="invalid_data" style="display: none;"><?php esc_html_e('Unknown error has occurred. Please try again.', 'blog2social') ?></div>
                                                             <div class="alert alert-danger b2s-community-error" data-error-type="invalid_password" style="display: none;"><?php esc_html_e('Enter at least 8 characters', 'blog2social') ?></div>
                                                             <div class="alert alert-danger b2s-community-error" data-error-type="invalid_email" style="display: none;"><?php esc_html_e('Invalid email address', 'blog2social') ?></div>
@@ -155,6 +149,16 @@
                                                             <a target="_blank" href="<?php echo B2S_Tools::getSupportLink('community') ?>" class="btn btn-primary"><?php esc_html_e('Go to the Blog2Social Community', 'blog2social') ?></a>
                                                         </div>
                                                     </div>
+                                                    <div class="col-md-6 padding-top-40">
+                                                        
+                                                        <a target="_blank" href="<?php echo B2S_Tools::getSupportLink('community') ?>" class="btn btn-success b2s-community-btn"><?php esc_html_e('Browse the Blog2Social support community', 'blog2social') ?></a>
+                                                        <br><br>
+                                                        <p><?php echo sprintf(__('<b>Already registered?</b> <a href="%s" target="_blank">Login to your support account</a> to ask questions or join the discussion.', 'blog2social'), 'https://community.blog2social.com/'); ?></p>
+
+                                                        <br>
+                                                        <a target="_blank" href="<?php echo B2S_Tools::getSupportLink('community_lostpw') ?>"><?php esc_html_e('Forgot username or password?', 'blog2social') ?></a>
+
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -162,22 +166,8 @@
                                         <br>
                                         <div class="col-md-12">
                                             <h4 class="b2s-text-bold"><?php esc_html_e('Sales Support', 'blog2social') ?></h4>
-                                            <?php if (B2S_PLUGIN_USER_VERSION > 0) { ?>
-                                            <div class="btn btn-default b2s-dashoard-btn-phone b2s-sales-support-box">
-                                                <div class="b2s-support-phone-info">
-                                                    <span class="pull-left b2s-bold"><?php esc_html_e('Call Us', 'blog2social') ?></span><span class="glyphicon glyphicon-earphone pull-right" aria-hidden="true"></span>
-                                                    <br>
-                                                    <div class="b2s-info-sm pull-left"><?php esc_html_e('M-F 9AM-5PM (CET)', 'blog2social') ?></div>
-                                                </div>
-                                                <div class="b2s-support-phone-number" style="display: none;">
-                                                    <span class="pull-left b2s-bold b2s-support-phone-number-text"><?php esc_html_e('+49 2181 7569-277', 'blog2social') ?></span><span class="glyphicon glyphicon-earphone pull-right" aria-hidden="true"></span>
-                                                </div>
-                                            </div>
-                                            <?php } ?>
-                                            <a target="_blank" class="btn btn-default b2s-sales-support-box" href="<?php echo B2S_Tools::getSupportLink('faq'); ?>">
-                                                <span class="pull-left b2s-bold"><?php esc_html_e('Send an email', 'blog2social') ?></span><span class="glyphicon glyphicon-envelope pull-right" aria-hidden="true"></span>
-                                                <br>
-                                                <div class="b2s-info-sm pull-left"><?php esc_html_e('Find the right license for your business', 'blog2social') ?></div>
+                                            <a target="_blank" href="<?php echo B2S_Tools::getSupportLink('affiliate'); ?>">
+                                                <p><?php esc_html_e('Click here to find the right license for your needs or to contact the sales team for any payment issues.', 'blog2social') ?></p>
                                             </a>
                                         </div>
                                     </div>

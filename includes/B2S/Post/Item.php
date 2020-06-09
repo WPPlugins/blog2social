@@ -57,6 +57,7 @@ class B2S_Post_Item {
         $leftJoin = "";
         $leftJoin2 = "";
         $leftJoin3 = "";
+        $leftJoin4 = "";
         $leftJoinWhere = "";
 
         if (!empty($this->searchPublishDate)) {
@@ -89,18 +90,19 @@ class B2S_Post_Item {
         }
 
         if (!empty($this->searchPostShareStatus)) {
-            $leftJoin3 = "LEFT JOIN `{$wpdb->prefix}b2s_posts` b2s on posts.ID = b2s.post_id";
+            $leftJoin4 = "LEFT JOIN `{$wpdb->prefix}b2s_posts` b2sStatus on posts.ID = b2sStatus.post_id";
             if ($this->searchPostShareStatus == 'shared') {
-                $leftJoinWhere .= ' AND b2s.post_id IS NOT NULL AND b2s.publish_date != "0000-00-00 00:00:00" AND  b2s.publish_error_code = ""  AND b2s.hide = 0';
+                $leftJoinWhere .= ' AND b2sStatus.post_id IS NOT NULL AND b2sStatus.publish_date != "0000-00-00 00:00:00" AND  b2sStatus.publish_error_code = ""  AND b2sStatus.hide = 0';
             } else if ($this->searchPostShareStatus == 'scheduled') {
-                $leftJoinWhere .= ' AND b2s.post_id IS NOT NULL AND b2s.sched_date != "0000-00-00 00:00:00" AND b2s.sched_date_utc > "' . gmdate("Y-m-d H:i:s") . '" AND  b2s.post_for_relay=0 AND b2s.post_for_approve = 0 AND b2s.hide = 0';
+                $leftJoinWhere .= ' AND b2sStatus.post_id IS NOT NULL AND b2sStatus.sched_date != "0000-00-00 00:00:00" AND b2sStatus.sched_date_utc > "' . gmdate("Y-m-d H:i:s") . '" AND  b2sStatus.post_for_relay=0 AND b2sStatus.post_for_approve = 0 AND b2sStatus.hide = 0';
             } else if ($this->searchPostShareStatus == 'autopost') {
-                $leftJoinWhere .= ' AND b2s.post_id IS NOT NULL AND b2s.sched_type = 3 AND  b2s.post_for_relay=0 AND b2s.post_for_approve = 0 AND b2s.hide = 0';
+                $leftJoinWhere .= ' AND b2sStatus.post_id IS NOT NULL AND b2sStatus.sched_type = 3 AND  b2sStatus.post_for_relay=0 AND b2sStatus.post_for_approve = 0 AND b2sStatus.hide = 0';
             } else if ($this->searchPostShareStatus == 'repost') {
-                $leftJoinWhere .= ' AND b2s.post_id IS NOT NULL AND b2s.sched_type = 5 AND  b2s.post_for_relay=0 AND b2s.post_for_approve = 0 AND b2s.hide = 0';
+                $leftJoinWhere .= ' AND b2sStatus.post_id IS NOT NULL AND b2sStatus.sched_type = 5 AND  b2sStatus.post_for_relay=0 AND b2sStatus.post_for_approve = 0 AND b2sStatus.hide = 0';
             } else {
                 //never
-                $leftJoinWhere .= " AND (b2s.post_id IS NULL OR b2s.hide = 1)";
+                $leftJoin4 = "LEFT JOIN ( SELECT * FROM `{$wpdb->prefix}b2s_posts` WHERE hide = 0 ) as b2sStatus on posts.ID = b2sStatus.post_id";
+                $leftJoinWhere .= " AND b2sStatus.post_id IS NULL";
             }
         }
         
@@ -142,7 +144,7 @@ class B2S_Post_Item {
         $wpdb->query("SET SQL_BIG_SELECTS = 1");
         if ($this->type == 'all') {
             $sqlPosts = "SELECT DISTINCT posts.`ID`, posts.`post_author`, posts.`post_date`, posts.`post_type`, posts.`post_status`, posts.`post_title`, b2s_drafts.blog_user_id as draft_blog_user_id, b2s_favorites.blog_user_id as favorites_blog_user_id
-		FROM `$wpdb->posts` posts $leftJoin $leftJoin2 $leftJoin3
+		FROM `$wpdb->posts` posts $leftJoin $leftJoin2 $leftJoin3 $leftJoin4
                 LEFT JOIN ( SELECT post_id, blog_user_id FROM {$wpdb->prefix}b2s_posts_drafts WHERE blog_user_id = " . B2S_PLUGIN_BLOG_USER_ID . " AND save_origin = 0 ) as b2s_drafts ON posts.ID = b2s_drafts.post_id 
                 LEFT JOIN ( SELECT post_id, blog_user_id FROM {$wpdb->prefix}b2s_posts_favorites WHERE blog_user_id = " . B2S_PLUGIN_BLOG_USER_ID . " ) as b2s_favorites ON posts.ID = b2s_favorites.post_id 
 		WHERE $addSearchType $addSearchAuthorId $addSearchPostTitle $addNotAdmin
@@ -152,7 +154,7 @@ class B2S_Post_Item {
                 
             $this->postData = $wpdb->get_results($sqlPosts);
             $sqlPostsTotal = "SELECT DISTINCT posts.`ID`
-		FROM `$wpdb->posts` posts $leftJoin $leftJoin2 $leftJoin3
+		FROM `$wpdb->posts` posts $leftJoin $leftJoin2 $leftJoin3 $leftJoin4
 		WHERE $addSearchType $addSearchAuthorId $addSearchPostTitle $addNotAdmin
                 AND $postTypes $leftJoinWhere";
             $this->postTotal = count($wpdb->get_results($sqlPostsTotal));
@@ -185,7 +187,7 @@ class B2S_Post_Item {
                 $addInnnerJoinLeftJoinWhereNetwork = ((int) $this->searchShowByNetwork != 0) ? ' b.`network_id` =' . $this->searchShowByNetwork . ' AND ' : '';
 
 
-                $sqlPosts = "SELECT posts.`ID`, posts.`post_author`,posts.`post_type`,posts.`post_title`, " . $select . ", filter.`id` 
+                $sqlPosts = "SELECT DISTINCT posts.`ID`, posts.`post_author`,posts.`post_type`,posts.`post_title`, " . $select . ", filter.`id` 
                             FROM `$wpdb->posts` posts $leftJoin $leftJoin2
                                 INNER JOIN(
                                         SELECT a.`id`,$selectInnerJoin, a.`blog_user_id`, a.`post_id`
@@ -199,7 +201,7 @@ class B2S_Post_Item {
                 $this->postData = $wpdb->get_results($sqlPosts);
 
                 if ($this->type == 'publish' || $this->type == 'notice' || $this->type == 'approve') {
-                    $sqlPostsTotal = "SELECT COUNT(posts.`ID`)
+                    $sqlPostsTotal = "SELECT DISTINCT COUNT(posts.`ID`)
                             FROM `$wpdb->posts` posts $leftJoin $leftJoin2
                                 INNER JOIN(
                                         SELECT a.`post_id`, a.`blog_user_id`
@@ -212,7 +214,7 @@ class B2S_Post_Item {
                     //for Calender (mark Event)
                 } else {
                     $where = " a.`hide` = 0 AND (a.`sched_type` != 3 OR (a.`sched_type` = 3 AND a.`publish_date` = '0000-00-00 00:00:00')) AND ((a.`sched_date_utc` != '0000-00-00 00:00:00' AND a.`post_for_approve` = 0)OR (a.`sched_date_utc` >= '" . gmdate('Y-m-d H:i:s') . "' AND a.`post_for_approve` = 1)) AND a.`publish_date`= '0000-00-00 00:00:00' $addNotAdminPosts  ORDER BY a.`sched_date` " . $sortType;
-                    $sqlPostsTotal = "SELECT posts.`ID`, DATE_FORMAT(filter.`sched_date`,'%Y-%m-%d') AS sched
+                    $sqlPostsTotal = "SELECT DISTINCT posts.`ID`, DATE_FORMAT(filter.`sched_date`,'%Y-%m-%d') AS sched
                             FROM `$wpdb->posts` posts $leftJoin $leftJoin2
                                 INNER JOIN(
                                         SELECT a.`post_id`, a.`sched_date`, a.`blog_user_id`
@@ -267,7 +269,7 @@ class B2S_Post_Item {
         if ($this->type == 'draft-post') {
             if ($wpdb->get_var("SHOW TABLES LIKE '{$wpdb->prefix}b2s_posts_drafts'") == $wpdb->prefix . 'b2s_posts_drafts') {
                 $sqlPosts = "SELECT {$wpdb->prefix}b2s_posts_drafts.`ID` AS draft_id, posts.`ID`, {$wpdb->prefix}b2s_posts_drafts.`post_id`, {$wpdb->prefix}b2s_posts_drafts.`last_save_date`, {$wpdb->prefix}b2s_posts_drafts.`data`, posts.post_author, posts.post_type, posts.post_title 
-		FROM `$wpdb->posts` posts LEFT JOIN {$wpdb->prefix}b2s_posts_drafts ON {$wpdb->prefix}b2s_posts_drafts.post_id = posts.ID $leftJoin $leftJoin2 $leftJoin3 
+		FROM `$wpdb->posts` posts LEFT JOIN {$wpdb->prefix}b2s_posts_drafts ON {$wpdb->prefix}b2s_posts_drafts.post_id = posts.ID $leftJoin $leftJoin2 $leftJoin3 $leftJoin4
                 WHERE {$wpdb->prefix}b2s_posts_drafts.`blog_user_id` = " . B2S_PLUGIN_BLOG_USER_ID . " 
                 AND {$wpdb->prefix}b2s_posts_drafts.`save_origin` = 0 
                 AND $postTypes 
@@ -278,7 +280,7 @@ class B2S_Post_Item {
                 $this->postData = $wpdb->get_results($sqlPosts);
 
                 $sqlPostsTotal = "SELECT COUNT(*)
-		FROM `$wpdb->posts` posts LEFT JOIN {$wpdb->prefix}b2s_posts_drafts ON {$wpdb->prefix}b2s_posts_drafts.post_id = posts.ID $leftJoin $leftJoin2 $leftJoin3 
+		FROM `$wpdb->posts` posts LEFT JOIN {$wpdb->prefix}b2s_posts_drafts ON {$wpdb->prefix}b2s_posts_drafts.post_id = posts.ID $leftJoin $leftJoin2 $leftJoin3 $leftJoin4
 		WHERE {$wpdb->prefix}b2s_posts_drafts.`blog_user_id` = " . B2S_PLUGIN_BLOG_USER_ID . " 
                 AND {$wpdb->prefix}b2s_posts_drafts.`save_origin` = 0                 
                 AND $postTypes 
@@ -291,7 +293,7 @@ class B2S_Post_Item {
         if ($this->type == 'favorites') {
             if ($wpdb->get_var("SHOW TABLES LIKE '{$wpdb->prefix}b2s_posts_favorites'") == $wpdb->prefix . 'b2s_posts_favorites') {
                 $sqlPosts = "SELECT DISTINCT {$wpdb->prefix}b2s_posts_favorites.`ID` AS favorite_id, posts.`ID`, {$wpdb->prefix}b2s_posts_favorites.`post_id`, posts.post_author, posts.post_type, posts.post_title, posts.post_date, posts.post_status, b2s_drafts.blog_user_id as draft_blog_user_id 
-		FROM `$wpdb->posts` posts LEFT JOIN {$wpdb->prefix}b2s_posts_favorites ON {$wpdb->prefix}b2s_posts_favorites.post_id = posts.ID $leftJoin $leftJoin2 $leftJoin3 
+		FROM `$wpdb->posts` posts LEFT JOIN {$wpdb->prefix}b2s_posts_favorites ON {$wpdb->prefix}b2s_posts_favorites.post_id = posts.ID $leftJoin $leftJoin2 $leftJoin3 $leftJoin4
                 LEFT JOIN ( SELECT post_id, blog_user_id FROM {$wpdb->prefix}b2s_posts_drafts WHERE blog_user_id = " . B2S_PLUGIN_BLOG_USER_ID . " AND save_origin = 0 ) as b2s_drafts ON posts.ID = b2s_drafts.post_id		
                 WHERE {$wpdb->prefix}b2s_posts_favorites.`blog_user_id` = " . B2S_PLUGIN_BLOG_USER_ID . "  
                 AND $postTypes 
@@ -302,7 +304,7 @@ class B2S_Post_Item {
                 $this->postData = $wpdb->get_results($sqlPosts);
 
                 $sqlPostsTotal = "SELECT DISTINCT posts.`ID` 
-		FROM `$wpdb->posts` posts LEFT JOIN {$wpdb->prefix}b2s_posts_favorites ON {$wpdb->prefix}b2s_posts_favorites.post_id = posts.ID $leftJoin $leftJoin2 $leftJoin3 
+		FROM `$wpdb->posts` posts LEFT JOIN {$wpdb->prefix}b2s_posts_favorites ON {$wpdb->prefix}b2s_posts_favorites.post_id = posts.ID $leftJoin $leftJoin2 $leftJoin3 $leftJoin4
 		WHERE {$wpdb->prefix}b2s_posts_favorites.`blog_user_id` = " . B2S_PLUGIN_BLOG_USER_ID . " 
                 AND $postTypes 
                 AND $addSearchType 

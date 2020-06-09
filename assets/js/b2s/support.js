@@ -218,13 +218,3 @@ jQuery(document).on('change', '#b2s-community-terms', function() {
         jQuery('#b2s-community-register').prop("disabled", true);
     }
 });
-
-jQuery(document).on('click', '.b2s-dashoard-btn-phone', function() {
-    if(jQuery('.b2s-support-phone-info').is(':visible')) {
-        jQuery('.b2s-support-phone-info').hide();
-        jQuery('.b2s-support-phone-number').show();
-    } else {
-        jQuery('.b2s-support-phone-number').hide();
-        jQuery('.b2s-support-phone-info').show();
-    }
-});

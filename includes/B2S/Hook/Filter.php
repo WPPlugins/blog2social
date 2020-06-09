@@ -11,4 +11,17 @@ class B2S_Hook_Filter{
         return '';
     }
     
+    function get_wp_post_hashtag($post_id = 0, $post_type = '') {
+        $keywords = wp_get_post_tags((int) $post_id);
+        if (($keywords == false || empty($keywords))) {
+            if(taxonomy_exists($post_type . '_tag')) {
+                $keywords = wp_get_post_terms((int) $post_id, $post_type . '_tag');
+            } elseif(taxonomy_exists($post_type . '-tag')) {
+                $keywords = wp_get_post_terms((int) $post_id, $post_type . '-tag');
+            }
+        }
+        $wp_hashtags = apply_filters('b2s_filter_wp_post_hashtag', $keywords, $post_id);
+        return $wp_hashtags;
+    }
+    
 }

@@ -1775,6 +1775,9 @@ class Ajax_Post {
                                 'limit' => $limit
                             )
                         );
+                        if((int) $_POST['networkId'] == 12) {
+                            $new_template[$type]['addLink'] = ((isset($data['addLink']) && $data['addLink'] == 'false') ? false : true);
+                        }
                     }
 
                     $post_template[$_POST['networkId']] = $new_template;
@@ -2191,10 +2194,8 @@ class Ajax_Post {
                                             }
                                         }
                                     }
-                                    $keywords = get_the_tags((int) $postId);
-                                    if (($keywords == false || empty($keywords)) && taxonomy_exists(get_post_type((int) $postId) . '_tag')) {
-                                        $keywords = get_the_terms((int) $postId, get_post_type((int) $postId) . '_tag');
-                                    }
+                                    $hook_filter = new B2S_Hook_Filter();
+                                    $keywords = $hook_filter->get_wp_post_hashtag((int) $postId, get_post_type((int) $postId));
                                     $rePost->setPostData($postId, $title, $content, $excerpt, $url, $imageUrl, $keywords);
 
                                     //calculate Post Start Date
@@ -2242,7 +2243,7 @@ class Ajax_Post {
                     }
                     $postIdsString = substr($postIdsString, 0, -1);
                     global $wpdb;
-                    $sql = $wpdb->prepare("SELECT id FROM {$wpdb->prefix}b2s_posts WHERE sched_type = 5 AND hide = 0 AND publish_date = '0000-00-00 00:00:00' AND blog_user_id = %d AND post_id IN ($postIdsString)", B2S_PLUGIN_BLOG_USER_ID);
+                    $sql = $wpdb->prepare("SELECT id FROM {$wpdb->prefix}b2s_posts WHERE sched_type = %d AND hide = %d AND publish_date = %s AND blog_user_id = %d AND post_id IN ($postIdsString)", 5, 0, '0000-00-00 00:00:00', B2S_PLUGIN_BLOG_USER_ID);
                     $result = $wpdb->get_results($sql);
                     if(is_array($result) && !empty($result)) {
                         $b2sPostIds = array();

@@ -15,6 +15,7 @@ class B2S_Network_Item {
     private $options;
     private $userSchedData; // >5.1.0
     private $userSchedDataOld; // <5.1.0
+    private $previewImage;
 
     public function __construct($load = true) {
         $this->mandantenId = array(-1, 0); //All,Default
@@ -35,6 +36,7 @@ class B2S_Network_Item {
             $this->networkKindName = unserialize(B2S_PLUGIN_NETWORK_KIND);
             $this->lang = substr(B2S_LANGUAGE, 0, 2);
         }
+        $this->previewImage = plugins_url('/assets/images/no-image.png', B2S_PLUGIN_FILE);
     }
 
     public function getData() {
@@ -537,7 +539,7 @@ class B2S_Network_Item {
         return $html;
     }
 
-    public function getEditTemplateForm($networkId) {
+    public function getEditTemplateForm($networkId) {        
         require_once(B2S_PLUGIN_DIR . 'includes/Options.php');
         $options = new B2S_Options(get_current_user_id());
         $post_template = $options->_getOption("post_template");
@@ -558,6 +560,37 @@ class B2S_Network_Item {
         $html .= '<div class="alert alert-success b2s-edit-template-load-default-failed" style="display: none;">' . esc_html__('Failed to load the default template', 'blog2social') . '</div>';
         $html .= '</div>';
         $html .= '</div>';
+        $post = wp_get_recent_posts(array(
+            'numberposts' => 1,
+            'post_status' => 'publish'
+        ));
+        if(isset($post[0]['ID']) && isset($post[0]['post_content']) && isset($post[0]['post_title']) && isset($post[0]['post_excerpt']) && isset($post[0]['post_author'])) {
+            $post_tags = wp_get_post_tags($post[0]['ID']);
+            $tags = '';
+            if($post_tags != false && !empty($post_tags)){
+                foreach ($post_tags as $tag) {
+                    $tags .= '#'.$tag->name.' ';
+                }
+                substr($tags, 0, -1);
+            }
+            $post_author = get_userdata($post[0]['post_author']);
+            $author = '';
+            if(isset($post_author->display_name) && !empty($post_author->display_name)) {
+                $author = $post_author->display_name;
+            }
+            $image_url = wp_get_attachment_url(get_post_thumbnail_id((int) $post[0]['ID']));
+            if($image_url != false && !empty($image_url)) {
+                $this->previewImage = $image_url;
+            }
+            $html .= '<input type="hidden" id="b2s_use_post" value="true">';
+            $html .= '<input type="hidden" id="b2s_post_content" value="'.strip_tags($post[0]['post_content']).'">';
+            $html .= '<input type="hidden" id="b2s_post_excerpt" value="'.strip_tags($post[0]['post_excerpt']).'">';
+            $html .= '<input type="hidden" id="b2s_post_title" value="'.strip_tags($post[0]['post_title']).'">';
+            $html .= '<input type="hidden" id="b2s_post_author" value="'.$author.'">';
+            $html .= '<input type="hidden" id="b2s_post_keywords" value="'.$tags.'">';
+        } else {
+            $html .= '<input type="hidden" id="b2s_use_post" value="false">';
+        }
         if (B2S_PLUGIN_USER_VERSION < 1) {
             $html .= '<div class="row">';
             $html .= '<div class="col-sm-12">';
@@ -611,7 +644,7 @@ class B2S_Network_Item {
             $html .= '</div>';
         }
         $html .= '</div>';
-        $html .= '</div>';
+        $html .= '</div>';        
 
         return $html;
     }
@@ -673,19 +706,30 @@ class B2S_Network_Item {
                 . '<button type="button" draggable="true" class="btn btn-primary btn-xs b2s-edit-template-content-post-author b2s-edit-template-content-post-item" data-network-type="' . esc_attr($networkType) . '">{AUTHOR}</button>'
                 . '<button type="button" class="btn btn-primary btn-xs b2s-edit-template-content-clear-btn pull-right" data-network-type="' . esc_attr($networkType) . '">' . esc_html__('clear', 'blog2social') . '</button>'
                 . '</div>';
-        $content .= '<textarea class="b2s-edit-template-post-content" style="width: 100%;" data-network-type="' . esc_attr($networkType) . '" ' . ((B2S_PLUGIN_USER_VERSION < 1) ? 'readonly="true"' : '') . '>' . esc_html($schema[$networkType]['content']) . '</textarea>';
+        $content .= '<textarea class="b2s-edit-template-post-content" style="width: 100%;" data-network-type="' . esc_attr($networkType) . '" ' . ((B2S_PLUGIN_USER_VERSION < 1) ? 'readonly="true"' : '') . '>' . esc_html(stripslashes($schema[$networkType]['content'])) . '</textarea>';
         $content .= '<input class="b2s-edit-template-content-selection-start" data-network-type="' . esc_attr($networkType) . '" type="hidden" value="0">';
         $content .= '<input class="b2s-edit-template-content-selection-end" data-network-type="' . esc_attr($networkType) . '" type="hidden" value="0">';
         $content .= '</div>';
         $content .= '</div>';
         $content .= '<div class="row">';
         $content .= '<div class="col-md-12 b2s-edit-template-link-info">';
-        $content .= '<i class="glyphicon glyphicon-info-sign"></i> ' . esc_html__('The link will be added automatically at the end of the post.', 'blog2social');
+        if($networkId != 12) {
+            $content .= '<i class="glyphicon glyphicon-info-sign"></i> ' . esc_html__('The link will be added automatically at the end of the post.', 'blog2social');
+            $content .= '<br>';
+        }
         if ((int) $limit != 0) {
-            $content .= '<br><i class="glyphicon glyphicon-info-sign"></i> ' . esc_html(__('Network limit', 'blog2social') . ': ' . $limit . ' ' . __('characters', 'blog2social'));
+            $content .= '<input type="hidden" class="b2s-edit-template-limit" value="' . $limit . '">';
+            $content .= '<i class="glyphicon glyphicon-info-sign"></i> ' . esc_html(__('Network limit', 'blog2social') . ': ' . $limit . ' ' . __('characters', 'blog2social'));
         }
         $content .= '</div>';
         $content .= '</div>';
+        if($networkId == 12) {
+            $content .= '<div class="row">';
+            $content .= '<div class="col-md-12">';
+            $content .= '<input class="b2s-edit-template-enable-link" data-network-type="' . esc_attr($networkType) . '" type="checkbox" '.((isset($schema[$networkType]['addLink']) && $schema[$networkType]['addLink'] == false) ? '' : 'checked="checked"').' id="b2s-edit-template-enable-link"><label for="b2s-edit-template-enable-link"> ' . esc_html__('Add Link to the end of the post', 'blog2social') . '</label>';
+            $content .= '</div>';
+            $content .= '</div>';
+        }
         $content .= '<br>';
         $content .= '<div class="row">';
         $content .= '<div class="col-md-12 media-heading">';
@@ -747,7 +791,7 @@ class B2S_Network_Item {
                 $preview .= '</div>';
                 $preview .= '<div class="row">';
                 $preview .= '<div class="col-sm-12 b2s-edit-template-preview-image-border-1">';
-                $preview .= '<img class="b2s-edit-template-preview-link-image b2s-edit-template-preview-link-image-1" src="' . plugins_url('/assets/images/no-image.png', B2S_PLUGIN_FILE) . '">';
+                $preview .= '<img class="b2s-edit-template-preview-link-image b2s-edit-template-preview-link-image-1" src="' . $this->previewImage . '">';
                 $preview .= '</div>';
                 $preview .= '</div>';
                 $preview .= '<div class="row">';
@@ -765,7 +809,7 @@ class B2S_Network_Item {
                 $preview .= '</div>';
                 $preview .= '<div class="row">';
                 $preview .= '<div class="col-sm-12 b2s-edit-template-preview-image-border-1">';
-                $preview .= '<img class="b2s-edit-template-preview-image-image b2s-edit-template-preview-image-image-1" src="' . plugins_url('/assets/images/no-image.png', B2S_PLUGIN_FILE) . '">';
+                $preview .= '<img class="b2s-edit-template-preview-image-image b2s-edit-template-preview-image-image-1" src="' . $this->previewImage . '">';
                 $preview .= '</div>';
                 $preview .= '</div>';
                 $preview .= '</div>';
@@ -782,7 +826,7 @@ class B2S_Network_Item {
                 $preview .= '<div class="col-sm-2">';
                 $preview .= '<span class="b2s-edit-template-section-headline">' . esc_html__('Preview', 'blog2social') . ':</span>';
                 $preview .= '</div>';
-                $preview .= '<div class="col-sm-8">';
+                $preview .= '<div class="col-sm-8 b2s-edit-template-preview-border b2s-edit-template-preview-border-2">';
                 $preview .= '<div class="row">';
                 $preview .= '<div class="col-sm-2">';
                 $preview .= '<img class="b2s-edit-template-preview-profile-img-2" src="' . plugins_url('/assets/images/b2s@64.png', B2S_PLUGIN_FILE) . '">';
@@ -799,17 +843,32 @@ class B2S_Network_Item {
                 $preview .= '<span class="b2s-edit-template-preview-content b2s-edit-template-preview-content-2" data-network-type="' . esc_attr($networkType) . '">' . preg_replace("/\n/", "<br>", esc_html($schema[$networkType]['content'])) . '</span>';
                 $preview .= '</div>';
                 $preview .= '</div>';
-                $preview .= '<div class="row b2s-edit-template-preview-link-meta-box-2">';
-                $preview .= '<div class="col-sm-3 b2s-edit-template-preview-link-meta-box-image-2">';
-                $preview .= '<img class="b2s-edit-template-preview-link-image b2s-edit-template-preview-link-image-2" src="' . plugins_url('/assets/images/no-image.png', B2S_PLUGIN_FILE) . '">';
-                $preview .= '</div>';
-                $preview .= '<div class="col-sm-9" style="padding-top: 12px;">';
-                $preview .= '<span>' . esc_html($title) . '</span><br>';
-                $preview .= '<span class="b2s-edit-template-preview-link-meta-box-desc-2">' . esc_html($desc) . '</span><br>';
-                $preview .= '<span class="b2s-edit-template-preview-link-meta-box-domain-2">' . esc_html($domain) . '</span>';
-                $preview .= '</div>';
-                $preview .= '</div>';
-                $preview .= '</div>';
+                $blogOptions = new B2S_Options(0, 'B2S_PLUGIN_GENERAL_OPTIONS');
+                if($blogOptions->_getOption('card_default_type') == 0) {
+                    $preview .= '<div class="row b2s-edit-template-preview-link-meta-box-2">';
+                    $preview .= '<div class="col-sm-3 b2s-edit-template-preview-link-meta-box-image-2">';
+                    $preview .= '<img class="b2s-edit-template-preview-link-image b2s-edit-template-preview-link-image-2" src="' . $this->previewImage . '">';
+                    $preview .= '</div>';
+                    $preview .= '<div class="col-sm-9" style="padding-top: 12px;">';
+                    $preview .= '<span>' . esc_html($title) . '</span><br>';
+                    $preview .= '<span class="b2s-edit-template-preview-link-meta-box-desc-2">' . esc_html($desc) . '</span><br>';
+                    $preview .= '<span class="b2s-edit-template-preview-link-meta-box-domain-2">' . esc_html($domain) . '</span>';
+                    $preview .= '</div>';
+                    $preview .= '</div>';
+                    $preview .= '</div>';
+                } else {
+                    $preview .= '<div class="row b2s-edit-template-preview-link-meta-box-2">';
+                    $preview .= '<div class="col-sm-12 b2s-edit-template-preview-link-meta-box-image-2-big">';
+                    $preview .= '<img class="b2s-edit-template-preview-link-image b2s-edit-template-preview-link-image-2-big" src="' . $this->previewImage . '">';
+                    $preview .= '</div>';
+                    $preview .= '<div class="col-sm-12">';
+                    $preview .= '<span>' . esc_html($title) . '</span><br>';
+                    $preview .= '<span class="b2s-edit-template-preview-link-meta-box-desc-2">' . esc_html($desc) . '</span><br>';
+                    $preview .= '<span class="b2s-edit-template-preview-link-meta-box-domain-2">' . esc_html($domain) . '</span>';
+                    $preview .= '</div>';
+                    $preview .= '</div>';
+                    $preview .= '</div>';
+                }
                 $preview .= '<div class="b2s-edit-template-image-preview" data-network-type="' . esc_attr($networkType) . '" ' . (((int) $schema[$networkType]['format'] == 1) ? '' : 'style="display: none;"') . '>';
                 $preview .= '<div class="row">';
                 $preview .= '<div class="col-sm-12">';
@@ -818,7 +877,7 @@ class B2S_Network_Item {
                 $preview .= '</div>';
                 $preview .= '<div class="row">';
                 $preview .= '<div class="col-sm-12">';
-                $preview .= '<img class="b2s-edit-template-preview-image-image b2s-edit-template-preview-image-image-2" src="' . plugins_url('/assets/images/no-image.png', B2S_PLUGIN_FILE) . '">';
+                $preview .= '<img class="b2s-edit-template-preview-image-image b2s-edit-template-preview-image-image-2" src="' . $this->previewImage . '">';
                 $preview .= '</div>';
                 $preview .= '</div>';
                 $preview .= '</div>';
@@ -853,7 +912,7 @@ class B2S_Network_Item {
                 $preview .= '</div>';
                 $preview .= '<div class="row">';
                 $preview .= '<div class="col-sm-12 b2s-edit-template-preview-image-border-3">';
-                $preview .= '<img class="b2s-edit-template-preview-link-image b2s-edit-template-preview-link-image-3" src="' . plugins_url('/assets/images/no-image.png', B2S_PLUGIN_FILE) . '">';
+                $preview .= '<img class="b2s-edit-template-preview-link-image b2s-edit-template-preview-link-image-3" src="' . $this->previewImage . '">';
                 $preview .= '</div>';
                 $preview .= '</div>';
                 $preview .= '<div class="row b2s-edit-template-preview-link-meta-box-3">';
@@ -871,7 +930,7 @@ class B2S_Network_Item {
                 $preview .= '</div>';
                 $preview .= '<div class="row">';
                 $preview .= '<div class="col-sm-12 b2s-edit-template-preview-image-border-3">';
-                $preview .= '<img class="b2s-edit-template-preview-image-image b2s-edit-template-preview-image-image-3" src="' . plugins_url('/assets/images/no-image.png', B2S_PLUGIN_FILE) . '">';
+                $preview .= '<img class="b2s-edit-template-preview-image-image b2s-edit-template-preview-image-image-3" src="' . $this->previewImage . '">';
                 $preview .= '</div>';
                 $preview .= '</div>';
                 $preview .= '</div>';
@@ -900,8 +959,8 @@ class B2S_Network_Item {
                 $preview .= '</div>';
                 $preview .= '<div class="row">';
                 $preview .= '<div class="col-sm-12 b2s-edit-template-preview-image-border-12">';
-                $preview .= '<img class="b2s-edit-template-preview-image-12 b2s-edit-template-link-preview b2s-edit-template-image-frame" data-network-type="' . esc_attr($networkType) . '" ' . (((int) $schema[$networkType]['format'] == 0) ? '' : 'style="display: none;"') . ' src="' . plugins_url('/assets/images/no-image.png', B2S_PLUGIN_FILE) . '">';
-                $preview .= '<img class="b2s-edit-template-preview-image-12 b2s-edit-template-image-preview b2s-edit-template-image-cut" data-network-type="' . esc_attr($networkType) . '" ' . (((int) $schema[$networkType]['format'] == 1) ? '' : 'style="display: none;"') . ' src="' . plugins_url('/assets/images/no-image.png', B2S_PLUGIN_FILE) . '">';
+                $preview .= '<img class="b2s-edit-template-preview-image-12 b2s-edit-template-link-preview b2s-edit-template-image-frame" data-network-type="' . esc_attr($networkType) . '" ' . (((int) $schema[$networkType]['format'] == 0) ? '' : 'style="display: none;"') . ' src="' . $this->previewImage . '">';
+                $preview .= '<img class="b2s-edit-template-preview-image-12 b2s-edit-template-image-preview b2s-edit-template-image-cut" data-network-type="' . esc_attr($networkType) . '" ' . (((int) $schema[$networkType]['format'] == 1) ? '' : 'style="display: none;"') . ' src="' . $this->previewImage . '">';
                 $preview .= '</div>';
                 $preview .= '</div>';
                 $preview .= '<div class="row">';
@@ -939,7 +998,7 @@ class B2S_Network_Item {
                 $preview .= '</div>';
                 $preview .= '<div class="row">';
                 $preview .= '<div class="col-sm-4 b2s-edit-template-preview-image-border-19">';
-                $preview .= '<img class="b2s-edit-template-preview-link-image b2s-edit-template-preview-link-image-19" src="' . plugins_url('/assets/images/no-image.png', B2S_PLUGIN_FILE) . '">';
+                $preview .= '<img class="b2s-edit-template-preview-link-image b2s-edit-template-preview-link-image-19" src="' . $this->previewImage . '">';
                 $preview .= '</div>';
                 $preview .= '<div class="col-sm-8 b2s-edit-template-preview-link-meta-box-19">';
                 $preview .= '<span class="b2s-edit-template-preview-link-meta-box-title-19">' . esc_html($title) . '</span><br>';
@@ -956,13 +1015,251 @@ class B2S_Network_Item {
                 $preview .= '</div>';
                 $preview .= '<div class="row">';
                 $preview .= '<div class="col-sm-12 b2s-edit-template-preview-image-border-19">';
-                $preview .= '<img class="b2s-edit-template-preview-image-image b2s-edit-template-preview-image-image-19" src="' . plugins_url('/assets/images/no-image.png', B2S_PLUGIN_FILE) . '">';
+                $preview .= '<img class="b2s-edit-template-preview-image-image b2s-edit-template-preview-image-image-19" src="' . $this->previewImage . '">';
                 $preview .= '</div>';
                 $preview .= '</div>';
                 $preview .= '</div>';
                 $preview .= '<div class="row">';
                 $preview .= '<div class="col-sm-12">';
                 $preview .= '<img class="b2s-edit-template-preview-like-icons-19" src="' . plugins_url('/assets/images/settings/like-icons-19.png', B2S_PLUGIN_FILE) . '">';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                break;
+            case '6':
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-12">';
+                $preview .= '<span class="b2s-edit-template-section-headline">' . esc_html__('Preview', 'blog2social') . ':</span>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-1">';
+                $preview .= '</div>';
+                $preview .= '<div class="col-sm-10 offset-sm-1 b2s-edit-template-preview-border b2s-edit-template-preview-border-6">';
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-6">';
+                $preview .= '<img class="b2s-edit-template-preview-image-image b2s-edit-template-preview-image-6" src="' . $this->previewImage . '">';
+                $preview .= '</div>';
+                $preview .= '<div class="col-sm-6">';
+                $preview .= '<p class="b2s-edit-template-preview-title b2s-edit-template-preview-title-6" data-network-type="' . esc_attr($networkType) . '">TITLE</p>';
+                $preview .= '<p class="b2s-edit-template-preview-content" data-network-type="' . esc_attr($networkType) . '">' . preg_replace("/\n/", "<br>", esc_html($schema[$networkType]['content'])) . '</p>';
+                $preview .= '<div class="row" style="margin-top: 40px;">';
+                $preview .= '<div class="col-sm-2 b2s-pr-0">';
+                $preview .= '<img class="b2s-edit-template-preview-profile-img-6" src="' . plugins_url('/assets/images/b2s@64.png', B2S_PLUGIN_FILE) . '">';
+                $preview .= '</div>';
+                $preview .= '<div class="col-sm-10 b2s-pl-0">';
+                $preview .= '<span class="b2s-edit-template-preview-profile-name-6">Blog2Social</span>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                break;
+            case '17':
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-2">';
+                $preview .= '<span class="b2s-edit-template-section-headline">' . esc_html__('Preview', 'blog2social') . ':</span>';
+                $preview .= '</div>';
+                $preview .= '<div class="col-sm-8 b2s-edit-template-preview-border b2s-edit-template-preview-border-17">';
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-2">';
+                $preview .= '<img class="b2s-edit-template-preview-profile-img-17" src="' . plugins_url('/assets/images/b2s@64.png', B2S_PLUGIN_FILE) . '">';
+                $preview .= '</div>';
+                $preview .= '<div class="col-sm-10">';
+                $preview .= '<span class="b2s-edit-template-preview-profile-name-17">Blog2Social</span>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '<div class="b2s-edit-template-link-preview" data-network-type="' . esc_attr($networkType) . '" ' . (((int) $schema[$networkType]['format'] == 0) ? '' : 'style="display: none;"') . '>';
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-12 b2s-edit-template-preview-content-17">';
+                $preview .= '<span class="b2s-edit-template-preview-content" data-network-type="' . esc_attr($networkType) . '">' . preg_replace("/\n/", "<br>", esc_html($schema[$networkType]['content'])) . '</span>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '<div class=" col-md-12 b2s-link-preview-17">';
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-12 b2s-edit-template-preview-image-border-17">';
+                $preview .= '<img class="b2s-edit-template-preview-link-image b2s-edit-template-preview-link-image-1" src="' . $this->previewImage . '">';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-12 b2s-edit-template-preview-link-meta-box-17">';
+                $preview .= '<span class="b2s-edit-template-preview-link-title">' . esc_html($title) . '</span><br>';
+                $preview .= '<span class="b2s-edit-template-preview-link-link-17">' . esc_html($domain) . '</span>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '<div class="b2s-edit-template-image-preview" data-network-type="' . esc_attr($networkType) . '" ' . (((int) $schema[$networkType]['format'] == 1) ? '' : 'style="display: none;"') . '>';
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-12 b2s-edit-template-preview-content-17">';
+                $preview .= '<span class="b2s-edit-template-preview-content" data-network-type="' . esc_attr($networkType) . '">' . preg_replace("/\n/", "<br>", esc_html($schema[$networkType]['content'])) . '</span>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-12 b2s-edit-template-preview-image-border-17">';
+                $preview .= '<img class="b2s-edit-template-preview-image-image b2s-edit-template-preview-image-image-17" src="' . $this->previewImage . '">';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-12">';
+                $preview .= '<img class="b2s-edit-template-preview-like-icons-17" src="' . plugins_url('/assets/images/settings/like-icons-17.png', B2S_PLUGIN_FILE) . '">';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                break;
+            case '16':
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-2">';
+                $preview .= '<span class="b2s-edit-template-section-headline">' . esc_html__('Preview', 'blog2social') . ':</span>';
+                $preview .= '</div>';
+                $preview .= '<div class="col-sm-8 b2s-edit-template-preview-border b2s-edit-template-preview-border-16">';
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-2">';
+                $preview .= '<img class="b2s-edit-template-preview-profile-img-16" src="' . plugins_url('/assets/images/b2s@64.png', B2S_PLUGIN_FILE) . '">';
+                $preview .= '</div>';
+                $preview .= '<div class="col-sm-10">';
+                $preview .= '<span class="b2s-edit-template-preview-profile-name-16">Blog2Social</span>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '<p class="b2s-edit-template-preview-title b2s-edit-template-preview-title-16" data-network-type="' . esc_attr($networkType) . '">TITLE</p>';
+                $preview .= '<p class="b2s-edit-template-preview-content" data-network-type="' . esc_attr($networkType) . '">' . preg_replace("/\n/", "<br>", esc_html($schema[$networkType]['content'])) . '</p>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                break;
+            case '7':
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-2">';
+                $preview .= '<span class="b2s-edit-template-section-headline">' . esc_html__('Preview', 'blog2social') . ':</span>';
+                $preview .= '</div>';
+                $preview .= '<div class="col-sm-8 b2s-edit-template-preview-border b2s-edit-template-preview-border-7">';
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-2">';
+                $preview .= '<img class="b2s-edit-template-preview-profile-img-7" src="' . plugins_url('/assets/images/b2s@64.png', B2S_PLUGIN_FILE) . '">';
+                $preview .= '</div>';
+                $preview .= '<div class="col-sm-10">';
+                $preview .= '<span class="b2s-edit-template-preview-profile-name-7">Blog2Social</span>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '<div class="b2s-edit-template-image-preview" data-network-type="' . esc_attr($networkType) . '">';
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-12 b2s-edit-template-preview-image-border-7">';
+                $preview .= '<img class="b2s-edit-template-preview-image-image b2s-edit-template-preview-image-image-7" src="' . $this->previewImage . '">';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-12 b2s-edit-template-preview-content-7">';
+                $preview .= '<span class="b2s-edit-template-preview-content" data-network-type="' . esc_attr($networkType) . '">' . preg_replace("/\n/", "<br>", esc_html($schema[$networkType]['content'])) . '</span>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-12">';
+                $preview .= '<img class="b2s-edit-template-preview-like-icons-7" src="' . plugins_url('/assets/images/settings/like-icons-7.png', B2S_PLUGIN_FILE) . '">';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                break;
+            case '9':
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-2">';
+                $preview .= '<span class="b2s-edit-template-section-headline">' . esc_html__('Preview', 'blog2social') . ':</span>';
+                $preview .= '</div>';
+                $preview .= '<div class="col-sm-8 b2s-edit-template-preview-border b2s-edit-template-preview-border-9">';
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-12">';
+                $preview .= '<span class="b2s-edit-template-preview-title b2s-edit-template-preview-title-9" data-network-type="' . esc_attr($networkType) . '">TITLE</span><br>';
+                $preview .= '<span class="b2s-edit-template-preview-link b2s-edit-template-preview-link-9">' . esc_html($domain) . '</span><br>';
+                $preview .= '<span class="b2s-edit-template-preview-content b2s-edit-template-preview-content-9" data-network-type="' . esc_attr($networkType) . '">' . preg_replace("/\n/", "<br>", esc_html($schema[$networkType]['content'])) . '</span>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                break;
+            case '4':
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-2">';
+                $preview .= '<span class="b2s-edit-template-section-headline">' . esc_html__('Preview', 'blog2social') . ':</span>';
+                $preview .= '</div>';
+                $preview .= '<div class="col-sm-8 b2s-edit-template-preview-border b2s-edit-template-preview-border-4">';
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-12">';
+                $preview .= '<span class="b2s-edit-template-preview-title b2s-edit-template-preview-title-4" data-network-type="' . esc_attr($networkType) . '">TITLE</span><br>';
+                $preview .= '<span class="b2s-edit-template-preview-link b2s-edit-template-preview-link-4">' . esc_html($domain) . '</span><br>';
+                $preview .= '<span class="b2s-edit-template-preview-content b2s-edit-template-preview-content-4" data-network-type="' . esc_attr($networkType) . '">' . preg_replace("/\n/", "<br>", esc_html($schema[$networkType]['content'])) . '</span>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                break;
+            case '14':
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-2">';
+                $preview .= '<span class="b2s-edit-template-section-headline">' . esc_html__('Preview', 'blog2social') . ':</span>';
+                $preview .= '</div>';
+                $preview .= '<div class="col-sm-8 b2s-edit-template-preview-border">';
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-12">';
+                $preview .= '<p class="b2s-edit-template-preview-title b2s-edit-template-preview-title-14" data-network-type="' . esc_attr($networkType) . '">TITLE</p><br>';
+                $preview .= '<img class="b2s-edit-template-preview-image-image b2s-edit-template-preview-image-image-14" src="' . $this->previewImage . '"><br>';
+                $preview .= '<p class="b2s-edit-template-preview-content b2s-edit-template-preview-content-14" data-network-type="' . esc_attr($networkType) . '">' . preg_replace("/\n/", "<br>", esc_html($schema[$networkType]['content'])) . '</p>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                break;
+            case '11':
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-2">';
+                $preview .= '<span class="b2s-edit-template-section-headline">' . esc_html__('Preview', 'blog2social') . ':</span>';
+                $preview .= '</div>';
+                $preview .= '<div class="col-sm-8 b2s-edit-template-preview-border">';
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-12">';
+                $preview .= '<p class="b2s-edit-template-preview-title b2s-edit-template-preview-title-11" data-network-type="' . esc_attr($networkType) . '">TITLE</p><br>';
+                $preview .= '<p class="b2s-edit-template-preview-content b2s-edit-template-preview-content-11" data-network-type="' . esc_attr($networkType) . '">' . preg_replace("/\n/", "<br>", esc_html($schema[$networkType]['content'])) . '</p>';
+                $preview .= '<img class="b2s-edit-template-preview-image-image b2s-edit-template-preview-image-image-11" src="' . $this->previewImage . '">';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                break;
+            case '18':
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-2">';
+                $preview .= '<span class="b2s-edit-template-section-headline">' . esc_html__('Preview', 'blog2social') . ':</span>';
+                $preview .= '</div>';
+                $preview .= '<div class="col-sm-8 b2s-edit-template-preview-border b2s-edit-template-preview-border-18">';
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-2">';
+                $preview .= '<img class="b2s-edit-template-preview-profile-img-18" src="' . plugins_url('/assets/images/b2s@64.png', B2S_PLUGIN_FILE) . '">';
+                $preview .= '</div>';
+                $preview .= '<div class="col-sm-10">';
+                $preview .= '<span class="b2s-edit-template-preview-profile-name-18">Blog2Social</span>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                $preview .= '<img class="b2s-edit-template-preview-image-image b2s-edit-template-preview-image-image-17" src="' . $this->previewImage . '">';
+                $preview .= '<p class="b2s-edit-template-preview-content" data-network-type="' . esc_attr($networkType) . '">' . preg_replace("/\n/", "<br>", esc_html($schema[$networkType]['content'])) . '</p>';
+                $preview .= '</div>';
+                $preview .= '</div>';
+                break;
+            case '15':
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-2">';
+                $preview .= '<span class="b2s-edit-template-section-headline">' . esc_html__('Preview', 'blog2social') . ':</span>';
+                $preview .= '</div>';
+                $preview .= '<div class="col-sm-8 b2s-edit-template-preview-border">';
+                $preview .= '<div class="row">';
+                $preview .= '<div class="col-sm-8">';
+                $preview .= '<p class="b2s-edit-template-preview-title b2s-edit-template-preview-title-15" data-network-type="' . esc_attr($networkType) . '">TITLE</p>';
+                $preview .= '<a class="b2s-edit-template-preview-link b2s-edit-template-preview-link-15" data-network-type="' . esc_attr($networkType) . '">' . $domain . '</a>';
+                $preview .= '</div>';
+                $preview .= '<div class="col-sm-4">';
+                $preview .= '<img class="b2s-edit-template-preview-image-image b2s-edit-template-preview-image-image-15" src="' . $this->previewImage . '">';
                 $preview .= '</div>';
                 $preview .= '</div>';
                 $preview .= '</div>';

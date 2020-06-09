@@ -413,7 +413,7 @@ class B2S_Util {
                 return trim($text);
             }
             $stops = array('.', ':');
-            $min = (int) $count / 2;
+            $min = 10;
             $cleanTruncateWord = true;
             $max = ($max !== false) ? ($max - $min) : ($min - 1);
             if (mb_strlen($text, 'UTF-8') < $max) {
