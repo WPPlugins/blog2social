@@ -175,6 +175,15 @@ class B2S_Ship_Item {
                 } else {
                     if (array_key_exists($data->networkId, $this->post_template)) {
                         $message = $this->getMessagebyTemplate($data);
+                        
+                        //Feature Image Html-Network
+                        if (in_array($data->networkId, $this->allowHtml)) {
+                            $featuredImage = wp_get_attachment_url(get_post_thumbnail_id($this->postId));
+                            if ($featuredImage !== false) {
+                                $title = in_array($data->networkId, $this->allowNoEmoji) ? B2S_Util::remove4byte(B2S_Util::getTitleByLanguage($this->postData->post_title, $this->userLang)) : B2S_Util::getTitleByLanguage($this->postData->post_title, $this->userLang);
+                                $message = '<img class="b2s-post-item-details-image-html-src" src="' . esc_url($featuredImage) . '" alt="' . esc_attr($title) . '"/><br>' . $message;
+                            }
+                        }
                     } else {
                         if (isset($this->setShortTextProfile[$data->networkId]) && (int) $this->setShortTextProfile[$data->networkId] > 0) {
                             //$preContent = ($data->networkId == 2) ? B2S_Util::getTitleByLanguage($this->postData->post_title, $this->userLang) : B2S_Util::prepareContent($this->postId, $this->postData->post_content, $this->postUrl, false, (in_array($data->networkId, $this->allowNoEmoji) ? false : true), $this->userLang);
@@ -191,7 +200,7 @@ class B2S_Ship_Item {
                             $featuredImage = wp_get_attachment_url(get_post_thumbnail_id($this->postId));
                             if ($featuredImage !== false) {
                                 $title = in_array($data->networkId, $this->allowNoEmoji) ? B2S_Util::remove4byte(B2S_Util::getTitleByLanguage($this->postData->post_title, $this->userLang)) : B2S_Util::getTitleByLanguage($this->postData->post_title, $this->userLang);
-                                $message = '<img class="b2s-post-item-details-image-html-src" src="' . esc_url($featuredImage) . '" alt="' . esc_attr($title) . '"/><br />' . $message;
+                                $message = '<img class="b2s-post-item-details-image-html-src" src="' . esc_url($featuredImage) . '" alt="' . esc_attr($title) . '"/><br>' . $message;
                             }
                         }
 

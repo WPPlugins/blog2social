@@ -117,6 +117,11 @@ class B2S_AutoPost {
                 
                 if (in_array($networkId, $this->allowHtml)) {
                     $postData['content'] = preg_replace("/\\n/", "<br>", $postData['content']);
+                    
+                    //Feature Image Html-Network
+                    if (!empty($this->imageUrl)) {
+                        $postData['content'] = '<img src="' . esc_url($this->imageUrl) . '" alt="' . esc_attr($title) . '"/><br>' . $postData['content'];
+                    }
                 }
                 
                 if(isset($tempOptionPostFormat[$networkId][$networkType]['short_text']['limit']) && (int) $tempOptionPostFormat[$networkId][$networkType]['short_text']['limit'] > 0) {
