@@ -634,6 +634,9 @@ class B2S_Loader {
                                                         if ($res !== false && is_array($res)) {
                                                             $ship = true;
                                                             $res = array_merge($res, $defaultPostData);
+                                                            if((int) $value->networkId == 12 && isset($optionPostFormat[12][0]['addLink']) && $optionPostFormat[12][0]['addLink'] === false) {
+                                                                $res['url'] = '';
+                                                            }
                                                             $shareApprove = (isset($value->instant_sharing) && (int) $value->instant_sharing == 1) ? 1 : 0;
                                                             $insert = $autoShare->saveShareData($res, $value->networkId, $value->networkType, $value->networkAuthId, $shareApprove, strip_tags($value->networkUserName));
                                                             
