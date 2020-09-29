@@ -209,11 +209,16 @@ class B2S_Meta {
             $image = $this->options[$type . '_default_image'];
         }
 
-
         if (!empty($image)) {
             if ($this->print) {
                 if ($type == 'og') {
-                    echo '<meta property="og:image" content="' . esc_url(apply_filters('b2s_og_meta_image', $image)) . '"/>' . "\n";
+                    $image_size = getimagesize($image);
+                    $size = "";
+                    if(isset($image_size[0]) && (int) $image_size[0] > 0 && isset($image_size[1]) && (int) $image_size[1] > 0) {
+                        $size = '<meta property="og:image:width" content="' . $image_size[0] . '"/>' . "\n";
+                        $size .= '<meta property="og:image:height" content="' . $image_size[1] . '"/>' . "\n";
+                    }
+                    echo '<meta property="og:image" content="' . esc_url(apply_filters('b2s_og_meta_image', $image)) . '"/>' . "\n" . $size;
                 } else {
                     echo '<meta name="twitter:image" content="' . esc_url(apply_filters('b2s_card_meta_image', $image)) . '"/>' . "\n";
                 }

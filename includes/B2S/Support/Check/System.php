@@ -161,6 +161,7 @@ class B2S_Support_Check_System {
     private function getHotlinkProtection() {
         $image_uri = B2S_PLUGIN_DIR . '/assets/images/b2s/b2s_logo.png';
         $image_url = plugins_url('/assets/images/b2s/b2s_logo.png', B2S_PLUGIN_FILE);
+        $image_url = "https://app-development.blog2social.com/images/29/post/6906.jpg";
         if (file_exists($image_uri)) {
             $result = json_decode(B2S_Api_Post::post(B2S_PLUGIN_API_ENDPOINT, array(
                         "action" => 'checkSysReq',

@@ -92,6 +92,24 @@
                     <br>
                     <center> <?php echo sprintf(__('or <a target="_blank" href="%s">start with free 30-days-trial of Blog2Social Premium</a> (no payment information needed)', 'blog2social'), esc_url('https://service.blog2social.com/trial')); ?> </center>
                 </div>              
+                <div class="modal-body multi-image">
+                    <b><?php esc_html_e('Activate Blog2Social PREMIUM PRO.', 'blog2social') ?></b>
+                    <br>
+                    <?php esc_html_e('With Blog2Social Premium PRO you can post multiple images.', 'blog2social') ?>
+                    <br>
+                    <br>
+                    <?php esc_html_e('Also included:', 'blog2social') ?>
+                    <br>
+                    <span class="glyphicon glyphicon-ok glyphicon-success"></span> <?php esc_html_e('Social media auto-posting and auto-scheduling', 'blog2social') ?><br>
+                    <span class="glyphicon glyphicon-ok glyphicon-success"></span> <?php esc_html_e('Posting to social media pages and groups in Facebook', 'blog2social') ?><br>
+                    <span class="glyphicon glyphicon-ok glyphicon-success"></span> <?php esc_html_e('Sharing on multiple accounts per network', 'blog2social') ?><br>
+                    <span class="glyphicon glyphicon-ok glyphicon-success"></span> <?php esc_html_e('Best Time Scheduler: schedule once, multiple times or recurringly', 'blog2social') ?><br>  
+                    <span class="glyphicon glyphicon-ok glyphicon-success"></span> <?php esc_html_e('Reporting with links to already published posts', 'blog2social') ?><br>  
+                    <br>
+                    <a target="_blank" href="<?php echo esc_url(B2S_Tools::getSupportLink('affiliate')); ?>" class="btn btn-success center-block"><?php esc_html_e('Upgrade to PRO and above', 'blog2social') ?></a>
+                    <br>
+                    <center> <?php echo sprintf(__('or <a target="_blank" href="%s">start with free 30-days-trial of Blog2Social Premium</a> (no payment information needed)', 'blog2social'), esc_url('https://service.blog2social.com/trial')); ?> </center>
+                </div>              
             </div>
         </div>
     </div>
@@ -275,10 +293,10 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="b2s-modal-close close" data-modal-name="#b2sInfoUrlShortenerModal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title"><?php esc_html_e('Bit.ly integration (URL Shortening)', 'blog2social') ?></h4>
+                    <h4 class="modal-title"><?php esc_html_e('URL Shortening', 'blog2social') ?></h4>
                 </div>
                 <div class="modal-body">
-                    <?php esc_html_e('You can use Bit.ly links to shorten the URL of your links and to track the performance of your links in your social media networks. Activate Bit.ly in the Blog2Social settings and link it to your Bit.ly account. Your social media posts will then be shared with your Bit.ly links and you can monitor the success of your posts in your Bit.ly account. Please note: Reddit, Pinterest and Medium do not allow Bit.ly shortlinks. Blog2Social will apply the regular URL for these networks.', 'blog2social') ?>
+                    <?php esc_html_e('You can use Bit.ly, Rebrandly or Sniply links to shorten the URL of your links and to track the performance of your links in your social media networks.  Activate one of the URL-Shorteners you like to use and link it to your account. Your social media posts will then be shared with your links of Bit.ly, Rebrandly or Sniply and you can monitor the success of your posts in these accounts. Please note: Reddit, Pinterest and Medium do not allow Bit.ly shortlinks. Blog2Social will apply the regular URL for these networks. ', 'blog2social') ?>
                     <br>
                 </div>
             </div>
@@ -373,6 +391,23 @@
                         <br>
                         <center> <?php echo sprintf(__('or <a target="_blank" href="%s">start with free 30-days-trial of Blog2Social Premium</a> (no payment information needed)', 'blog2social'), esc_url('https://service.blog2social.com/trial')); ?> </center>
                     <?php } ?>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="b2sInfoAssignAutoPost" tabindex="-1" role="dialog" aria-labelledby="b2sInfoAssignAutoPost" aria-hidden="true" data-backdrop="false"  style="display:none;">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="b2s-modal-close close" data-modal-name="#b2sInfoAssignAutoPost" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title"><?php esc_html_e('Share posts from other authors automatically with your Auto-Poster settings', 'blog2social') ?></h4>
+                </div>
+                <div class="modal-body">
+                    <?php esc_html_e('With Blog2Social you can transfer the Auto-Poster settings as a WordPress-administrator to other WordPress-authors if they have activated the same Blog2Social-Business license. This way, WordPress-administrators assign social media channels to other WordPress authors, where they can auto-post without having to create the network connection themselves. Within these settings, the WordPress-administrator decides whether newly published or updated content from other WordPress-authors should be automatically shared. WordPress-authors with assigned Auto-Poster settings and an assigned social-media-network group will then share content automatically, like the WordPress-administrator selected the content to be shared automatically. ', 'blog2social') ?>
+                    <br>
+                    <?php echo sprintf(__('You can find a detailed guide on how to assign the Auto-Poster settings <a target="_blank" href="%s">here</a>.', 'blog2social'), esc_url(B2S_Tools::getSupportLink('auto_post_assign'))) ?>
+                    <br>
                 </div>
             </div>
         </div>
