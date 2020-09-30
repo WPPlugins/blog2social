@@ -282,17 +282,17 @@ class B2S_Loader {
 
                                 if ($limit) {
                                     global $wpdb;
+                                    $hook_filter = new B2S_Hook_Filter();
                                     $optionPostFormat = $options->_getOption('post_template');
                                     $url = get_permalink($post->ID);
                                     $title = isset($post->post_title) ? B2S_Util::getTitleByLanguage(strip_tags($post->post_title)) : '';
-                                    $hook_filter = new B2S_Hook_Filter();
                                     $keywords = $hook_filter->get_wp_post_hashtag((int) $post->ID, $post->post_type);
                                     if(($keywords == false || empty($keywords)) && is_plugin_active('wp-automatic/wp-automatic.php')) {
                                         $keywords = B2S_Tools::extractKeywords($title);
                                     }
                                     $content = (isset($post->post_content) && !empty($post->post_content)) ? trim($post->post_content) : '';
                                     $excerpt = (isset($post->post_excerpt) && !empty($post->post_excerpt)) ? trim($post->post_excerpt) : '';
-                                    $images_urls = $hook_filter->get_wp_post_image((int) $post->ID, $content);
+                                    $images_urls = $hook_filter->get_wp_post_image((int) $post->ID, true, $content);
                                     $image_url = ((!empty($images_urls) && isset(array_values($images_urls)[0][0])) ? array_values($images_urls)[0][0] : false);
                                     $delay = (isset($autoPostData['ship_state']) && (int) $autoPostData['ship_state'] = 0) ? 0 : (isset($autoPostData['ship_delay_time']) ? (int) $autoPostData['ship_delay_time'] : 0);
                                     $current_user_datetime = date('Y-m-d H:i:s', strtotime(B2S_Util::getUTCForDate($current_utc_datetime, $userTimeZoneOffset)));
@@ -455,7 +455,7 @@ class B2S_Loader {
                             $_POST['content'] = $content->post_content;
                         }
                     }
-
+                    $hook_filter = new B2S_Hook_Filter();   
                     $b2sPostLang = (isset($_POST['b2s-user-lang']) && !empty($_POST['b2s-user-lang'])) ? sanitize_text_field($_POST['b2s-user-lang']) : 'en';
                     //OgMeta
                     if (isset($_POST['isOgMetaChecked']) && (int) $_POST['isOgMetaChecked'] == 1 && (int) $_POST['post_ID'] > 0 && isset($_POST['content']) && isset($_POST['post_title'])) {
@@ -467,8 +467,7 @@ class B2S_Loader {
                         } else {
                             $desc = str_replace("\r\n", ' ', substr(sanitize_textarea_field(strip_shortcodes($_POST['content'])), 0, 160));
                         }
-                        $hook_filter = new B2S_Hook_Filter();
-                        $images_urls = $hook_filter->get_wp_post_image((int) $_POST['post_ID'], ((isset($_POST['content']) && !empty($_POST['content'])) ? trim($_POST['content']) : ''));
+                        $images_urls = $hook_filter->get_wp_post_image((int) $_POST['post_ID'], true, ((isset($_POST['content']) && !empty($_POST['content'])) ? trim($_POST['content']) : ''));
                         $image_url = ((!empty($images_urls) && isset(array_values($images_urls)[0][0])) ? array_values($images_urls)[0][0] : false);
                         $meta->setMeta('og_title', $title);
                         $meta->setMeta('og_desc', $desc);
@@ -486,8 +485,7 @@ class B2S_Loader {
                         } else {
                             $desc = str_replace("\r\n", ' ', substr(sanitize_textarea_field(strip_shortcodes($_POST['content'])), 0, 160));
                         }
-                        $hook_filter = new B2S_Hook_Filter();
-                        $images_urls = $hook_filter->get_wp_post_image((int) $_POST['post_ID'], ((isset($_POST['content']) && !empty($_POST['content'])) ? trim($_POST['content']) : ''));
+                        $images_urls = $hook_filter->get_wp_post_image((int) $_POST['post_ID'], true, ((isset($_POST['content']) && !empty($_POST['content'])) ? trim($_POST['content']) : ''));
                         $image_url = ((!empty($images_urls) && isset(array_values($images_urls)[0][0])) ? array_values($images_urls)[0][0] : false);
                         $meta->setMeta('card_title', $title);
                         $meta->setMeta('card_desc', $desc);
@@ -573,8 +571,7 @@ class B2S_Loader {
                                             $title = isset($_POST['post_title']) ? B2S_Util::getTitleByLanguage(strip_tags($_POST['post_title']), strtolower($b2sPostLang)) : '';
                                             $content = (isset($_POST['content']) && !empty($_POST['content'])) ? trim($_POST['content']) : '';
                                             $excerpt = (isset($_POST['excerpt']) && !empty($_POST['excerpt'])) ? trim($_POST['excerpt']) : get_the_excerpt((int) $_POST['post_ID']);
-                                            $hook_filter = new B2S_Hook_Filter();
-                                            $images_urls = $hook_filter->get_wp_post_image((int) $_POST['post_ID'], $content);
+                                            $images_urls = $hook_filter->get_wp_post_image((int) $_POST['post_ID'], true, $content);
                                             $image_url = ((!empty($images_urls) && isset(array_values($images_urls)[0][0])) ? array_values($images_urls)[0][0] : false);
                                                 
                                             $options = new B2S_Options((int) $_POST['user_ID']);

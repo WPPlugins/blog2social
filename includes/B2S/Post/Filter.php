@@ -107,44 +107,33 @@ class B2S_Post_Filter {
         $taxonomies = get_taxonomies(array('public' => true), "object", "and");
         $type = '<div class="form-group"><select id="b2sSortPostCat" name="b2sSortPostCat" class="form-control b2s-select"><option value="">' . esc_html__('all categories & tags', 'blog2social') . '</option>';
         foreach ($taxonomies as $tax => $taxValue) {
-            $cat = get_categories(array('taxonomy' => $taxValue->name, 'number' => 100, 'parent' => 0)); //since 3.7.0 => all too much load
-            if (!empty($cat)) {
-                $type.='<optgroup label="' . esc_attr($taxValue->labels->name) . '">';
-                foreach ($cat as $key => $categorie) {
-                    $selected = (!empty($this->searchPostCat) && $categorie->term_id == $this->searchPostCat) ? 'selected' : '';
-                    $catName = $categorie->name;
-                    //Bug: Converting json + PHP Extension
-                    if (function_exists('mb_strlen') && function_exists('mb_substr')) {
-                        $catName = mb_strlen($categorie->name, 'UTF-8') > 27 ? mb_substr($categorie->name, 0, 27, 'UTF-8') . '...' : $catName;
+            if($taxValue->name == 'category') {
+                if(function_exists('wp_dropdown_categories')) {
+                    $cat = wp_dropdown_categories(array('hierarchical' => 1, 'echo' => 0, 'taxonomy' => $taxValue->name, 'selected' => (!empty($this->searchPostCat) && (int) $this->searchPostCat > 0) ? (int) $this->searchPostCat : 0));
+                    if (!empty($cat)) {
+                        $type .='<optgroup label="' . esc_attr($taxValue->labels->name) . '">';
+                        $type .= preg_replace('/<(|\/)select.*?>/', '', $cat);
+                        $type .='</optgroup>';
                     }
-                    $type .= '<option ' . $selected . ' value="' . esc_attr($categorie->term_id) . '">' . esc_html($catName) . '</option>';
-                    
-                    $type .= $this->getPostSubCatHtml($taxValue,$categorie->term_id, '&nbsp;&nbsp;&nbsp;&nbsp;');
                 }
-                $type .='</optgroup>';
+            } else {
+                $cat = get_categories(array('taxonomy' => $taxValue->name, 'number' => 100, 'parent' => 0)); //since 3.7.0 => all too much load
+                if (!empty($cat)) {
+                    $type.='<optgroup label="' . esc_attr($taxValue->labels->name) . '">';
+                    foreach ($cat as $key => $category) {
+                        $selected = (!empty($this->searchPostCat) && $category->term_id == $this->searchPostCat) ? 'selected' : '';
+                        $catName = $category->name;
+                        //Bug: Converting json + PHP Extension
+                        if (function_exists('mb_strlen') && function_exists('mb_substr')) {
+                            $catName = mb_strlen($category->name, 'UTF-8') > 27 ? mb_substr($category->name, 0, 27, 'UTF-8') . '...' : $catName;
+                        }
+                        $type .= '<option ' . $selected . ' value="' . esc_attr($category->term_id) . '">' . esc_html($catName) . '</option>';
+                    }
+                    $type .='</optgroup>';
+                }
             }
         }
         $type .= '</select></div>';
-        return $type;
-    }
-    
-    private function getPostSubCatHtml($taxValue = false, $catId = false, $add = '') {
-        $type = '';
-        //subcategorys
-        $subCat = get_categories(array('taxonomy' => $taxValue->name, 'number' => 100, 'parent' => $catId));
-        if(isset($subCat) && !empty($subCat)) {
-             foreach ($subCat as $subKey => $subCategorie) {
-                $selected = (!empty($this->searchPostCat) && $subCategorie->term_id == $this->searchPostCat) ? 'selected' : '';
-                $subCatName = $add.$subCategorie->name;
-                //Bug: Converting json + PHP Extension
-                if (function_exists('mb_strlen') && function_exists('mb_substr')) {
-                    $subCatName = mb_strlen($subCategorie->name, 'UTF-8') > 27 ? mb_substr($subCategorie->name, 0, 27, 'UTF-8') . '...' : $subCatName;
-                }
-                $type .= '<option ' . $selected . ' value="' . esc_attr($subCategorie->term_id) . '">' . esc_html($subCatName) . '</option>';
-                $type .= $this->getPostSubCatHtml($taxValue, $subCategorie->term_id, $add.'&nbsp;&nbsp;&nbsp;&nbsp;');
-             }
-        }
-
         return $type;
     }
 

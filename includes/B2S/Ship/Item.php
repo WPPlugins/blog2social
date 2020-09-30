@@ -76,6 +76,7 @@ class B2S_Ship_Item {
     private $b2sPostType;
     private $options;
     private $post_template;
+    private    $hook_filter;
 
     public function __construct($postId, $userLang = 'en', $selSchedDate = "", $b2sPostType = "", $relayCount = 0) {
         $this->postId = $postId;
@@ -85,6 +86,8 @@ class B2S_Ship_Item {
         $this->b2sPostType = (!empty($b2sPostType) ? $b2sPostType : ( (isset($this->postData->post_type) && $this->postData->post_type == 'b2s_ex_post') ? 'ex' : ''));
         $this->postUrl = ($this->b2sPostType == 'ex') ? ((stripos($this->postData->guid, 'b2s_ex_post') != false) ? '' : $this->postData->guid) : (get_permalink($this->postData->ID) !== false ? get_permalink($this->postData->ID) : $this->postData->guid);
         $this->userLang = $userLang;
+        $this->hook_filter = new B2S_Hook_Filter();
+        
         $this->selSchedDate = $selSchedDate;
         $this->setRelayCount = $relayCount;
     }
@@ -178,8 +181,7 @@ class B2S_Ship_Item {
 
                         //Feature Image Html-Network
                         if (in_array($data->networkId, $this->allowHtml)) {
-                            $hook_filter = new B2S_Hook_Filter();
-                            $images_urls = $hook_filter->get_wp_post_image((int) $this->postId);
+                            $images_urls = $this->hook_filter->get_wp_post_image((int) $this->postId);
                             $featuredImage = ((!empty($images_urls) && isset(array_values($images_urls)[0][0])) ? array_values($images_urls)[0][0] : false);
                             if ($featuredImage !== false) {
                                 $title = in_array($data->networkId, $this->allowNoEmoji) ? B2S_Util::remove4byte(B2S_Util::getTitleByLanguage($this->postData->post_title, $this->userLang)) : B2S_Util::getTitleByLanguage($this->postData->post_title, $this->userLang);
@@ -199,8 +201,7 @@ class B2S_Ship_Item {
 
                         //Feature Image Html-Network
                         if (in_array($data->networkId, $this->allowHtml)) {
-                            $hook_filter = new B2S_Hook_Filter();
-                            $images_urls = $hook_filter->get_wp_post_image((int) $this->postId);
+                            $images_urls = $this->hook_filter->get_wp_post_image((int) $this->postId);
                             $featuredImage = ((!empty($images_urls) && isset(array_values($images_urls)[0][0])) ? array_values($images_urls)[0][0] : false);
                             if ($featuredImage !== false) {
                                 $title = in_array($data->networkId, $this->allowNoEmoji) ? B2S_Util::remove4byte(B2S_Util::getTitleByLanguage($this->postData->post_title, $this->userLang)) : B2S_Util::getTitleByLanguage($this->postData->post_title, $this->userLang);
@@ -953,7 +954,7 @@ class B2S_Ship_Item {
             }
 
             $url .= (!$hideInfo) ? '<div class="b2s-post-item-details-url-title hidden-xs">Link ' . $isRequiredText . '</div>' : '';
-            
+
             if ($networkId == 12 && isset($this->post_template[$networkId][$networkType]['addLink']) && $this->post_template[$networkId][$networkType]['addLink'] == false) {
                 $urlValue = '';
             } else if ($networkId == 1 && isset($this->post_template[$networkId][$networkType]['format']) && (int) $this->post_template[$networkId][$networkType]['format'] == 1 && isset($this->post_template[$networkId][$networkType]['addLink']) && $this->post_template[$networkId][$networkType]['addLink'] == false) {
@@ -994,8 +995,7 @@ class B2S_Ship_Item {
     }
 
     private function getHashTagsString($add = "\n\n", $limit = 0) {
-        $hook_filter = new B2S_Hook_Filter();
-        $hashTagsData = $hook_filter->get_wp_post_hashtag((int) $this->postId, $this->postData->post_type);
+        $hashTagsData = $this->hook_filter->get_wp_post_hashtag((int) $this->postId, $this->postData->post_type);
         $hashTags = '';
         if (is_array($hashTagsData) && !empty($hashTagsData)) {
             foreach ($hashTagsData as $tag) {
@@ -1004,7 +1004,7 @@ class B2S_Ship_Item {
                         continue;
                     }
                 }
-                $hashTags .= ' #' . str_replace(array(" ", "-", '"', "'", "!", "?", ",", ".", ";", ":"), "", $tag->name);
+                $hashTags .= ' #' . str_replace(array(" ", "-", '"', "'", "!", "?", ",", ".", ";", ":"), "", (function_exists('htmlspecialchars_decode') ? htmlspecialchars_decode($tag->name) : $tag->name));
             }
         }
         return (!empty($hashTags) ? (!empty($add) ? $add . $hashTags : $hashTags) : '');
@@ -1063,8 +1063,7 @@ class B2S_Ship_Item {
         }
         $tags .= '<div class="b2s-post-item-details-tag-title"> ' . esc_html__('Hashtags', 'blog2social') . ' ' . $info . ' </div>';
         $tags .= '<div class="b2s-post-item-details-tag-input form-inline">';
-        $hook_filter = new B2S_Hook_Filter();
-        $posttags = $hook_filter->get_wp_post_hashtag((int) $this->postId, $this->postData->post_type);
+        $posttags = $this->hook_filter->get_wp_post_hashtag((int) $this->postId, $this->postData->post_type);
         $countTags = 0;
         $limit = false;
         if ($posttags && $allowTags) {
@@ -1397,8 +1396,7 @@ class B2S_Ship_Item {
             }
 
             if (isset($this->postData->post_author) && (int) $this->postData->post_author > 0) {
-                $hook_filter = new B2S_Hook_Filter();
-                $author_name = $hook_filter->get_wp_user_post_author_display_name((int) $this->postData->post_author);
+                $author_name = $this->hook_filter->get_wp_user_post_author_display_name((int) $this->postData->post_author);
                 $message = stripslashes(preg_replace("/\{AUTHOR\}/", addcslashes($author_name, "\\$"), $message));
             } else {
                 $message = preg_replace("/\{AUTHOR\}/", "", $message);

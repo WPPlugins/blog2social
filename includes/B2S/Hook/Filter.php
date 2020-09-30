@@ -24,8 +24,8 @@ class B2S_Hook_Filter{
         return $wp_hashtags;
     }
     
-    function get_wp_post_image($post_id = 0, $postContent = '', $postUrl = '', $network = false, $postLang = 'en') {
-        $images = B2S_Util::getImagesByPostId((int) $post_id, $postContent, $postUrl, $network, $postLang);
+    function get_wp_post_image($post_id = 0, $forceFeaturedImage = true, $postContent = '', $postUrl = '', $network = false, $postLang = 'en') {
+        $images = B2S_Util::getImagesByPostId((int) $post_id, $forceFeaturedImage, $postContent, $postUrl, $network, $postLang);
         $wp_images = apply_filters('b2s_filter_wp_post_image', $images, $post_id);
         return $wp_images;
     }

@@ -219,28 +219,29 @@ class B2S_Util {
         return $list;
     }
 
-    public static function getImagesByPostId($postId = 0, $postContent = '', $postUrl = '', $network = false, $postLang = 'en') {
+    public static function getImagesByPostId($postId = 0, $forceFeaturedImage = true, $postContent = '', $postUrl = '', $network = false, $postLang = 'en') {
+        $matches = array();
         $homeUrl = get_site_url();
         $scheme = parse_url($homeUrl, PHP_URL_SCHEME);
         $featuredImage = wp_get_attachment_url(get_post_thumbnail_id($postId));
-        $content = self::getFullContent($postId, $postContent, $postUrl, $postLang);
-
-        $matches = array();
-        if (!preg_match_all('%<img.*?src=[\"\'](.*?)[\"\'].*?>%', $content, $matches) && !$featuredImage) {
-            return false;
+        if($forceFeaturedImage && $featuredImage != false && !empty($featuredImage)) {
+            $matches = array(1 => array(0 => $featuredImage));
+        } else {
+            $content = self::getFullContent($postId, $postContent, $postUrl, $postLang);
+            if (!preg_match_all('%<img.*?src=[\"\'](.*?)[\"\'].*?>%', $content, $matches) && !$featuredImage) {
+                return false;
+            }
+            array_unshift($matches[1], $featuredImage);
         }
-        array_unshift($matches[1], $featuredImage);
         $rtrnArray = array();
         foreach ($matches[1] as $key => $imgUrl) {
             if ($imgUrl == false) {
                 continue;
             }
-
             //AllowedExtensions?
             if (!$network && !in_array(substr($imgUrl, strrpos($imgUrl, '.')), array('.jpg', '.png'))) {
                 continue;
             }
-
             //isRelativ?
             if (!preg_match('/((http|https):\/\/|(www.))/', $imgUrl)) {
                 //StartWith //
@@ -256,12 +257,10 @@ class B2S_Util {
                     }
                 }
             }
-
             /* $file_headers = @get_headers($imgUrl);
               if ((!is_array($file_headers)) || (is_array($file_headers) && !preg_match('/200/', $file_headers[0]))) {
               continue;
               } */
-
             $rtrnArray[$key][0] = urldecode($imgUrl);
         }
         return $rtrnArray;
