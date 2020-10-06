@@ -34,7 +34,7 @@ class B2S_Ship_Item {
     private $limitCharacterTitlePage = array(19 => array(1 => 150)); //XING Business Page selected over networkKind
     private $setShortTextGroup = array(1 => 239, 8 => 239, 10 => 442, 17 => 442, 19 => 239);
     private $setShortTextGroupLimit = array(1 => 400, 8 => 400, 10 => 500);
-    private $allowHashTags = array(1, 2, 3, 6, 10, 12, 17, 20, 21);
+    private $allowHashTags = array(1, 2, 3, 6, 10, 12, 17, 20, 21); 
     private $limitHashTagCharacter = array(21 => 36);
     private $limitCharacterProfile = array(1 => 500, 2 => 280, 3 => 1300, 6 => 495, 8 => 420, 9 => 250, 15 => 300, 12 => 2000, 18 => 1500, 19 => 1000, 20 => 500, 21 => 65535);
     private $showImageAreaProfile = array(6, 7, 10, 12, 16, 18, 20, 21, 24);
@@ -56,7 +56,6 @@ class B2S_Ship_Item {
     private $selMarketplaceType = 1;
     private $selGroup = null;
     private $selBoard = null;
-    //private $maxReplayCount = 3;
     private $setRelayCount = 0;
     private $maxDaySelect = 31;
     private $noScheduleRegularly = array(2, 4, 11, 14, 15, 18);
@@ -72,11 +71,10 @@ class B2S_Ship_Item {
     private $userLang;
     private $selSchedDate;
     private $viewMode;
-    private $userOptions;
     private $b2sPostType;
     private $options;
     private $post_template;
-    private    $hook_filter;
+    private $hook_filter;
 
     public function __construct($postId, $userLang = 'en', $selSchedDate = "", $b2sPostType = "", $relayCount = 0) {
         $this->postId = $postId;
@@ -87,7 +85,6 @@ class B2S_Ship_Item {
         $this->postUrl = ($this->b2sPostType == 'ex') ? ((stripos($this->postData->guid, 'b2s_ex_post') != false) ? '' : $this->postData->guid) : (get_permalink($this->postData->ID) !== false ? get_permalink($this->postData->ID) : $this->postData->guid);
         $this->userLang = $userLang;
         $this->hook_filter = new B2S_Hook_Filter();
-        
         $this->selSchedDate = $selSchedDate;
         $this->setRelayCount = $relayCount;
     }
@@ -125,8 +122,6 @@ class B2S_Ship_Item {
             }
         }
 
-        $userOptions = new B2S_Options(B2S_PLUGIN_BLOG_USER_ID);
-        $allowUserHashTag = (B2S_PLUGIN_USER_VERSION > 1) ? false : $userOptions->_getOption('user_allow_hashtag');
         $networkName = unserialize(B2S_PLUGIN_NETWORK);
         $networkTypeName = unserialize(B2S_PLUGIN_NETWORK_TYPE);
         $networkKindName = unserialize(B2S_PLUGIN_NETWORK_KIND);
@@ -147,8 +142,7 @@ class B2S_Ship_Item {
             }
         }
 
-        require_once(B2S_PLUGIN_DIR . 'includes/Options.php');
-        $this->options = new B2S_Options(get_current_user_id());
+        $this->options = new B2S_Options(B2S_PLUGIN_BLOG_USER_ID);
         $this->post_template = $this->options->_getOption("post_template");
         if (B2S_PLUGIN_USER_VERSION < 1 || $this->post_template == false || !isset($this->post_template[$data->networkId][$data->networkType])) {
             $this->post_template = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
@@ -178,11 +172,9 @@ class B2S_Ship_Item {
                 } else {
                     if (array_key_exists($data->networkId, $this->post_template)) {
                         $message = $this->getMessagebyTemplate($data);
-
                         //Feature Image Html-Network
                         if (in_array($data->networkId, $this->allowHtml)) {
-                            $images_urls = $this->hook_filter->get_wp_post_image((int) $this->postId);
-                            $featuredImage = ((!empty($images_urls) && isset(array_values($images_urls)[0][0])) ? array_values($images_urls)[0][0] : false);
+                            $featuredImage = wp_get_attachment_url(get_post_thumbnail_id($this->postId));
                             if ($featuredImage !== false) {
                                 $title = in_array($data->networkId, $this->allowNoEmoji) ? B2S_Util::remove4byte(B2S_Util::getTitleByLanguage($this->postData->post_title, $this->userLang)) : B2S_Util::getTitleByLanguage($this->postData->post_title, $this->userLang);
                                 $message = '<img class="b2s-post-item-details-image-html-src" src="' . esc_url($featuredImage) . '" alt="' . esc_attr($title) . '"/><br>' . $message;
@@ -190,10 +182,7 @@ class B2S_Ship_Item {
                         }
                     } else {
                         if (isset($this->setShortTextProfile[$data->networkId]) && (int) $this->setShortTextProfile[$data->networkId] > 0) {
-                            //$preContent = ($data->networkId == 2) ? B2S_Util::getTitleByLanguage($this->postData->post_title, $this->userLang) : B2S_Util::prepareContent($this->postId, $this->postData->post_content, $this->postUrl, false, (in_array($data->networkId, $this->allowNoEmoji) ? false : true), $this->userLang);
-
                             $preContent = B2S_Util::prepareContent($this->postId, $this->postData->post_content, $this->postUrl, false, (in_array($data->networkId, $this->allowNoEmoji) ? false : true), $this->userLang);
-
                             $message = B2S_Util::getExcerpt($preContent, (int) $this->setShortTextProfile[$data->networkId], (isset($this->setShortTextProfileLimit[$data->networkId]) ? (int) $this->setShortTextProfileLimit[$data->networkId] : false));
                         } else {
                             $message = (in_array($data->networkId, $this->allowTitleProfile) ? (in_array($data->networkId, $this->allowNoEmoji) ? B2S_Util::remove4byte(B2S_Util::getTitleByLanguage($this->postData->post_title, $this->userLang)) : B2S_Util::getTitleByLanguage($this->postData->post_title, $this->userLang)) : B2S_Util::prepareContent($this->postId, $this->postData->post_content, $this->postUrl, (in_array($data->networkId, $this->allowHtml) ? '<p><h1><h2><br><i><b><a><img>' : false), (in_array($data->networkId, $this->allowNoEmoji) ? false : true), $this->userLang));
@@ -201,8 +190,7 @@ class B2S_Ship_Item {
 
                         //Feature Image Html-Network
                         if (in_array($data->networkId, $this->allowHtml)) {
-                            $images_urls = $this->hook_filter->get_wp_post_image((int) $this->postId);
-                            $featuredImage = ((!empty($images_urls) && isset(array_values($images_urls)[0][0])) ? array_values($images_urls)[0][0] : false);
+                            $featuredImage = wp_get_attachment_url(get_post_thumbnail_id($this->postId));
                             if ($featuredImage !== false) {
                                 $title = in_array($data->networkId, $this->allowNoEmoji) ? B2S_Util::remove4byte(B2S_Util::getTitleByLanguage($this->postData->post_title, $this->userLang)) : B2S_Util::getTitleByLanguage($this->postData->post_title, $this->userLang);
                                 $message = '<img class="b2s-post-item-details-image-html-src" src="' . esc_url($featuredImage) . '" alt="' . esc_attr($title) . '"/><br>' . $message;
@@ -210,7 +198,7 @@ class B2S_Ship_Item {
                         }
 
                         //Hashtags
-                        if (in_array($data->networkId, $this->allowHashTags) && ($allowUserHashTag === false || $allowUserHashTag == 1)) {
+                        if (in_array($data->networkId, $this->allowHashTags)) {
                             $add = ($data->networkId != 2) ? "\n\n" : "";
                             $message .= $this->getHashTagsString($add, ((isset($this->limitHashTagCharacter[$data->networkId])) ? $this->limitHashTagCharacter[$data->networkId] : 0));
                         }
@@ -254,7 +242,7 @@ class B2S_Ship_Item {
                         }
 
                         //Hashtags
-                        if (in_array($data->networkId, $this->allowHashTags) && ($allowUserHashTag === false || $allowUserHashTag == 1)) {
+                        if (in_array($data->networkId, $this->allowHashTags)) {
                             $message .= $this->getHashTagsString('', ((isset($this->limitHashTagCharacter[$data->networkId])) ? $this->limitHashTagCharacter[$data->networkId] : 0));
                         }
                     }
@@ -293,7 +281,7 @@ class B2S_Ship_Item {
                             $message = (in_array($data->networkId, $this->allowTitleGroup) ? (in_array($data->networkId, $this->allowNoEmoji) ? B2S_Util::remove4byte(B2S_Util::getTitleByLanguage($this->postData->post_title, $this->userLang)) : B2S_Util::getTitleByLanguage($this->postData->post_title, $this->userLang)) : B2S_Util::prepareContent($this->postId, $this->postData->post_content, $this->postUrl, (in_array($data->networkId, $this->allowHtml) ? '<p><h1><h2><br><i><b><a><img>' : false), (in_array($data->networkId, $this->allowNoEmoji) ? false : true), $this->userLang));
                         }
                         //Hashtags
-                        if (in_array($data->networkId, $this->allowHashTags) && ($allowUserHashTag === false || $allowUserHashTag == 1)) {
+                        if (in_array($data->networkId, $this->allowHashTags)) {
                             $message .= $this->getHashTagsString('', ((isset($this->limitHashTagCharacter[$data->networkId])) ? $this->limitHashTagCharacter[$data->networkId] : 0));
                         }
                     }
@@ -387,7 +375,7 @@ class B2S_Ship_Item {
         $content .= (in_array($data->networkId, $this->showMarketplace) && $data->networkType == 2) ? $this->getMarketplaceAreaHtml($data->networkAuthId, $data->networkId, $data->networkType, $data->networkKind) : '';
         $content .= ((in_array($data->networkId, $this->showTitleProfile) && $data->networkType == 0) || (((in_array($data->networkId, $this->showTitlePage) && isset($this->showTitlePage[$data->networkId]) && !is_array($this->showTitlePage[$data->networkId]) ) || (isset($this->showTitlePage[$data->networkId]) && is_array($this->showTitlePage[$data->networkId]) && in_array($data->networkKind, $this->showTitlePage[$data->networkId]))) && $data->networkType == 1) || (in_array($data->networkId, $this->showTitleGroup) && $data->networkType == 2)) ? $this->getTitleHtml($data->networkId, $data->networkAuthId, $data->networkKind, $data->networkType, $this->postData->post_title) : '';
         $content .= $this->getCustomEditArea($data->networkId, $data->networkAuthId, $data->networkType, $message, $isRequiredTextarea, $textareaOnKeyUp, $limit, $limitValue, isset($data->image_url) ? $data->image_url : null);
-        $content .= (in_array($data->networkId, $this->allowTag) && $data->networkType == 0) ? $this->getTagsHtml($data->networkId, $data->networkAuthId, (($allowUserHashTag === false || $allowUserHashTag == 1) ? true : false)) : '';
+        $content .= (in_array($data->networkId, $this->allowTag) && $data->networkType == 0) ? $this->getTagsHtml($data->networkId, $data->networkAuthId) : '';
 
         //Calendar
         if (!(isset($this->viewMode) && $this->viewMode == 'modal')) {
@@ -1363,7 +1351,6 @@ class B2S_Ship_Item {
             }
             //B2S Customize    
         } else {
-            $allowUserHashTag = (B2S_PLUGIN_USER_VERSION > 1) ? false : $this->options->_getOption('user_allow_hashtag');
             if (isset($this->postData->post_content) && !empty($this->postData->post_content)) {
                 $preContent = B2S_Util::getExcerpt(B2S_Util::prepareContent($this->postId, $this->postData->post_content, $this->postUrl, false, (in_array($data->networkId, $this->allowNoEmoji) ? false : true), $this->userLang), (int) $post_template['short_text']['range_min'], (int) $post_template['short_text']['range_max']);
                 $message = preg_replace("/\{CONTENT\}/", addcslashes($preContent, "\\$"), $message);
@@ -1386,14 +1373,9 @@ class B2S_Ship_Item {
             }
 
             if (strpos($message, "{KEYWORDS}") !== false) {
-                //deprecated setting, removed in V6.5
-                $hashtags = (B2S_PLUGIN_USER_VERSION <= 1 && !$this->$allowUserHashTag) ? '' : $this->getHashTagsString("", ((isset($this->limitHashTagCharacter[$data->networkId])) ? $this->limitHashTagCharacter[$data->networkId] : 0));
+                $hashtags = $this->getHashTagsString("", ((isset($this->limitHashTagCharacter[$data->networkId])) ? $this->limitHashTagCharacter[$data->networkId] : 0));
                 $message = stripslashes(preg_replace("/\{KEYWORDS\}/", addcslashes($hashtags, "\\$"), $message));
-            } else if (in_array($data->networkId, $this->allowHashTags) && ($allowUserHashTag === false || $allowUserHashTag == 1)) {
-                $add = ($data->networkId != 2) ? "\n\n" : "";
-                $hashtags = $this->getHashTagsString($add, ((isset($this->limitHashTagCharacter[$data->networkId])) ? $this->limitHashTagCharacter[$data->networkId] : 0));
-                $message .= " " . $hashtags;
-            }
+            } 
 
             if (isset($this->postData->post_author) && (int) $this->postData->post_author > 0) {
                 $author_name = $this->hook_filter->get_wp_user_post_author_display_name((int) $this->postData->post_author);

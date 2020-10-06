@@ -198,8 +198,7 @@ class B2S_RePost_Save {
                 $hashtagcount = substr_count($postData['content'], '#');
 
                 if (strpos($postData['content'], "{KEYWORDS}") !== false) {
-                    //deprecated setting, removed in V6.5
-                    $hashtags = (B2S_PLUGIN_USER_VERSION <= 1 && !$this->allowHashTag) ? '' : $this->getHashTagsString("", (($networkId == 12) ? 30 - $hashtagcount : -1));
+                    $hashtags = ($this->allowHashTag) ? $this->getHashTagsString("", (($networkId == 12) ? 30 - $hashtagcount : -1)) : '';
                     $postData['content'] = preg_replace("/\{KEYWORDS\}/", addcslashes($hashtags, "\\$"), $postData['content']);
                 }
 
@@ -228,7 +227,6 @@ class B2S_RePost_Save {
                 if ($networkId == 4) {
                     $postData['custom_title'] = strip_tags($this->title);
                     $postData['content'] = $this->contentHtml;
-                    //deprecated setting, removed in V6.5
                     if ($this->allowHashTag) {
                         if (is_array($this->keywords) && !empty($this->keywords)) {
                             foreach ($this->keywords as $tag) {
@@ -241,7 +239,6 @@ class B2S_RePost_Save {
                 if ($networkId == 6 || $networkId == 20) {
                     if ($this->imageUrl !== false) {
                         $postData['content'] = (isset($this->setPreFillText[$networkType][$networkId])) ? B2S_Util::getExcerpt($this->content, (int) $this->setPreFillText[$networkType][$networkId], (int) $this->setPreFillTextLimit[$networkType][$networkId]) : $this->content;
-                        //deprecated setting, removed in V6.5
                         if ($this->allowHashTag) {
                             $postData['content'] .= $this->getHashTagsString();
                         }
@@ -265,7 +262,6 @@ class B2S_RePost_Save {
                 if ($networkId == 9 || $networkId == 16) {
                     $postData['custom_title'] = $this->title;
                     $postData['content'] = (isset($this->setPreFillText[$networkType][$networkId])) ? B2S_Util::getExcerpt($this->content, (int) $this->setPreFillText[$networkType][$networkId], (int) $this->setPreFillTextLimit[$networkType][$networkId]) : $this->content;
-                    //deprecated setting, removed in V6.5
                     if ($this->allowHashTag) {
                         if (is_array($this->keywords) && !empty($this->keywords)) {
                             foreach ($this->keywords as $tag) {
@@ -277,7 +273,6 @@ class B2S_RePost_Save {
 
                 if ($networkId == 10 || $networkId == 17 || $networkId == 18) {
                     $postData['content'] = (isset($this->setPreFillText[$networkType][$networkId])) ? B2S_Util::getExcerpt($this->content, (int) $this->setPreFillText[$networkType][$networkId], (isset($this->setPreFillTextLimit[$networkType][$networkId]) ? (int) $this->setPreFillTextLimit[$networkType][$networkId] : false)) : $this->content;
-                    //deprecated setting, removed in V6.5
                     if ($this->allowHashTag) {
                         $postData['content'] .= $this->getHashTagsString();
                     }
@@ -289,7 +284,6 @@ class B2S_RePost_Save {
                 }
 
                 if ($networkId == 11) {
-                    //deprecated setting, removed in V6.5
                     if ($this->allowHashTag) {
                         if (is_array($this->keywords) && !empty($this->keywords)) {
                             foreach ($this->keywords as $tag) {
@@ -307,7 +301,6 @@ class B2S_RePost_Save {
                     if ($this->imageUrl !== false) {
                         $postData['content'] = (isset($this->setPreFillText[$networkType][$networkId])) ? B2S_Util::getExcerpt($this->content, (int) $this->setPreFillText[$networkType][$networkId], (isset($this->setPreFillTextLimit[$networkType][$networkId]) ? (int) $this->setPreFillTextLimit[$networkType][$networkId] : false)) : $this->content;
                         $postData['custom_title'] = strip_tags($this->title);
-                        //deprecated setting, removed in V6.5
                         if ($this->allowHashTag) {
                             if (is_array($this->keywords) && !empty($this->keywords)) {
                                 foreach ($this->keywords as $tag) {

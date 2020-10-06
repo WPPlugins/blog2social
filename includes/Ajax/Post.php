@@ -916,28 +916,30 @@ class Ajax_Post {
                                 if ($mandantResult['result'] == true && (int) $mandantResult['mandantId'] > 0) {
                                     $assignProfile = $mandantResult['mandantId'];
                                 }
-                                $profilData = (isset($auth->{$m->id}) && isset($auth->{$m->id}[0]) && !empty($auth->{$m->id}[0])) ? $auth->{$m->id} : array();
-                                foreach ($profilData as $k => $networkAuth) {
-                                    if (isset($networkAuth->networkAuthId) && (int) $networkAuth->networkAuthId > 0) {
-                                        $data = array('action' => 'approveUserAuth', 'token' => B2S_PLUGIN_TOKEN, 'networkAuthId' => (int) $networkAuth->networkAuthId, 'assignToken' => $assignToken, 'tokenBlogUserId' => B2S_PLUGIN_BLOG_USER_ID, 'assignTokenBlogUserId' => $userId, 'allow_delete' => false, 'mandantId' => $assignProfile);
-                                        $assignUserAuth = json_decode(B2S_Api_Post::post(B2S_PLUGIN_API_ENDPOINT, $data, 30), true);
-                                        if (isset($assignUserAuth['result']) && $assignUserAuth['result'] == true && isset($assignUserAuth['assign_network_auth_id']) && (int) $assignUserAuth['assign_network_auth_id'] > 0) {
-                                            global $wpdb;
-                                            $sql = $wpdb->prepare("SELECT * FROM `{$wpdb->prefix}b2s_posts_network_details` WHERE `network_auth_id` = %d", (int) $assignUserAuth['assign_network_auth_id']);
-                                            $networkAuthIdExist = $wpdb->get_row($sql);
-                                            if (empty($networkAuthIdExist) || !isset($networkAuthIdExist->id)) {
-                                                //Insert
-                                                $sqlInsertNetworkAuthId = $wpdb->prepare("INSERT INTO `{$wpdb->prefix}b2s_posts_network_details` (`network_id`, `network_type`,`network_auth_id`,`network_display_name`) VALUES (%d,%d,%d,%s);", (int) $assignUserAuth['assign_network_id'], $assignUserAuth['assign_network_type'], (int) $assignUserAuth['assign_network_auth_id'], $assignUserAuth['assign_network_display_name']);
-                                                $wpdb->query($sqlInsertNetworkAuthId);
-                                            } else {
-                                                //Update
-                                                $sqlUpdateNetworkAuthId = $wpdb->prepare("UPDATE `{$wpdb->prefix}b2s_posts_network_details` SET `network_id` = %d, `network_type` = %d, `network_auth_id` = %d, `network_display_name` = %s WHERE `network_auth_id` = %d;", (int) $assignUserAuth['assign_network_id'], $assignUserAuth['assign_network_type'], (int) $assignUserAuth['assign_network_auth_id'], $assignUserAuth['assign_network_display_name'], (int) $assignUserAuth['assign_network_auth_id']);
-                                                $wpdb->query($sqlUpdateNetworkAuthId);
+                                if((int) $assignProfile > 0) {
+                                    $profilData = (isset($auth->{$m->id}) && isset($auth->{$m->id}[0]) && !empty($auth->{$m->id}[0])) ? $auth->{$m->id} : array();
+                                    foreach ($profilData as $k => $networkAuth) {
+                                        if (isset($networkAuth->networkAuthId) && (int) $networkAuth->networkAuthId > 0) {
+                                            $data = array('action' => 'approveUserAuth', 'token' => B2S_PLUGIN_TOKEN, 'networkAuthId' => (int) $networkAuth->networkAuthId, 'assignToken' => $assignToken, 'tokenBlogUserId' => B2S_PLUGIN_BLOG_USER_ID, 'assignTokenBlogUserId' => $userId, 'allow_delete' => false, 'mandantId' => $assignProfile);
+                                            $assignUserAuth = json_decode(B2S_Api_Post::post(B2S_PLUGIN_API_ENDPOINT, $data, 30), true);
+                                            if (isset($assignUserAuth['result']) && $assignUserAuth['result'] == true && isset($assignUserAuth['assign_network_auth_id']) && (int) $assignUserAuth['assign_network_auth_id'] > 0) {
+                                                global $wpdb;
+                                                $sql = $wpdb->prepare("SELECT * FROM `{$wpdb->prefix}b2s_posts_network_details` WHERE `network_auth_id` = %d", (int) $assignUserAuth['assign_network_auth_id']);
+                                                $networkAuthIdExist = $wpdb->get_row($sql);
+                                                if (empty($networkAuthIdExist) || !isset($networkAuthIdExist->id)) {
+                                                    //Insert
+                                                    $sqlInsertNetworkAuthId = $wpdb->prepare("INSERT INTO `{$wpdb->prefix}b2s_posts_network_details` (`network_id`, `network_type`,`network_auth_id`,`network_display_name`) VALUES (%d,%d,%d,%s);", (int) $assignUserAuth['assign_network_id'], $assignUserAuth['assign_network_type'], (int) $assignUserAuth['assign_network_auth_id'], $assignUserAuth['assign_network_display_name']);
+                                                    $wpdb->query($sqlInsertNetworkAuthId);
+                                                } else {
+                                                    //Update
+                                                    $sqlUpdateNetworkAuthId = $wpdb->prepare("UPDATE `{$wpdb->prefix}b2s_posts_network_details` SET `network_id` = %d, `network_type` = %d, `network_auth_id` = %d, `network_display_name` = %s WHERE `network_auth_id` = %d;", (int) $assignUserAuth['assign_network_id'], $assignUserAuth['assign_network_type'], (int) $assignUserAuth['assign_network_auth_id'], $assignUserAuth['assign_network_display_name'], (int) $assignUserAuth['assign_network_auth_id']);
+                                                    $wpdb->query($sqlUpdateNetworkAuthId);
+                                                }
+                                                $wpdb->insert($wpdb->prefix . 'b2s_user_network_settings', array('blog_user_id' => (int) $userId, 'mandant_id' => $assignProfile, 'network_auth_id' => (int) $assignUserAuth['assign_network_auth_id']), array('%d', '%d', '%d'));
                                             }
-                                            $wpdb->insert($wpdb->prefix . 'b2s_user_network_settings', array('blog_user_id' => (int) $userId, 'mandant_id' => $assignProfile, 'network_auth_id' => (int) $assignUserAuth['assign_network_auth_id']), array('%d', '%d', '%d'));
-                                        }
-                                        if ((int) $networkAuth->networkAuthId == (int) $twitter && isset($assignUserAuth['assign_network_auth_id']) && (int) $assignUserAuth['assign_network_auth_id'] > 0) {
-                                            $assignTwitter = (int) $assignUserAuth['assign_network_auth_id'];
+                                            if ((int) $networkAuth->networkAuthId == (int) $twitter && isset($assignUserAuth['assign_network_auth_id']) && (int) $assignUserAuth['assign_network_auth_id'] > 0) {
+                                                $assignTwitter = (int) $assignUserAuth['assign_network_auth_id'];
+                                            }
                                         }
                                     }
                                 }
@@ -945,13 +947,17 @@ class Ajax_Post {
                         }
                     }
 
-                    //save flag in user autopost options
-                    $assignOptions = new B2S_Options($userId);
-                    $assignAutoPostOptions = $assignOptions->_getOption('auto_post');
-                    $assignAutoPostOptions['assignBy'] = B2S_PLUGIN_BLOG_USER_ID;
-                    $assignAutoPostOptions['assignProfile'] = $assignProfile;
-                    $assignAutoPostOptions['assignTwitter'] = $assignTwitter;
-                    $assignOptions->_setOption('auto_post', $assignAutoPostOptions);
+                    if((int) $assignProfile > 0) {
+                        //save flag in user autopost options
+                        $assignOptions = new B2S_Options($userId);
+                        $assignAutoPostOptions = $assignOptions->_getOption('auto_post');
+                        $assignAutoPostOptions['assignBy'] = B2S_PLUGIN_BLOG_USER_ID;
+                        $assignAutoPostOptions['assignProfile'] = $assignProfile;
+                        $assignAutoPostOptions['assignTwitter'] = $assignTwitter;
+                        $assignOptions->_setOption('auto_post', $assignAutoPostOptions);
+                    } else {
+                        unset($assignUser[$k]);
+                    }
                 }
             }
 
@@ -2320,9 +2326,7 @@ class Ajax_Post {
 
                                 $date = new DateTime();
                                 $optionPostFormat = $options->_getOption('post_template');
-                                //deprecated setting, removed in V6.5
-                                $optionUserHashTag = (B2S_PLUGIN_USER_VERSION > 1) ? false : $options->_getOption('user_allow_hashtag');
-                                $rePost = new B2S_RePost_Save(B2S_PLUGIN_BLOG_USER_ID, $userLang, $userTimeZoneOffset, $optionPostFormat, $optionUserHashTag, $bestTimes);
+                                $rePost = new B2S_RePost_Save(B2S_PLUGIN_BLOG_USER_ID, $userLang, $userTimeZoneOffset, $optionPostFormat, true, $bestTimes);
                                 $countPosts = 0;
                                 foreach ($postIds as $k => $postId) {
                                     //get Postdata
