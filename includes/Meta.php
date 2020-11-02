@@ -217,9 +217,6 @@ class B2S_Meta {
         if (!empty($image)) {
             if ($this->print) {
                 if ($type == 'og') {
-                    if (empty($image_size)) {
-                        $image_size = @getimagesize($image);
-                    }
                     $size = "";
                     if (isset($image_size[0]) && (int) $image_size[0] > 0 && isset($image_size[1]) && (int) $image_size[1] > 0) {
                         $size = '<meta property="og:image:width" content="' . $image_size[0] . '"/>' . "\n";

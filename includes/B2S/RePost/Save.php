@@ -139,7 +139,7 @@ class B2S_RePost_Save {
 
     public function prepareShareData($networkAuthId = 0, $networkId = 0, $networkType = 0) {
 
-        if (B2S_PLUGIN_USER_VERSION >= 3) {
+        if ($this->userVersion >= 3) {
             global $wpdb;
             $sqlGetData = $wpdb->prepare("SELECT `data` FROM `{$wpdb->prefix}b2s_posts_network_details` WHERE `network_auth_id` = %d", (int) $networkAuthId);
             $dataString = $wpdb->get_var($sqlGetData);
