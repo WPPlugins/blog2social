@@ -93,7 +93,7 @@ class B2S_RePost_Save {
                             $defaultPostData['no_cache'] = $this->linkNoCache[$value->networkId];
                         }
                     }
-                    $schedData = $this->prepareShareData($value->networkAuthId, $value->networkId, $value->networkType);
+                    $schedData = $this->prepareShareData($value->networkAuthId, $value->networkId, $value->networkType, ((isset($value->networkKind) && (int) $value->networkKind >= 0) ? $value->networkKind : 0));
                     if ($schedData !== false && is_array($schedData)) {
                         $schedData = array_merge($schedData, $defaultPostData);
                     }
@@ -137,7 +137,7 @@ class B2S_RePost_Save {
         return $output;
     }
 
-    public function prepareShareData($networkAuthId = 0, $networkId = 0, $networkType = 0) {
+    public function prepareShareData($networkAuthId = 0, $networkId = 0, $networkType = 0, $networkKind = 0) {
 
         if ($this->userVersion >= 3) {
             global $wpdb;
@@ -159,6 +159,38 @@ class B2S_RePost_Save {
             } else {
                 $tempOptionPostFormat = $this->optionPostFormat;
             }
+            
+            //V6.5.5 - Xing Pages => Two diferend kinds
+            if($networkId == 19 && $networkType == 1) {
+                if(!isset($tempOptionPostFormat[$networkId][$networkType]['short_text'][0]['limit'])) {
+                    if(isset($tempOptionPostFormat[$networkId][$networkType]['short_text']['limit'])) {
+                        $default_template = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
+                        if(isset($default_template[$networkId][$networkType]['short_text'][4])) {
+                            $tempOptionPostFormat[$networkId][$networkType]['short_text'] = array(0 => $tempOptionPostFormat[$networkId][$networkType]['short_text'], 4 => $default_template[$networkId][$networkType]['short_text'][4]);
+                        }
+                    } else {
+                        $tempOptionPostFormat = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
+                    }
+                }
+                $content_min = (isset($tempOptionPostFormat[$networkId][$networkType]['short_text'][$networkKind]['range_min'])) ? $tempOptionPostFormat[$networkId][$networkType]['short_text'][$networkKind]['range_min'] : 0;
+                $content_max = (isset($tempOptionPostFormat[$networkId][$networkType]['short_text'][$networkKind]['range_max'])) ? $tempOptionPostFormat[$networkId][$networkType]['short_text'][$networkKind]['range_max'] : 0;
+                $excerpt_min = (isset($tempOptionPostFormat[$networkId][$networkType]['short_text'][$networkKind]['excerpt_range_min'])) ? $tempOptionPostFormat[$networkId][$networkType]['short_text'][$networkKind]['excerpt_range_min'] : 0;
+                $excerpt_max = (isset($tempOptionPostFormat[$networkId][$networkType]['short_text'][$networkKind]['excerpt_range_max'])) ? $tempOptionPostFormat[$networkId][$networkType]['short_text'][$networkKind]['excerpt_range_max'] : 0;
+                $limit = (isset($tempOptionPostFormat[$networkId][$networkType]['short_text'][$networkKind]['limit'])) ? $tempOptionPostFormat[$networkId][$networkType]['short_text'][$networkKind]['limit'] : 0;
+            } else {
+                $defaultSchema = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
+                if (!isset($tempOptionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_max']) && isset($defaultSchema[$networkId][$networkType]['short_text']['excerpt_range_max'])) {
+                    $tempOptionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_max'] = $defaultSchema[$networkId][$networkType]['short_text']['excerpt_range_max'];
+                }
+                if (!isset($tempOptionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_min']) && isset($defaultSchema[$networkId][$networkType]['short_text']['excerpt_range_min'])) {
+                    $tempOptionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_min'] = $defaultSchema[$networkId][$networkType]['short_text']['excerpt_range_min'];
+                }
+                $content_min = (isset($tempOptionPostFormat[$networkId][$networkType]['short_text']['range_min'])) ? $tempOptionPostFormat[$networkId][$networkType]['short_text']['range_min'] : 0;
+                $content_max = (isset($tempOptionPostFormat[$networkId][$networkType]['short_text']['range_max'])) ? $tempOptionPostFormat[$networkId][$networkType]['short_text']['range_max'] : 0;
+                $excerpt_min = (isset($tempOptionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_min'])) ? $tempOptionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_min'] : 0;
+                $excerpt_max = (isset($tempOptionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_max'])) ? $tempOptionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_max'] : 0;
+                $limit = (isset($tempOptionPostFormat[$networkId][$networkType]['short_text']['limit'])) ? $tempOptionPostFormat[$networkId][$networkType]['short_text']['limit'] : 0;
+            }
 
             //PostFormat
             if (in_array($networkId, array(1, 2, 3, 12, 17, 19))) {
@@ -178,20 +210,13 @@ class B2S_RePost_Save {
                 }
                 $postData['content'] = $tempOptionPostFormat[$networkId][$networkType]['content'];
 
-                $preContent = addcslashes(B2S_Util::getExcerpt($this->content, (int) $tempOptionPostFormat[$networkId][$networkType]['short_text']['range_min'], (int) $tempOptionPostFormat[$networkId][$networkType]['short_text']['range_max']), "\\$");
+                $preContent = addcslashes(B2S_Util::getExcerpt($this->content, (int) $content_min, (int) $content_max), "\\$");
                 $postData['content'] = preg_replace("/\{CONTENT\}/", $preContent, $postData['content']);
 
                 $title = sanitize_text_field($this->title);
                 $postData['content'] = preg_replace("/\{TITLE\}/", addcslashes($title, "\\$"), $postData['content']);
-
-                $defaultSchema = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
-                if (!isset($tempOptionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_max'])) {
-                    $tempOptionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_max'] = $defaultSchema[$networkId][$networkType]['short_text']['excerpt_range_max'];
-                }
-                if (!isset($tempOptionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_min'])) {
-                    $tempOptionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_min'] = $defaultSchema[$networkId][$networkType]['short_text']['excerpt_range_min'];
-                }
-                $excerpt = (isset($this->excerpt) && !empty($this->excerpt)) ? addcslashes(B2S_Util::getExcerpt($this->excerpt, (int) $tempOptionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_min'], (int) $tempOptionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_max']), "\\$") : '';
+                
+                $excerpt = (isset($this->excerpt) && !empty($this->excerpt)) ? addcslashes(B2S_Util::getExcerpt($this->excerpt, (int) $excerpt_min, (int) $excerpt_max), "\\$") : '';
 
                 $postData['content'] = preg_replace("/\{EXCERPT\}/", $excerpt, $postData['content']);
 
@@ -220,8 +245,8 @@ class B2S_RePost_Save {
                     }
                 }
 
-                if (isset($tempOptionPostFormat[$networkId][$networkType]['short_text']['limit']) && (int) $tempOptionPostFormat[$networkId][$networkType]['short_text']['limit'] > 0) {
-                    $postData['content'] = B2S_Util::getExcerpt($postData['content'], 0, $tempOptionPostFormat[$networkId][$networkType]['short_text']['limit']);
+                if (isset($limit) && (int) $limit > 0) {
+                    $postData['content'] = B2S_Util::getExcerpt($postData['content'], 0, $limit);
                 }
             } else {
                 if ($networkId == 4) {

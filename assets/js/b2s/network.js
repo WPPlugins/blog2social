@@ -1108,10 +1108,23 @@ jQuery(document).on('click', '.b2s-edit-template-save-btn', function () {
     jQuery('.b2s-edit-template-post-content').each(function (i, obj) {
         var networkType = jQuery(obj).attr('data-network-type');
         template_data[networkType] = {};
+        if(jQuery('.b2s-edit-template-multi-kind[data-network-type="' + networkType + '"]').val() == 1) {
+            template_data[networkType]['multi_kind'] = 1;
+            template_data[networkType]['type_kind'] = {};
+            jQuery('.b2s-edit-template-range[data-network-type="' + networkType + '"]').each(function(index) {
+                var type_kind = jQuery(this).data('network-type-kind');
+                template_data[networkType]['type_kind'][type_kind] = {};
+                template_data[networkType]['type_kind'][type_kind]['range_max'] = jQuery(this).val();
+                template_data[networkType]['type_kind'][type_kind]['excerpt_range_max'] = jQuery('.b2s-edit-template-excerpt-range[data-network-type="' + networkType + '"][data-network-type-kind="' + type_kind + '"]').val();
+            });
+        } else {
+            template_data[networkType]['multi_kind'] = 0;
+            template_data[networkType]['range_max'] = jQuery('.b2s-edit-template-range[data-network-type="' + networkType + '"]').val();
+            template_data[networkType]['excerpt_range_max'] = jQuery('.b2s-edit-template-excerpt-range[data-network-type="' + networkType + '"]').val();
+        }
+        
         template_data[networkType]['format'] = jQuery('.b2s-edit-template-post-format[data-network-type="' + networkType + '"]').val();
         template_data[networkType]['content'] = jQuery('.b2s-edit-template-post-content[data-network-type="' + networkType + '"]').val();
-        template_data[networkType]['range_max'] = jQuery('.b2s-edit-template-range[data-network-type="' + networkType + '"]').val();
-        template_data[networkType]['excerpt_range_max'] = jQuery('.b2s-edit-template-excerpt-range[data-network-type="' + networkType + '"]').val();
         if (jQuery('#b2s-edit-template-network-id').val() == 12 || jQuery('#b2s-edit-template-network-id').val() == 1) {
             if(jQuery('.b2s-edit-template-enable-link[data-network-type="' + networkType + '"]').is(':checked')) {
                 template_data[networkType]['addLink'] = true;

@@ -5,7 +5,7 @@ Tags: auto post, auto publish, social media scheduling, social media calendar, s
 Donate link: https://paypal.me/adenion
 Requires at least: 4.7.0
 Tested up to: 5.5
-Stable tag: 6.5.4
+Stable tag: 6.5.5
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -218,6 +218,8 @@ To get started with the basics of Blog2Social and maybe find some useful tips an
 7. Keep track of your shared posts and scheduling plan with the Social Media Calendar.
 
 == Changelog ==
+= 6.5.5 = 
+Usability Optimization
 = 6.5.4 = 
 Usability Optimization
 = 6.5.3 = 
@@ -296,6 +298,8 @@ Usability Optimization
 Content Curation with links, WooCommerce compatibility, gutenberg editor compatibility
 
 == Upgrade Notice ==
+= 6.5.5 = 
+Usability Optimization
 = 6.5.4 = 
 Usability Optimization
 = 6.5.3 = 

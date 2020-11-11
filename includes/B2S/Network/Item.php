@@ -287,7 +287,11 @@ class B2S_Network_Item {
                     $displayName = stripslashes(get_user_by('id', $v['owner_blog_user_id'])->display_name);
                     $html .='<div class="b2s-network-approved-from">' . esc_html__("Assigned by", "blog2social") . ' ' . esc_html(((empty($displayName) || $displayName == false) ? __("Unknown username", "blog2social") : $displayName)) . '</div> ';
                 }
-                $html .= '<span class="b2s-network-item-auth-type">' . (($isDeprecated) ? '<span class="glyphicon glyphicon-exclamation-sign glyphicon-info"></span> ' : '') . ($networkId == 19 && isset($this->networkKindName[$v['networkKind']]) ? $this->networkKindName[$v['networkKind']] . '-' : '') . esc_html__('Page', 'blog2social') . (($networkId == 19 && (int) $v['networkKind'] == 0) ? ' <span class="hidden-xs">(' . esc_html__('Employer Branding', 'blog2social') . ')</span>' : '') . '</span>: <span class="b2s-network-item-auth-user-name">' . esc_html(stripslashes($v['networkUserName'])) . '</span> ';
+                if($networkId == 19) {
+                    $this->networkKindName[0] = sprintf(__('Company-Page (Employer Branding Profile, <a href="%s" target="_blank">Old Design until 2020/11/30</a>)', 'blog2social'), B2S_Tools::getSupportLink('xing_company_page_old_design'));
+                    $this->networkKindName[4] = esc_html__('Company-Page (Employer Branding Profile, New Design)', 'blog2social');
+                }
+                $html .= '<span class="b2s-network-item-auth-type">' . (($isDeprecated) ? '<span class="glyphicon glyphicon-exclamation-sign glyphicon-info"></span> ' : '') . ($networkId == 19 && isset($this->networkKindName[$v['networkKind']]) ? $this->networkKindName[$v['networkKind']] : esc_html__('Page', 'blog2social')) . '</span>: <span class="b2s-network-item-auth-user-name">' . esc_html(stripslashes($v['networkUserName'])) . '</span> ';
                 
                 if($networkId == 19 && (int) $v['networkKind'] == 1) {// Xing Business Pages Info
                     $html .= '<input type="hidden" value="1" id="b2sHasXingBusinessPage">';
@@ -657,12 +661,27 @@ class B2S_Network_Item {
 
     public function getEditTemplateFormContent($networkId, $networkType, $schema) {
         $defaultTemplate = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
-        $min = $defaultTemplate[$networkId][$networkType]['short_text']['range_min'];
-        $limit = $defaultTemplate[$networkId][$networkType]['short_text']['limit'];
+        
+        //V6.5.5 => Two different kinds of Xing Pages
+        $multi_kind = false;
+        if($networkId == 19 && $networkType == 1) {
+            $multi_kind = true;
+            $limit = 1000;
+            if(!isset($schema[$networkType]['short_text'][0]['limit'])) {
+                if(isset($schema[$networkType]['short_text']['limit'])) {
+                    $schema[$networkType]['short_text'] = array(0 => $schema[$networkType]['short_text'], 4 => $defaultTemplate[$networkId][$networkType]['short_text'][4]);
+                }
+            }
+        }
+        
+        
 
         //V5.6.1
-        if (!isset($schema[$networkType]['short_text']['excerpt_range_max'])) {
-            $schema[$networkType]['short_text']['excerpt_range_max'] = $defaultTemplate[$networkId][$networkType]['short_text']['excerpt_range_max'];
+        if(!$multi_kind) {
+            $limit = ((isset($defaultTemplate[$networkId][$networkType]['short_text']['limit'])) ? $defaultTemplate[$networkId][$networkType]['short_text']['limit'] : 0);
+            if (!isset($schema[$networkType]['short_text']['excerpt_range_max']) && isset($defaultTemplate[$networkId][$networkType]['short_text']['excerpt_range_max'])) {
+                $schema[$networkType]['short_text']['excerpt_range_max'] = $defaultTemplate[$networkId][$networkType]['short_text']['excerpt_range_max'];
+            }
         }
         
         $content = '';
@@ -749,27 +768,73 @@ class B2S_Network_Item {
         $content .= '<span class="b2s-edit-template-section-headline">' . esc_html__('Character limit', 'blog2social') . ' (CONTENT, EXCERPT)</span> <a href="#" class="b2s-info-btn del-padding-left b2sInfoCharacterLimitBtn">' . esc_html__('Info', 'Blog2Social') . '</a>';
         $content .= '</div>';
         $content .= '</div>';
-        $content .= '<div class="row">';
-        $content .= '<div class="col-md-12">';
-        $content .= '<div class="form-group">';
-        $content .= '<label class="col-sm-2 control-label b2s-edit-template-character-limit-label">{CONTENT}</label> <input type="number" class="b2s-edit-template-range" data-network-type="' . esc_attr($networkType) . '" value="' . esc_attr($schema[$networkType]['short_text']['range_max']) . '" min="1" max="' . esc_attr((($schema[$networkType]['short_text']['limit']) ? $schema[$networkType]['short_text']['limit'] : '')) . '" ' . ((B2S_PLUGIN_USER_VERSION < 1) ? 'readonly="true"' : '') . '>';
-        $content .= '</div>';
-        $content .= '</div>';
-        $content .= '</div>';
-        $content .= '<div class="row">';
-        $content .= '<div class="col-md-12">';
-        $content .= '<div class="form-group">';
-        $content .= '<label class="col-sm-2 control-label b2s-edit-template-character-limit-label">{EXCERPT}</label> <input type="number" class="b2s-edit-template-excerpt-range" data-network-type="' . esc_attr($networkType) . '" value="' . esc_attr($schema[$networkType]['short_text']['excerpt_range_max']) . '" min="1" max="' . esc_attr((($schema[$networkType]['short_text']['limit']) ? $schema[$networkType]['short_text']['limit'] : '')) . '" ' . ((B2S_PLUGIN_USER_VERSION < 1) ? 'readonly="true"' : '') . '>';
-        $content .= '</div>';
-        $content .= '</div>';
-        $content .= '</div>';
-        $content .= '<div class="row">';
-        $content .= '<div class="col-md-12 b2s-edit-template-link-info">';
-        $content .= '<i class="glyphicon glyphicon-info-sign"></i> ' . esc_html(__('recommended length', 'blog2social') . ': ' . $min . ' ' . __('characters', 'blog2social') . (((int) $limit != 0) ? '; ' . __('Network limit', 'blog2social') . ': ' . $limit . ' ' . __('characters', 'blog2social') : ''));
-        $content .= '</div>';
-        $content .= '</div>';
-        $content .= '<hr>';
-        $content .= '<br>';
+        if(!$multi_kind) {
+            $content .= '<div class="row">';
+            $content .= '<div class="col-md-12">';
+            $content .= '<div class="form-group">';
+            $content .= '<label class="col-sm-2 control-label b2s-edit-template-character-limit-label">{CONTENT}</label> <input type="number" class="b2s-edit-template-range" data-network-type="' . esc_attr($networkType) . '" value="' . esc_attr($schema[$networkType]['short_text']['range_max']) . '" min="1" max="' . esc_attr((($schema[$networkType]['short_text']['limit']) ? $schema[$networkType]['short_text']['limit'] : '')) . '" ' . ((B2S_PLUGIN_USER_VERSION < 1) ? 'readonly="true"' : '') . '>';
+            $content .= '</div>';
+            $content .= '</div>';
+            $content .= '</div>';
+            $content .= '<div class="row">';
+            $content .= '<div class="col-md-12">';
+            $content .= '<div class="form-group">';
+            $content .= '<label class="col-sm-2 control-label b2s-edit-template-character-limit-label">{EXCERPT}</label> <input type="number" class="b2s-edit-template-excerpt-range" data-network-type="' . esc_attr($networkType) . '" value="' . esc_attr($schema[$networkType]['short_text']['excerpt_range_max']) . '" min="1" max="' . esc_attr((($schema[$networkType]['short_text']['limit']) ? $schema[$networkType]['short_text']['limit'] : '')) . '" ' . ((B2S_PLUGIN_USER_VERSION < 1) ? 'readonly="true"' : '') . '>';
+            $content .= '</div>';
+            $content .= '</div>';
+            $content .= '</div>';
+            $content .= '<div class="row">';
+            $content .= '<div class="col-md-12 b2s-edit-template-link-info">';
+            $content .= '<i class="glyphicon glyphicon-info-sign"></i> ' . esc_html(__('recommended length', 'blog2social') . ': ' . $defaultTemplate[$networkId][$networkType]['short_text']['range_min'] . ' ' . __('characters', 'blog2social') . (((int) $limit != 0) ? '; ' . __('Network limit', 'blog2social') . ': ' . $limit . ' ' . __('characters', 'blog2social') : ''));
+            $content .= '</div>';
+            $content .= '</div>';
+            $content .= '<hr>';
+            $content .= '<br>';
+        } else {
+            $networkKindName = unserialize(B2S_PLUGIN_NETWORK_KIND);
+            if($networkId == 19) {
+                $networkKindName[0] = sprintf(__('Company-Page (Employer Branding Profile, <a href="%s" target="_blank">Old Design until 2020/11/30</a>)', 'blog2social'), B2S_Tools::getSupportLink('xing_company_page_old_design'));
+                $networkKindName[4] = esc_html__('Company-Page (Employer Branding Profile, New Design)', 'blog2social');
+            }
+            foreach ($schema[$networkType]['short_text'] as $kind_id => $short_text) {
+                $deprecated = ((isset($defaultTemplate[$networkId][$networkType]['short_text'][$kind_id]['deprecated_date']) && $defaultTemplate[$networkId][$networkType]['short_text'][$kind_id]['deprecated_date'] < date('Y-m-d')) ? true : false);
+                if($deprecated) {
+                    $content .= '<div style="display: none;">';
+                }
+                $content .= '<div class="row">';
+                $content .= '<div class="col-md-12">';
+                $content .= '<div class="form-group">';
+                $content .= '<br><span class="b2s-bold">' . ((isset($networkKindName[$kind_id])) ? $networkKindName[$kind_id] : '') . '</span>';
+                $content .= '</div>';
+                $content .= '</div>';
+                $content .= '</div>';
+                $content .= '<div class="row">';
+                $content .= '<div class="col-md-12">';
+                $content .= '<div class="form-group">';
+                $content .= '<label class="col-sm-2 control-label b2s-edit-template-character-limit-label">{CONTENT}</label> <input type="number" class="b2s-edit-template-range" data-network-type="' . esc_attr($networkType) . '" data-network-type-kind="' . esc_attr($kind_id) . '" value="' . esc_attr($short_text['range_max']) . '" min="1" max="' . esc_attr((($short_text['limit']) ? $short_text['limit'] : '')) . '" ' . ((B2S_PLUGIN_USER_VERSION < 1) ? 'readonly="true"' : '') . '>';
+                $content .= '</div>';
+                $content .= '</div>';
+                $content .= '</div>';
+                $content .= '<div class="row">';
+                $content .= '<div class="col-md-12">';
+                $content .= '<div class="form-group">';
+                $content .= '<label class="col-sm-2 control-label b2s-edit-template-character-limit-label">{EXCERPT}</label> <input type="number" class="b2s-edit-template-excerpt-range" data-network-type="' . esc_attr($networkType) . '" data-network-type-kind="' . esc_attr($kind_id) . '" value="' . esc_attr($short_text['excerpt_range_max']) . '" min="1" max="' . esc_attr((($short_text['limit']) ? $short_text['limit'] : '')) . '" ' . ((B2S_PLUGIN_USER_VERSION < 1) ? 'readonly="true"' : '') . '>';
+                $content .= '</div>';
+                $content .= '</div>';
+                $content .= '</div>';
+                $content .= '<div class="row">';
+                $content .= '<div class="col-md-12 b2s-edit-template-link-info">';
+                $content .= '<i class="glyphicon glyphicon-info-sign"></i> ' . esc_html(__('recommended length', 'blog2social') . ': ' . $defaultTemplate[$networkId][$networkType]['short_text'][$kind_id]['range_min'] . ' ' . __('characters', 'blog2social') . (((int) $short_text['limit'] != 0) ? '; ' . __('Network limit', 'blog2social') . ': ' . $short_text['limit'] . ' ' . __('characters', 'blog2social') : ''));
+                $content .= '</div>';
+                $content .= '</div>';
+                if($deprecated) {
+                    $content .= '</div>';
+                }
+            }
+            $content .= '<hr>';
+            $content .= '<br>';
+        }
+        $content .= '<input type="hidden" name="b2s-edit-template-multi-kind" class="b2s-edit-template-multi-kind" data-network-type="' . esc_attr($networkType) . '" value="' . (($multi_kind) ?  1 : 0) . '">';
 
         $content .= $this->networkPreview($networkId, $networkType, $schema);
 

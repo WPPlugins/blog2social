@@ -41,7 +41,7 @@ class B2S_Ship_Item {
     private $showImageAreaPage = array(10);
     private $showImageAreaGroup = array(8, 10);
     private $showMarketplace = array(19);
-    private $limitCharacterPage = array(3 => 1300, 8 => 1200, 19 => array(0 => 400, 1 => 2000)); // XING Company Page, Business Page
+    private $limitCharacterPage = array(3 => 1300, 8 => 1200, 19 => array(0 => 400, 1 => 2000, 4 => 1000)); // XING Company Page, Business Page
     private $limitCharacterGroup = array(19 => 10000);
     private $requiredUrl = array(1, 3, 8, 9, 10, 19);
     private $getText = array(1, 7, 10, 12, 16, 17, 18, 21);
@@ -324,7 +324,7 @@ class B2S_Ship_Item {
         }
         $content .= '<h4 class="pull-left b2s-post-item-details-network-display-name" data-network-auth-id="' . esc_attr($data->networkAuthId) . '">' . esc_html(stripslashes($network_display_name)) . '</h4>';
         $content .= '<div class="clearfix"></div>';
-        $content .= '<p class="pull-left">' . esc_html(($data->networkId == 19 && $data->networkType == 1 && isset($networkKindName[$data->networkKind]) ? $networkKindName[$data->networkKind] . '-' : '') . (($data->networkId == 4) ? esc_html__('Blog', 'blog2social') : $networkTypeName[$data->networkType]) . (($data->networkId == 19 && (int) $data->networkType == 1 && (int) $data->networkKind == 0) ? ' (' . __('Employer Branding', 'blog2social') . ')' : '') . ' | ' . $networkName[$data->networkId]);
+        $content .= '<p class="pull-left">' . esc_html(($data->networkId == 19 && $data->networkType == 1 && isset($networkKindName[$data->networkKind]) ? $networkKindName[$data->networkKind] : (($data->networkId == 4) ? esc_html__('Blog', 'blog2social') : $networkTypeName[$data->networkType]) .  ' | ' . $networkName[$data->networkId]));
         $content .= '<div class="b2s-post-item-details-message-result" data-network-auth-id="' . $data->networkAuthId . '" style="display:none;"></div>';
         $content .= '<span class="hidden-xs b2s-post-item-details-message-info" data-network-auth-id="' . esc_attr($data->networkAuthId) . '">' . $messageInfo . '</span></span>';
 
@@ -1325,21 +1325,52 @@ class B2S_Ship_Item {
     public function getMessagebyTemplate($data) {
         $post_template = $this->post_template[$data->networkId][$data->networkType];
 
-        //V5.6.1
-        if (!isset($post_template['short_text']['excerpt_range_max'])) {
-            $defaultSchema = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
-            $post_template['short_text']['excerpt_range_max'] = $defaultSchema[$data->networkId][$data->networkType]['short_text']['excerpt_range_max'];
-        }
-        if (!isset($post_template['short_text']['excerpt_range_min'])) {
-            $defaultSchema = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
-            $post_template['short_text']['excerpt_range_min'] = $defaultSchema[$data->networkId][$data->networkType]['short_text']['excerpt_range_min'];
+        //V6.5.5 - Xing Pages => Two diferend kinds
+        if($data->networkId == 19 && $data->networkType == 1 && (int) $data->networkKind >= 0){
+            if(!isset($post_template['short_text'][0]['limit'])) {
+                if(isset($post_template['short_text']['limit'])) {
+                    $default_template = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
+                    if(isset($default_template[$data->networkId][$data->networkType]['short_text'][4])) {
+                        $post_template['short_text'] = array(0 => $post_template['short_text'], 4 => $default_template[$data->networkId][$data->networkType]['short_text'][4]);
+                    }
+                } else {
+                    $default_template = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
+                    if(isset($default_template[$data->networkId][$data->networkType])) {
+                        $post_template = $default_template[$data->networkId][$data->networkType];
+                    }
+                }
+            }
+            $content_min = (isset($post_template['short_text'][$data->networkKind]['range_min'])) ? $post_template['short_text'][$data->networkKind]['range_min'] : 0;
+            $content_max = (isset($post_template['short_text'][$data->networkKind]['range_max'])) ? $post_template['short_text'][$data->networkKind]['range_max'] : 0;
+            $excerpt_min = (isset($post_template['short_text'][$data->networkKind]['excerpt_range_min'])) ? $post_template['short_text'][$data->networkKind]['excerpt_range_min'] : 0;
+            $excerpt_max = (isset($post_template['short_text'][$data->networkKind]['excerpt_range_max'])) ? $post_template['short_text'][$data->networkKind]['excerpt_range_max'] : 0;
+            $limit = (isset($post_template['short_text'][$data->networkKind]['limit'])) ? $post_template['short_text'][$data->networkKind]['limit'] : 0;
+        } else {
+            //V5.6.1
+            if (!isset($post_template['short_text']['excerpt_range_max'])) {
+                $defaultSchema = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
+                if(isset($defaultSchema[$data->networkId][$data->networkType]['short_text']['excerpt_range_max'])) {
+                    $post_template['short_text']['excerpt_range_max'] = $defaultSchema[$data->networkId][$data->networkType]['short_text']['excerpt_range_max'];
+                }
+            }
+            if (!isset($post_template['short_text']['excerpt_range_min'])) {
+                $defaultSchema = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
+                if(isset($defaultSchema[$data->networkId][$data->networkType]['short_text']['excerpt_range_min'])) {
+                    $post_template['short_text']['excerpt_range_min'] = $defaultSchema[$data->networkId][$data->networkType]['short_text']['excerpt_range_min'];
+                }
+            }
+            $content_min = (isset($post_template['short_text']['range_min'])) ? $post_template['short_text']['range_min'] : 0;
+            $content_max = (isset($post_template['short_text']['range_max'])) ? $post_template['short_text']['range_max'] : 0;
+            $excerpt_min = (isset($post_template['short_text']['excerpt_range_min'])) ? $post_template['short_text']['excerpt_range_min'] : 0;
+            $excerpt_max = (isset($post_template['short_text']['excerpt_range_max'])) ? $post_template['short_text']['excerpt_range_max'] : 0;
+            $limit = (isset($post_template['short_text']['limit'])) ? $post_template['short_text']['limit'] : 0;
         }
 
         $message = $post_template['content'];
 
         //B2S CC
         if ($this->b2sPostType == 'ex' && isset($this->postData->post_content) && !empty($this->postData->post_content)) {
-            $preContent = B2S_Util::getExcerpt(B2S_Util::prepareContent($this->postId, $this->postData->post_content, $this->postUrl, false, (in_array($data->networkId, $this->allowNoEmoji) ? false : true), $this->userLang), (int) $post_template['short_text']['range_min'], (int) $post_template['short_text']['range_max']);
+            $preContent = B2S_Util::getExcerpt(B2S_Util::prepareContent($this->postId, $this->postData->post_content, $this->postUrl, false, (in_array($data->networkId, $this->allowNoEmoji) ? false : true), $this->userLang), (int) $content_min, (int) $content_max);
             $appendFirst = true;
             if (strpos($message, '{CONTENT}') !== false) {
                 $message = preg_replace("/\{CONTENT\}/", addcslashes($preContent, "\\$"), $message);
@@ -1352,7 +1383,7 @@ class B2S_Ship_Item {
             //B2S Customize    
         } else {
             if (isset($this->postData->post_content) && !empty($this->postData->post_content)) {
-                $preContent = B2S_Util::getExcerpt(B2S_Util::prepareContent($this->postId, $this->postData->post_content, $this->postUrl, false, (in_array($data->networkId, $this->allowNoEmoji) ? false : true), $this->userLang), (int) $post_template['short_text']['range_min'], (int) $post_template['short_text']['range_max']);
+                $preContent = B2S_Util::getExcerpt(B2S_Util::prepareContent($this->postId, $this->postData->post_content, $this->postUrl, false, (in_array($data->networkId, $this->allowNoEmoji) ? false : true), $this->userLang), (int) $content_min, (int) $content_max);
                 $message = preg_replace("/\{CONTENT\}/", addcslashes($preContent, "\\$"), $message);
             } else {
                 $message = preg_replace("/\{CONTENT\}/", "", $message);
@@ -1366,7 +1397,7 @@ class B2S_Ship_Item {
             }
 
             if (isset($this->postData->post_excerpt) && !empty($this->postData->post_excerpt)) {
-                $excerpt = B2S_Util::getExcerpt(B2S_Util::prepareContent($this->postId, $this->postData->post_excerpt, $this->postUrl, false, (in_array($data->networkId, $this->allowNoEmoji) ? false : true), $this->userLang), (int) $post_template['short_text']['excerpt_range_min'], (int) $post_template['short_text']['excerpt_range_max']);
+                $excerpt = B2S_Util::getExcerpt(B2S_Util::prepareContent($this->postId, $this->postData->post_excerpt, $this->postUrl, false, (in_array($data->networkId, $this->allowNoEmoji) ? false : true), $this->userLang), (int) $excerpt_min, (int) $excerpt_max);
                 $message = stripslashes(preg_replace("/\{EXCERPT\}/", addcslashes($excerpt, "\\$"), $message));
             } else {
                 $message = preg_replace("/\{EXCERPT\}/", "", $message);
@@ -1389,8 +1420,8 @@ class B2S_Ship_Item {
             $message = preg_replace("/\\n/", "<br>", $message);
         }
 
-        if (isset($post_template['short_text']['limit']) && (int) $post_template['short_text']['limit'] > 0) {
-            $message = B2S_Util::getExcerpt($message, 0, $post_template['short_text']['limit']);
+        if (isset($limit) && (int) $limit > 0) {
+            $message = B2S_Util::getExcerpt($message, 0, $limit);
         }
 
         return $message;
