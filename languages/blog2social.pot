@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Blog2Social: Social Media Auto Post & Scheduler\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-11-10 12:49+0000\n"
+"POT-Creation-Date: 2020-11-19 11:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -1074,7 +1074,7 @@ msgstr ""
 
 #: views/b2s/curation.php:45 views/b2s/post.calendar.php:70
 #: views/b2s/post.sched.php:189 views/b2s/repost.php:73
-#: includes/B2S/Settings/Item.php:239 includes/B2S/Settings/Item.php:272
+#: includes/B2S/Settings/Item.php:239 includes/B2S/Settings/Item.php:276
 #: views/b2s/html/footer.php:160
 msgid "Link Post"
 msgstr ""
@@ -1082,7 +1082,7 @@ msgstr ""
 #: views/b2s/curation.php:47 views/b2s/curation.php:49
 #: views/b2s/post.calendar.php:70 views/b2s/post.sched.php:189
 #: views/b2s/repost.php:73 includes/B2S/Settings/Item.php:253
-#: includes/B2S/Settings/Item.php:272
+#: includes/B2S/Settings/Item.php:276
 msgid "Image Post"
 msgstr ""
 
@@ -4760,8 +4760,8 @@ msgid ""
 "autopilot, automatically schedule your social media posts with the Best Time "
 "Manager. Select images and post formats (link post or image post) for each "
 "social community. Upload and select any image for sharing. Save multiple "
-"combinations of networks for different sharing purposes. Start from only $5."
-"75 per month to benefit from PREMIUM features."
+"combinations of networks for different sharing purposes. Start from only $6."
+"58 per month to benefit from PREMIUM features."
 msgstr ""
 
 #: views/b2s/html/header.php:296

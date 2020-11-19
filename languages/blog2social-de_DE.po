@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the Plugins - Blog2Social: Social Media Auto Post &amp; Scheduler - Stable (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2020-11-10 12:50+0000\n"
+"PO-Revision-Date: 2020-11-19 11:30+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: Plugins - Blog2Social: Social Media Auto Post &amp; "
 "Scheduler - Stable (latest release)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-11-10 12:49+0000\n"
+"POT-Creation-Date: 2020-11-19 11:29+0000\n"
 "Last-Translator: marius <wolf.12345@gmx.de>\n"
 "Language-Team: Deutsch\n"
 "X-Loco-Version: 2.3.0; wp-5.4.4"
@@ -1186,7 +1186,7 @@ msgstr "Als Entwurf gespeichert."
 
 #: views/b2s/curation.php:45 views/b2s/post.calendar.php:70
 #: views/b2s/post.sched.php:189 views/b2s/repost.php:73
-#: includes/B2S/Settings/Item.php:239 includes/B2S/Settings/Item.php:272
+#: includes/B2S/Settings/Item.php:239 includes/B2S/Settings/Item.php:276
 #: views/b2s/html/footer.php:160
 msgid "Link Post"
 msgstr "Link-Beitrag"
@@ -1194,7 +1194,7 @@ msgstr "Link-Beitrag"
 #: views/b2s/curation.php:47 views/b2s/curation.php:49
 #: views/b2s/post.calendar.php:70 views/b2s/post.sched.php:189
 #: views/b2s/repost.php:73 includes/B2S/Settings/Item.php:253
-#: includes/B2S/Settings/Item.php:272
+#: includes/B2S/Settings/Item.php:276
 msgid "Image Post"
 msgstr "Bild-Beitrag"
 
@@ -5472,15 +5472,15 @@ msgid ""
 "autopilot, automatically schedule your social media posts with the Best Time "
 "Manager. Select images and post formats (link post or image post) for each "
 "social community. Upload and select any image for sharing. Save multiple "
-"combinations of networks for different sharing purposes. Start from only $5."
-"75 per month to benefit from PREMIUM features."
+"combinations of networks for different sharing purposes. Start from only $6."
+"58 per month to benefit from PREMIUM features."
 msgstr ""
 "Blog2Social PREMIUM kann so viel für Dich tun: Veröffentliche Deine "
 "Blogbeiträge mit dem Autoposter, plane Deine Social Media Beiträge "
 "automatisch mit dem Best Time Manager. Wähle Bilder und Postformate (Link-"
 "Beitrag oder Bild-Beitrag) für jede Social Community. Lade ein beliebiges "
 "Bild hoch teile es. Speicher mehrere Netzwerk-Gruppierungen für verschiedene "
-"Zwecke. Schon ab 5,75 € pro Monat kannst du mit den PREMIUM-Funktionen "
+"Zwecke. Schon ab 6,58 € pro Monat kannst du mit den PREMIUM-Funktionen "
 "durchstarten."
 
 #: views/b2s/html/header.php:296

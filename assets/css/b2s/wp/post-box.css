@@ -326,3 +326,7 @@
     font-weight: bold;
     margin: 5px 0px;
 }
+
+.b2s-post-box-calendar-content .fc-view-container .fc-view {
+    z-index: 1001;
+}
