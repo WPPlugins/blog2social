@@ -844,3 +844,24 @@ ul.b2s-network-item-auth-list li:last-child{
 .b2s-edit-template-preview-title-15 {
     font-weight: bold;
 }
+
+.b2s-edit-template-preview-profile-img-24 {
+    width: 30px;
+    border: 1px solid gray;
+    border-radius: 50%;
+}
+
+.b2s-edit-template-preview-inner-border-24 {
+    border: 1px solid gray;
+    border-radius: 5%;
+}
+
+.b2s-edit-template-preview-border-24, .b2s-edit-template-preview-image-border-24 {
+    padding: 10px;
+}
+
+.b2s-edit-template-preview-link-meta-box-24 {
+    margin-left: 16px;
+    padding-bottom: 10px;
+    border-left: 3px solid lightblue;
+}

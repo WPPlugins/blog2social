@@ -413,28 +413,39 @@ class B2S_Util {
             if (mb_strlen($text, 'UTF-8') < $count) {
                 return trim($text);
             }
-            $stops = array('.', ':');
-            $min = 1;
+            if ($max !== false && mb_strlen($text, 'UTF-8') < $max) {
+                return trim($text);
+            }
+
+            $stops = array('.', ':', '?', '!');
+            $min = $count;
             $cleanTruncateWord = true;
             $max = ($max !== false) ? ($max - $min) : ($min - 1);
             if (mb_strlen($text, 'UTF-8') < $max) {
                 return trim($text);
             }
 
-            $sub = mb_substr($text, $min, mb_strripos(mb_substr($text, $min, $max, 'UTF-8'), ' '), 'UTF-8');
-
+            $sub = mb_substr($text, $min, $max, 'UTF-8');
+            $stopAt = '';
+            $stopAtPos = 0;
             for ($i = 0; $i < count($stops); $i++) {
-                if (count($subArray = explode($stops[$i], $sub)) > 1) {
+                if (mb_strripos($sub, $stops[$i]) > $stopAtPos) {
+                    $stopAt = $stops[$i];
+                    $stopAtPos = mb_strripos($sub, $stops[$i]);
+                }
+            }
+
+            if (!empty($stopAt)) {
+                if (count($subArray = explode($stopAt, $sub)) > 1) {
                     $cleanTruncateWord = false;
                     if (mb_substr($subArray[count($subArray) - 1], 0, 1) == ' ' || mb_substr($subArray[count($subArray) - 1], 0, 1) == "\n") { //empty first charcater in last explode - delete last explode
                         $subArray[count($subArray) - 1] = ' ';
                     }
-                    if (mb_stripos($subArray[count($subArray) - 1], $stops[$i]) === false) { //delete last explode if no stops set
+                    if (mb_stripos($subArray[count($subArray) - 1], $stopAt) === false) { //delete last explode if no stops set
                         $subArray[count($subArray) - 1] = mb_substr($subArray[count($subArray) - 1], 0, mb_stripos($subArray[count($subArray) - 1], ' '));
                     }
-                    $sub = implode($stops[$i], $subArray);
+                    $sub = implode($stopAt, $subArray);
                     $add = false;
-                    break;
                 }
             }
 
