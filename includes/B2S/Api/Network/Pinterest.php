@@ -52,9 +52,9 @@ class B2S_Api_Network_Pinterest {
         $cookie = $this->cookie;
         $headerData = $this->setHeader($this->location);
         $requestData = array('headers' => $headerData, 'cookies' => $cookie, 'timeout' => $this->timeout);
-        $result = wp_remote_get($this->location.'pinterest/', $requestData);
+        $result = wp_remote_get($this->location . 'pinterest/', $requestData);
         if (is_wp_error($result)) {
-            return array('error' => 1, 'error_pos' => 0, 'location' => 'setRoute', 'error_data' => serialize($result) , 'error_code' => $result->get_error_code());
+            return array('error' => 1, 'error_pos' => 0, 'location' => 'setRoute', 'error_data' => serialize($result), 'error_code' => $result->get_error_code());
         }
         if ($result['response']['code'] == '302' && !empty($result['headers']['location'])) {
             $this->route = 'https://' . $this->cutFromTo($result['headers']['location'] . '/', "//", '/') . '/';
@@ -75,17 +75,35 @@ class B2S_Api_Network_Pinterest {
         $content = $result['body'];
         $csrfToken = '';
         $appVersion = trim($this->cutFromTo($content, '"app_version":"', '"'));
-        
+
+
+        //DEPRECATED REQUEST 12/2020
+        /* $loginData = array(
+          "options" => array(
+          "username_or_email" => $username,
+          "password" => $password
+          ),
+          "context" => array(
+          "app_version" => $appVersion,
+          )
+          );
+          $fields = array('data' => json_encode($loginData), 'source_url' => '/login/', 'module_path' => 'App()>LoginPage()>Login()>Button(class_name=primary, text=Log in, type=submit, tagName=button, size=large)'); */
+
+        //START SINCE 12/2020
         $loginData = array(
             "options" => array(
+                "get_user" => true,
                 "username_or_email" => $username,
-                "password" => $password
+                "password" => $password,
+                "no_fetch_context_on_resource" => false,
+                "app_type_from_client" => 6,
+                "recaptchaV3Token" => str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ")
             ),
-            "context" => array(
-                "app_version" => $appVersion,
-            )
+            "context" => array()
         );
-        $fields = array('data' => json_encode($loginData), 'source_url' => '/login/', 'module_path' => 'App()>LoginPage()>Login()>Button(class_name=primary, text=Log in, type=submit, tagName=button, size=large)');
+        $fields = array('data' => json_encode($loginData), 'source_url' => '/login/');
+        //END
+
         foreach ($cookie as $c) {
             if ($c->name == 'csrftoken') {
                 $csrfToken = $c->value;
@@ -167,10 +185,10 @@ class B2S_Api_Network_Pinterest {
                 $boardsData = array();
                 $boardsData[] = $response['resource_response'];
             }
-            if(isset($boardsData[0]['error']['status'])&& $boardsData[0]['error']['status'] != 'success'){
-                 return array('error' => 2, 'error_pos' => 1, 'error_data' => 'access_denied');
+            if (isset($boardsData[0]['error']['status']) && $boardsData[0]['error']['status'] != 'success') {
+                return array('error' => 2, 'error_pos' => 1, 'error_data' => 'access_denied');
             }
-            
+
             foreach ($boardsData as $allBoards) {
                 if (!empty($allBoards) && !empty($allBoards['data']['all_boards'])) {
                     foreach ($allBoards['data']['all_boards'] as $board) {
