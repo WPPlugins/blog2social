@@ -1,11 +1,11 @@
 ===Blog2Social: Social Media Auto Post & Scheduler===
 Contributors: Blog2Social, pr-gateway
 Requires PHP: 5.5.3
-Tags: auto post, auto publish, social media scheduling, social media calendar, social media automation, social media share, auto-publish, scheduling, social media post, social url share, social network share, share tweet, share links, share this, sharethis, social tools, admin, api, auto share to, autopost, auto-Posting, auto-schedule, auto-schedule social media posts, automatic social sharing plugin, blog marketing, blog2social, blogger, buffer, crossposting, cross-promotion, cross-promoting, bloglovin, bloglovin auto post, facebook, facebook auto post, facebook pages, google auto post, instagram, instagram auto post, jetpack, jetpack sharing, linkedin, linkedin auto post, medium, medium auto post, multiposting, pinterest, re-post, scheduling plugin, social media, social media auto publish, social media button, social media manager, social media plugin, social media publishing, social media scheduling tool, social media sharing, social media tool, social network auto publish, social network icon, social network widget, socialmedia, timing, torial, torial auto post, tumblr, twitter, twitter auto post, xing, xing auto post, xing groups, xing gruppen, xing personal profiles, xing company profiles, xing business pages, xing pages, xing seiten, auto post scheduler, repost, social media management, facebook fan page auto post, facebook profile auto post, social auto post, social autoposting, flickr, flickr auto posting, linkedin, linkedin auto posting, linkedin profile, facebook group, facebook gruppen, reddit, reddit auto posting, reddit auto post, social media calendar, editorial calendar, calendar plugin, Social Media Automatisierung, Social Media Management, Kalender, Planungs Kalender, Social Media Kalender, Content Marketing, Revive, Revive posts, Revive old posts, old posts, Reshare, Re-Share, automatically re-post, automatically reshare, auto repost, auto republish, recycle posts, bulk schedule, Google My Business, Google posts, imgur, vk, vkontakte, Vkontakte.ru, vk.com. Telegram, Telegram channels, Telegram groups, share multiple images, image gallery 
+Tags: auto post, auto publish, social media scheduling, social media calendar, social media automation, social media share, auto-publish, scheduling, social media post, social url share, social network share, share tweet, share links, share this, share text posts, share images, share video links, social tools, admin, api, auto share to, autopost, auto-Posting, auto-schedule, auto-schedule social media posts, automatic social sharing plugin, blog marketing, blog2social, blogger, buffer, crossposting, cross-promotion, cross-promoting, bloglovin, bloglovin auto post, facebook, facebook auto post, facebook pages, google auto post, instagram, instagram auto post, jetpack, jetpack sharing, linkedin, linkedin auto post, medium, medium auto post, multiposting, pinterest, re-post, scheduling plugin, social media, social media auto publish, social media button, social media manager, social media plugin, social media publishing, social media scheduling tool, social media sharing, social media tool, social network auto publish, social network icon, social network widget, socialmedia, timing, torial, torial auto post, tumblr, twitter, twitter auto post, xing, xing auto post, xing groups, xing gruppen, xing personal profiles, xing company profiles, xing business pages, xing pages, xing seiten, auto post scheduler, repost, social media management, facebook fan page auto post, facebook profile auto post, social auto post, social autoposting, flickr, flickr auto posting, linkedin, linkedin auto posting, linkedin profile, facebook group, facebook gruppen, reddit, reddit auto posting, reddit auto post, social media calendar, editorial calendar, calendar plugin, Social Media Automatisierung, Social Media Management, Kalender, Planungs Kalender, Social Media Kalender, Content Marketing, Revive, Revive posts, Revive old posts, old posts, Reshare, Re-Share, automatically re-post, automatically reshare, auto repost, auto republish, recycle posts, bulk schedule, Google My Business, Google posts, imgur, vk, vkontakte, Vkontakte.ru, vk.com. Telegram, Telegram channels, Telegram groups, share multiple images, image gallery 
 Donate link: https://paypal.me/adenion
 Requires at least: 4.7.0
 Tested up to: 5.6
-Stable tag: 6.5.8
+Stable tag: 6.6.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,9 +16,9 @@ Autopost, schedule and share blog posts and contents on social media, pages & gr
 Autopost, cross-promote, schedule and automatically share your blog posts to social networks such as **Facebook, Twitter, Google My Business, LinkedIn, XING, Instagram, Pinterest, Imgur, Flickr, Reddit, VK.com, Medium, Tumblr, Torial, Diigo, Bloglovin and Telegram.**
 Blog2Social automatically creates social media posts for your content and auto-posts at the best times for each network. Save time and pain of manually sharing and promoting your site on social media.
 
-_Compatible with WooCommerce, Gutenberg Editor, Hummingbird, Bitly, Rebrand.ly, Sniply & WP Automatic Plugin._
+_Compatible with WooCommerce, Gutenberg Editor, Hummingbird, Bitly, Rebrand.ly, Sniply, WP Automatic Plugin, Page Builder & RSS Importer._
 
-* Version 6.5: Multiple image post & New Network: Telegram
+* Version 6.6: Share text-posts and video links, Instagram hashtag shuffle and Telegram add-on for your Smart or Pro license
 
 Download Blog2Social today to make your social media marketing for your WordPress site or blog easier than ever. Blog2Social is a freemium plugin, with a free comprehensive basic version and premium plans offering more advanced features. To ensure compliance with the high quality standards of the new networks’ API rules and community guidelines, some functions of the auto-poster are premium features and not part of the free version. 
 The Blog2Social free version offers you a wide range of features. ([See what’s included in the free version](https://wordpress.org/plugins/blog2social/#faq "Blog2Social Free Features")). 
@@ -89,7 +89,7 @@ Activate the autoposter to **automatically share your new and updated posts** on
 Share and schedule links and posts from any source to **automatically fill your social media feeds with a consistent content mix** of your own content and third-party content. Import content via RSS or share any URL-Link, or use the [free Blog2Social Extension for Firefox and Chrome](https://www.blog2social.com/en/webapp/extension/ "Blog2Social Browser Extension") to save links while browsing and share or schedule them whenever you want.
 
 
-**#6 Create Social Media Posts any source**  –  share updates, images, and links from one central platform and schedule all your social media posts in one social media calendar.
+**#6 Create Social Media Posts any source**  –  share updates, images, texts, links and video links from one central platform and schedule all your social media posts in one social media calendar.
 
 Save valuable time by managing your complete **social media content right from your WordPress dashboard.**
 
@@ -125,17 +125,20 @@ The Blog2Social Plugin is available in the following language versions
 * Portuguese
 * Russian
 * Spanish
+* Italian
+* Swedish
 
 **Contributors**
 
 * Thanks to [Almaz](https://almazworks.com/ "Almaz") for translating this plugin into Russian
 * Thanks to [Olivier](https://extraspeech.com/ "Olivier") for translating this plugin into French
-* Thanks to [Juanma](https://wpnovatos.com/ "Juanma") for translating this plugin into Spanish
+* Thanks to [Daniel](https://bananklubben.se/ "Daniel Guldstrand") for translating this plugin into Swedish
+* Thanks to [Olga](https://jascin.net "Olga Jascin") and [Francesco](https://ceotech.it "Francesco Palmieri") for translating this plugin into Italian
 
 == Installation ==
 1. Go to the Admin Panel of your WordPress dashboard
 
-2. Select “Plugin” -> “Add New” in the left hand side menu
+2. Select "Plugin" -> "Add New" in the left hand side menu
 
 3. Enter "Blog2Social" in the "Search Plugins" text field
 
@@ -218,6 +221,8 @@ To get started with the basics of Blog2Social and maybe find some useful tips an
 7. Keep track of your shared posts and scheduling plan with the Social Media Calendar.
 
 == Changelog ==
+= 6.6.0 = 
+Share text-posts and video links, Instagram hashtag shuffle and Telegram add-on for your Smart or Pro license
 = 6.5.8 = 
 Usability Optimization
 = 6.5.7 = 
@@ -304,6 +309,8 @@ Usability Optimization
 Content Curation with links, WooCommerce compatibility, gutenberg editor compatibility
 
 == Upgrade Notice ==
+= 6.6.0 = 
+Share text-posts and video links, Instagram hashtag shuffle and Telegram add-on for your Smart or Pro license
 = 6.5.8 = 
 Usability Optimization
 = 6.5.7 = 

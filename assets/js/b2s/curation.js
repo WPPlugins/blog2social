@@ -250,13 +250,18 @@ jQuery(document).on('click', '#b2s-btn-curation-share', function () {
             jQuery('#b2s-post-curation-comment').addClass('error');
             noContent = true;
         }
-    } else {
+    } else if(jQuery('#b2s-curation-post-format').val() == '1') {
         if (jQuery('.b2s-image-url-hidden-field').val().length === 0) {
             jQuery('.b2s-post-item-details-url-image').addClass('error');
             noContent = true;
         }
         if (jQuery('#b2s-post-curation-comment-image').val().length === 0) {
             jQuery('#b2s-post-curation-comment-image').addClass('error');
+            noContent = true;
+        }
+    } else {
+        if (jQuery('#b2s-post-curation-comment-text').val().length === 0) {
+            jQuery('#b2s-post-curation-comment-text').addClass('error');
             noContent = true;
         }
     }
@@ -270,6 +275,7 @@ jQuery(document).on('click', '#b2s-btn-curation-share', function () {
     jQuery('.b2s-curation-settings-area').hide();
     jQuery('.b2s-curation-preview-area').hide();
     jQuery('.b2s-curation-image-area').hide();
+    jQuery('.b2s-curation-text-area').hide();
     jQuery('.b2s-curation-select').hide();
 
     jQuery.ajax({
@@ -294,8 +300,10 @@ jQuery(document).on('click', '#b2s-btn-curation-share', function () {
                 jQuery('.b2s-curation-settings-area').show();
                 if(jQuery('#b2s-curation-post-format').val() == '0') {
                     jQuery('.b2s-curation-preview-area').show();
-                } else {
+                } else if(jQuery('#b2s-curation-post-format').val() == '1') {
                     jQuery('.b2s-curation-image-area').show();
+                } else {
+                    jQuery('.b2s-curation-text-area').show();
                 }
 
                 if (data.error == 'NO_AUTH') {
@@ -412,6 +420,7 @@ jQuery(document).on('click', '#b2s-btn-curation-customize', function () {
     jQuery('.b2s-curation-settings-area').hide();
     jQuery('.b2s-curation-preview-area').hide();
     jQuery('.b2s-curation-image-area').hide();
+    jQuery('.b2s-curation-text-area').hide();
     jQuery('.b2s-curation-select').hide();
     jQuery.ajax({
         processData: false,
@@ -522,6 +531,7 @@ jQuery(document).on('click', '#b2s-btn-curation-draft', function () {
     jQuery('.b2s-curation-settings-area').hide();
     jQuery('.b2s-curation-preview-area').hide();
     jQuery('.b2s-curation-image-area').hide();
+    jQuery('.b2s-curation-text-area').hide();
     jQuery('.b2s-curation-select').hide();
     jQuery.ajax({
         processData: false,
@@ -567,31 +577,62 @@ jQuery(document).on('click', '.b2s-curation-format-link', function() {
     if(jQuery(this).hasClass('btn-primary')){
         return false;
     }
-    jQuery('#b2s-post-curation-comment').val(jQuery('#b2s-post-curation-comment-image').val());
+    jQuery('#b2s-post-curation-comment').val(jQuery('#b2s-post-curation-comment-dummy').val());
     jQuery('#b2s-curation-post-format').val('0');
     jQuery('.b2s-curation-format-link').removeClass('btn-light').addClass('btn-primary');
+    jQuery('.b2s-curation-format-video').removeClass('btn-primary').addClass('btn-light');
     jQuery('.b2s-curation-format-image').removeClass('btn-primary').addClass('btn-light');
+    jQuery('.b2s-curation-format-text').removeClass('btn-primary').addClass('btn-light');
     jQuery('.b2s-loading-area').hide();
     jQuery('.b2s-curation-link-area').show();
     jQuery('.b2s-curation-image-area').hide();
+    jQuery('.b2s-curation-text-area').hide();
     if(jQuery('.b2s-curation-input-area').is(':visible')){
         jQuery('.b2s-curation-settings-area').hide();
     } else {
         jQuery('.b2s-curation-settings-area').show();
     }
+    jQuery('.b2s-curation-input-area-info-header-text').show();
+    jQuery('.b2s-curation-input-area-info-header-text-video').hide();
+});
+
+jQuery(document).on('click', '.b2s-curation-format-video', function() {
+    if(jQuery(this).hasClass('btn-primary')){
+        return false;
+    }
+    jQuery('#b2s-post-curation-comment').val(jQuery('#b2s-post-curation-comment-dummy').val());
+    jQuery('#b2s-curation-post-format').val('0');
+    jQuery('.b2s-curation-format-video').removeClass('btn-light').addClass('btn-primary');
+    jQuery('.b2s-curation-format-link').removeClass('btn-primary').addClass('btn-light');
+    jQuery('.b2s-curation-format-image').removeClass('btn-primary').addClass('btn-light');
+    jQuery('.b2s-curation-format-text').removeClass('btn-primary').addClass('btn-light');
+    jQuery('.b2s-loading-area').hide();
+    jQuery('.b2s-curation-link-area').show();
+    jQuery('.b2s-curation-image-area').hide();
+    jQuery('.b2s-curation-text-area').hide();
+    if(jQuery('.b2s-curation-input-area').is(':visible')){
+        jQuery('.b2s-curation-settings-area').hide();
+    } else {
+        jQuery('.b2s-curation-settings-area').show();
+    }
+    jQuery('.b2s-curation-input-area-info-header-text').hide();
+    jQuery('.b2s-curation-input-area-info-header-text-video').show();
 });
 
 jQuery(document).on('click', '.b2s-curation-format-image', function() {
     if(jQuery(this).hasClass('btn-primary')){
         return false;
     }
-    jQuery('#b2s-post-curation-comment-image').val(jQuery('#b2s-post-curation-comment').val());
+    jQuery('#b2s-post-curation-comment-image').val(jQuery('#b2s-post-curation-comment-dummy').val());
     jQuery('#b2s-curation-post-format').val('1');
     jQuery('.b2s-loading-area').show();
     jQuery('.b2s-curation-link-area').hide();
     jQuery('.b2s-curation-image-area').hide();
+    jQuery('.b2s-curation-text-area').hide();
     jQuery('.b2s-curation-format-image').removeClass('btn-light').addClass('btn-primary');
     jQuery('.b2s-curation-format-link').removeClass('btn-primary').addClass('btn-light');
+    jQuery('.b2s-curation-format-video').removeClass('btn-primary').addClass('btn-light');
+    jQuery('.b2s-curation-format-text').removeClass('btn-primary').addClass('btn-light');
     if(jQuery('.b2s-curation-settings-area').html().length == 0) {
         jQuery.ajax({
             url: ajaxurl,
@@ -640,6 +681,80 @@ jQuery(document).on('click', '.b2s-curation-format-image', function() {
         jQuery('.b2s-curation-settings-area').show();
     }
     return false;
+});
+
+jQuery(document).on('click', '.b2s-curation-format-text', function() {
+    if(jQuery(this).hasClass('btn-primary')){
+        return false;
+    }
+    jQuery('#b2s-post-curation-comment-text').val(jQuery('#b2s-post-curation-comment-dummy').val());
+    jQuery('#b2s-curation-post-format').val('2');
+    jQuery('.b2s-loading-area').show();
+    jQuery('.b2s-curation-link-area').hide();
+    jQuery('.b2s-curation-image-area').hide();
+    jQuery('.b2s-curation-text-area').hide();
+    jQuery('.b2s-curation-format-text').removeClass('btn-light').addClass('btn-primary');
+    jQuery('.b2s-curation-format-link').removeClass('btn-primary').addClass('btn-light');
+    jQuery('.b2s-curation-format-video').removeClass('btn-primary').addClass('btn-light');
+    jQuery('.b2s-curation-format-image').removeClass('btn-primary').addClass('btn-light');
+    if(jQuery('.b2s-curation-settings-area').html().length == 0) {
+        jQuery.ajax({
+            url: ajaxurl,
+            type: "GET",
+            dataType: "json",
+            cache: false,
+            data: {
+                'action': 'b2s_get_curation_ship_details',
+                'b2s_security_nonce': jQuery('#b2s_security_nonce').val()
+            },
+            error: function () {
+                jQuery('.b2s-server-connection-fail').show();
+                return false;
+            },
+            success: function (data) {
+                if(jQuery('.b2s-curation-format-text').hasClass('btn-primary')) {
+                    if (data.result == true) {
+                        jQuery('.b2s-curation-settings-area').html(data.settings);
+                        jQuery('#b2s-post-curation-profile-select [value="0"]').prop('selected', true).trigger('change');
+                        jQuery('.b2s-loading-area').hide();
+                        jQuery('.b2s-curation-text-area').show();
+                        jQuery('.b2s-curation-settings-area').show();
+                        loadDraftShipData();
+                        return false;
+                    } else {
+                        jQuery('.b2s-loading-area').hide();
+                        if(data.error == 'nonce') {
+                            jQuery('.b2s-nonce-check-fail').show();
+                        }
+                        if (data.error == "NO_AUTH") {
+                            jQuery('.b2s-curation-text-area').show();
+                            jQuery('.b2s-curation-settings-area').hide();
+                            jQuery('#b2s-curation-no-auth-info').show();
+                            jQuery('#b2s-curation-no-review-info').hide();
+                            jQuery('#b2s-curation-no-data-info').hide();
+                        }
+                        jQuery('#b2s-btn-curation-customize').prop("disabled", true);
+                        jQuery('#b2s-btn-curation-share').prop("disabled", true);
+                    }
+                }
+            }
+        });
+    } else {
+        jQuery('.b2s-loading-area').hide();
+        jQuery('.b2s-curation-text-area').show();
+        jQuery('.b2s-curation-settings-area').show();
+    }
+    return false;
+});
+
+jQuery(document).on('change', '#b2s-post-curation-comment', function() {
+    jQuery('#b2s-post-curation-comment-dummy').val(jQuery('#b2s-post-curation-comment').val());
+});
+jQuery(document).on('change', '#b2s-post-curation-comment-image', function() {
+    jQuery('#b2s-post-curation-comment-dummy').val(jQuery('#b2s-post-curation-comment-image').val());
+});
+jQuery(document).on('change', '#b2s-post-curation-comment-text', function() {
+    jQuery('#b2s-post-curation-comment-dummy').val(jQuery('#b2s-post-curation-comment-text').val());
 });
 
 var emojiTranslation = JSON.parse(jQuery('#b2sEmojiTranslation').val());
@@ -817,6 +932,13 @@ jQuery(document).on('keyup', '.b2s-post-item-details-item-message-input', functi
 });
 
 jQuery(document).on('click', '.b2s-curation-info-premium-btn', function () {
+    if(jQuery(this).data('type') == 'text') {
+        jQuery('#b2s-modal-header-text').show();
+        jQuery('#b2s-modal-header-image').hide();
+    } else {
+        jQuery('#b2s-modal-header-image').show();
+        jQuery('#b2s-modal-header-text').hide();
+    }
     jQuery('#b2sInfoCCModal').modal('show');
 });
 
@@ -855,3 +977,7 @@ function loadDraftShipData() {
         }
     }
 }
+
+jQuery(document).on('click', '.b2sTextPostInfoModalBtn', function() {
+    jQuery('#b2sTextPostInfoModal').modal('show');
+});

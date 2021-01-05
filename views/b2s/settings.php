@@ -37,6 +37,18 @@ $settingsItem = new B2S_Settings_Item();
                                 <li>
                                     <a href="#b2s-social-meta-data" class="b2s-social-meta-data" data-toggle="tab"><?php esc_html_e('Social Meta Data', 'blog2social') ?></a>
                                 </li>
+                                <li>
+                                    <a href="admin.php?page=blog2social-repost" class="b2s-re-post"><?php esc_html_e("Re-Share Posts", "blog2social") ?></a> 
+                                </li>
+                                <li>
+                                    <a href="#b2s-network" class="b2s-network" data-toggle="tab"><?php esc_html_e("Social Media Networks", "blog2social") ?></a> 
+                                </li>
+                                <li>
+                                    <a href="#b2s-times" class="b2s-times" data-toggle="tab"><?php esc_html_e("Social Media Time Settings", "blog2social") ?></a> 
+                                </li>
+                                <li>
+                                    <a href="#b2s-templates" class="b2s-templates" data-toggle="tab"><?php esc_html_e("Post Templates", "blog2social") ?></a> 
+                                </li>
                             </ul>
                             <hr class="b2s-settings-line">
                             <div class="tab-content clearfix">
@@ -46,24 +58,76 @@ $settingsItem = new B2S_Settings_Item();
                                 <div class="tab-pane" id="b2s-social-meta-data">
                                     <form class="b2sSaveSocialMetaTagsSettings" method="post" novalidate="novalidate">
                                         <?php echo $settingsItem->getSocialMetaDataHtml(); ?>
-                                            <button class="btn btn-primary pull-right" type="submit" <?php if(B2S_PLUGIN_ADMIN) { echo ''; } else { echo 'disabled="true"'; } ?>><?php esc_html_e('save', 'blog2social') ?></button>
+                                        <button class="btn btn-primary pull-right" type="submit" <?php if (B2S_PLUGIN_ADMIN) {
+                                            echo '';
+                                        } else {
+                                            echo 'disabled="true"';
+                                        } ?>><?php esc_html_e('save', 'blog2social') ?></button>
                                         <input type="hidden" name="is_admin" value="<?php echo ((B2S_PLUGIN_ADMIN) ? 1 : 0) ?>">
                                         <input type="hidden" name="version" value="<?php echo B2S_PLUGIN_USER_VERSION ?>">
                                         <input type="hidden" name="action" value="b2s_save_social_meta_tags">
                                     </form>
                                 </div>
+                                <div class="tab-pane" id="b2s-network">
+                                    <p><strong><?php esc_html_e("Connect Blog2Social with 16 different social media networks you like to share your WordPress blog posts and pages as well as imported posts and social media posts on. The following networks are available:", "blog2social") ?></strong></p>
+                                    <br>
+                                    <ul class="list-group">
+                                        <li class="list-group-item"><img class="b2s-network-image" alt="Facebook" src="<?php echo plugins_url('/assets/images/portale/1_flat.png', B2S_PLUGIN_FILE) ?>"> Facebook</li>
+                                        <li class="list-group-item"><img class="b2s-network-image" alt="Twitter" src="<?php echo plugins_url('/assets/images/portale/2_flat.png', B2S_PLUGIN_FILE) ?>"> Twitter</li>
+                                        <li class="list-group-item"><img class="b2s-network-image" alt="Instagram" src="<?php echo plugins_url('/assets/images/portale/12_flat.png', B2S_PLUGIN_FILE) ?>"> Instagram</li>
+                                        <li class="list-group-item"><img class="b2s-network-image" alt="Google My Business" src="<?php echo plugins_url('/assets/images/portale/18_flat.png', B2S_PLUGIN_FILE) ?>"> Google My Business</li>
+                                        <li class="list-group-item"><img class="b2s-network-image" alt="LinkedIn" src="<?php echo plugins_url('/assets/images/portale/3_flat.png', B2S_PLUGIN_FILE) ?>"> LinkedIn</li>
+                                        <li class="list-group-item"><img class="b2s-network-image" alt="XING" src="<?php echo plugins_url('/assets/images/portale/19_flat.png', B2S_PLUGIN_FILE) ?>"> XING</li>
+                                        <li class="list-group-item"><img class="b2s-network-image" alt="Pinterest" src="<?php echo plugins_url('/assets/images/portale/6_flat.png', B2S_PLUGIN_FILE) ?>"> Pinterest</li>
+                                        <li class="list-group-item"><img class="b2s-network-image" alt="Reddit" src="<?php echo plugins_url('/assets/images/portale/15_flat.png', B2S_PLUGIN_FILE) ?>"> Reddit</li>
+                                        <li class="list-group-item"><img class="b2s-network-image" alt="Torial" src="<?php echo plugins_url('/assets/images/portale/14_flat.png', B2S_PLUGIN_FILE) ?>"> Torial</li>
+                                        <li class="list-group-item"><img class="b2s-network-image" alt="Medium" src="<?php echo plugins_url('/assets/images/portale/11_flat.png', B2S_PLUGIN_FILE) ?>"> Medium</li>
+                                        <li class="list-group-item"><img class="b2s-network-image" alt="Tumblr" src="<?php echo plugins_url('/assets/images/portale/4_flat.png', B2S_PLUGIN_FILE) ?>"> Tumblr</li>
+                                        <li class="list-group-item"><img class="b2s-network-image" alt="Flickr" src="<?php echo plugins_url('/assets/images/portale/7_flat.png', B2S_PLUGIN_FILE) ?>"> Flickr</li>
+                                        <li class="list-group-item"><img class="b2s-network-image" alt="Diigo" src="<?php echo plugins_url('/assets/images/portale/9_flat.png', B2S_PLUGIN_FILE) ?>"> Diigo</li>
+                                        <li class="list-group-item"><img class="b2s-network-image" alt="Bloglovin" src="<?php echo plugins_url('/assets/images/portale/16_flat.png', B2S_PLUGIN_FILE) ?>"> Bloglovin</li>
+                                        <li class="list-group-item"><img class="b2s-network-image" alt="VK" src="<?php echo plugins_url('/assets/images/portale/17_flat.png', B2S_PLUGIN_FILE) ?>"> VK</li>
+                                        <li class="list-group-item"><img class="b2s-network-image" alt="Telegram" src="<?php echo plugins_url('/assets/images/portale/24_flat.png', B2S_PLUGIN_FILE) ?>"> Telegram</li>
+                                    </ul>
+                                    <p><?php echo sprintf(__('You will find more information on how to connect your social media networks in the <a href="%s" target="_blank">connecting social media network guide</a>.', 'blog2social'), B2S_Tools::getSupportLink('faq_network')); ?></p>
+                                    <br>
+                                    <a href="admin.php?page=blog2social-network" class="btn btn-sm btn-primary"><i class="glyphicon glyphicon-user"></i> <?php esc_html_e('Connect your social media networks', 'blog2social') ?></a>
+                                </div>
+                                <div class="tab-pane" id="b2s-times">
+                                    <p><?php esc_html_e('Use the pre-defined best time settings or define your own best time settings for sharing  your posts . Posting at the right time can be essential to make sure your content is most likely be seen.', 'blog2social') ?></p>
+                                    <br>
+                                    <p><?php echo sprintf(__('You will find more information about the pre-defined best time settings by Blog2Social in this <a href="%s" target="_blank">best time guide</a>.', 'blog2social'), B2S_Tools::getSupportLink('besttimes_blogpost')); ?></p>
+                                    <br>
+                                    <p><?php echo sprintf(__('An instruction on how to define your own best times is explained in the guide "<a href="%s" target="_blank">How do I set my own time setting to post on social media?</a>".', 'blog2social'), B2S_Tools::getSupportLink('besttimes_faq')); ?></p>
+                                    <br>
+                                    <a href="admin.php?page=blog2social-network" class="btn btn-sm btn-primary"><i class="glyphicon glyphicon-time"></i> <?php esc_html_e('Check, edit or define your social media time settings', 'blog2social') ?></a>
+                                </div>
+                                <div class="tab-pane" id="b2s-templates">
+                                    <p><strong><?php esc_html_e('Edit the post templates for each social media network to turn your social media posts automatically into tailored posts for each network and community. You can edit the structure of your post with the following variables:', 'blog2social') ?></strong></p>
+                                    <br>
+                                    <ul class="list-group">
+                                        <li class="list-group-item"><?php esc_html_e('Title: The title of your post.', 'blog2social') ?></li>
+                                        <li class="list-group-item"><?php esc_html_e('Content: The content of your post.', 'blog2social') ?></li>
+                                        <li class="list-group-item"><?php esc_html_e('Excerpt: The summary of your post (you define it in the side menu of your post).', 'blog2social') ?></li>
+                                        <li class="list-group-item"><?php esc_html_e('Keywords: The tags you have set in your post.', 'blog2social') ?></li>
+                                        <li class="list-group-item"><?php esc_html_e('Author: The author of the post.', 'blog2social') ?></li>
+                                    </ul>
+                                    <p><?php echo sprintf(__('You will find more information on how to use post templates for your social media posts in this <a href="%s" target="_blank">post template guide</a>.', 'blog2social'), B2S_Tools::getSupportLink('template_faq')); ?></p>
+                                    <br>
+                                    <a href="admin.php?page=blog2social-network" class="btn btn-sm btn-primary"><i class="glyphicon glyphicon-pencil"></i> <?php esc_html_e('Define your post templates for each social media network', 'blog2social') ?></a>
+                                </div>
                             </div>
                         </div>
                         <input type="hidden" id="b2s_user_version" value="<?php echo B2S_PLUGIN_USER_VERSION; ?>" />
-                        <?php
-                        $noLegend = 1;
-                        require_once (B2S_PLUGIN_DIR . 'views/b2s/html/footer.php');
-                        ?>
+<?php
+$noLegend = 1;
+require_once (B2S_PLUGIN_DIR . 'views/b2s/html/footer.php');
+?>
                     </div>
                 </div>
             </div>
         </div>
-        <?php require_once (B2S_PLUGIN_DIR . 'views/b2s/html/sidebar.php'); ?>
+<?php require_once (B2S_PLUGIN_DIR . 'views/b2s/html/sidebar.php'); ?>
     </div>
 </div>
 
@@ -81,10 +145,10 @@ $settingsItem = new B2S_Settings_Item();
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="b2s-modal-close close" data-modal-name="#b2sInfoAllowShortcodeModal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title"><?php esc_html_e('Allow shortcodes in my post', 'blog2social') ?></h4>
+                <h4 class="modal-title"><?php esc_html_e('Allow shortcodes in my social media posts (e.g. Page Builder)', 'blog2social') ?></h4>
             </div>
             <div class="modal-body">
-                <?php esc_html_e('Shortcodes are used by some wordpress plugins like Elementor, Visual Composer and Content Builder. When a shortcode is inserted in a WordPress post or page, it is replaced with some other content when you publish the article on your blog. In other words, a shortcode instructs WordPress to find a special command that is placed in square brackets ([]) and replace it with the appropriate dynamic content by a plugin you use.<br><br>Activate this feature, if you should use dynamic elements in your articles.', 'blog2social') ?>
+<?php echo sprintf(__('Some WordPress plugins use short codes, e.g. Page Builder plugins. When a shortcode is inserted in a WordPress post or WordPress page, WordPress calls the function that is included in the shortcode and performs the corresponding actions as soon as you publish your post on your Wordpress website. If you like Blog2Social to consider shortcodes when posting to social media and automatically insert the defined content in your social media post, activate this feature. You will find more information about the function of shortcodes and which plugins are supported by Blog2Social in the following <a href="%s" target="_blank">shortcode guide</a>.', 'blog2social'), B2S_Tools::getSupportLink('allow_shortcodes')); ?>
             </div>
         </div>
     </div>
@@ -98,7 +162,7 @@ $settingsItem = new B2S_Settings_Item();
                 <h4 class="modal-title"><?php esc_html_e('Activate Legacy mode ', 'blog2social') ?></h4>
             </div>
             <div class="modal-body">
-                <?php esc_html_e('Plugin contents are loaded one at a time to minimize server load.', 'blog2social') ?>
+<?php esc_html_e('Plugin contents are loaded one at a time to minimize server load.', 'blog2social') ?>
             </div>
         </div>
     </div>
@@ -112,7 +176,7 @@ $settingsItem = new B2S_Settings_Item();
                 <h4 class="modal-title"><?php esc_html_e('Instant Caching for Facebook Link Posts', 'blog2social') ?></h4>
             </div>
             <div class="modal-body">
-                <?php esc_html_e('Please enable this feature, if you are using varnish caching (HTTP accelerator to relieve your website). Blog2Social will add a "no-cache=1" parameter to the post URL of your Facebook link posts to ensure that Facebook always pulls the current meta data of your blog post.', 'blog2social') ?>
+<?php esc_html_e('Please enable this feature, if you are using varnish caching (HTTP accelerator to relieve your website). Blog2Social will add a "no-cache=1" parameter to the post URL of your Facebook link posts to ensure that Facebook always pulls the current meta data of your blog post.', 'blog2social') ?>
             </div>
         </div>
     </div>
@@ -126,7 +190,7 @@ $settingsItem = new B2S_Settings_Item();
                 <h4 class="modal-title"><?php esc_html_e('Personal Time Zone', 'blog2social') ?></h4>
             </div>
             <div class="modal-body">
-                <?php esc_html_e('Blog2Social applies the scheduled time settings based on the time zone defined in the general settings of your WordPress. You can select a user-specific time zone that deviates from the Wordpress system time zone for your social media scheduling.<br><br>Select the desired time zone from the drop-down menu.', 'blog2social') ?>
+<?php esc_html_e('Blog2Social applies the scheduled time settings based on the time zone defined in the general settings of your WordPress. You can select a user-specific time zone that deviates from the Wordpress system time zone for your social media scheduling.<br><br>Select the desired time zone from the drop-down menu.', 'blog2social') ?>
             </div>
         </div>
     </div>

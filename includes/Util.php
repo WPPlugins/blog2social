@@ -40,7 +40,7 @@ class B2S_Util {
     public static function getCustomDateFormat($dateTime = '0000-00-00 00:00:00', $lang = 'en', $time = true) {
         if ($lang == 'de') {
             $ident = 'd.m.Y ' . (($time) ? 'H:i' : '');
-            return date($ident, strtotime($dateTime)) . (($time) ? ' Uhr' : '');
+            return date($ident, strtotime($dateTime)) . (($time) ? ' ' . __('Clock', 'blog2social') : '');
         } else {
             $ident = 'Y/m/d ' . (($time) ? 'g:i a' : '');
             return date($ident, strtotime($dateTime));
@@ -267,16 +267,41 @@ class B2S_Util {
         }
         return $rtrnArray;
     }
+    
+    public static function clean_html($text = '', $tags = array('style', 'script', 'noscript')) {
+        if (!empty($text)) {
+            if (!empty($tags)) {
+                if (is_array($tags)) {
+                    foreach ($tags as $tag) {
+                        $text = preg_replace("/<\s*$tag\b[^>]*>(.*?)<\s*\/\s*$tag\s*>/is", '', $text);
+                    }
+                } else if (is_string($tags)) {
+                    $text = preg_replace("/<\s*$tags\b[^>]*>(.*?)<\s*\/\s*$tags\s*>/is", '', $text);
+                }    
+            }
+        }
+        return $text;
+    }
+    
+    public static function convertLiElements($postContent) {
+        $postContent = preg_replace("/<([\s]*?)\/([\s]*?)li([\s]*?)>*?([^\n]?)*?<([\s]*?)li/", "</li>\n<li", $postContent);
+        $postContent = preg_replace("/<([\s]*?)li*?([\s]*?)>/", "- ", $postContent);
+        $postContent = preg_replace("/<([\s]*?)\/([\s]*?)li([\s]*?)>/", "", $postContent);
+        return $postContent;
+    }
 
     public static function prepareContent($postId = 0, $postContent = '', $postUrl = '', $allowHtml = '<p><h1><h2><br><i><b><a><img>', $allowEmoji = true, $postLang = 'en') {
         $homeUrl = get_site_url();
         $scheme = parse_url($homeUrl, PHP_URL_SCHEME);
         $postContent = html_entity_decode($postContent, ENT_COMPAT, 'UTF-8');
         $postContent = self::getFullContent($postId, $postContent, $postUrl, $postLang);
+        $postContent = B2S_Util::clean_html($postContent);
+        $postContent = B2S_Util::convertLiElements($postContent);
         $prepareContent = ($allowHtml !== false) ? self::cleanContent(self::cleanHtmlAttr(strip_shortcodes(self::cleanShortCodeByCaption($postContent)))) : self::cleanContent(strip_shortcodes($postContent));
         $prepareContent = ($allowEmoji !== false) ? $prepareContent : self::remove4byte($prepareContent);
         //$prepareContent = preg_replace('/(?:[ \t]*(?:\n|\r\n?)){3,}/', "\n\n", $prepareContent);
-
+        
+        
         if ($allowHtml !== false) {
             $prepareContent = preg_replace("/(<[\/]*)strong(>)/", "$1b$2", $prepareContent);
             $prepareContent = preg_replace("/(<[\/]*)em(>)/", "$1i$2", $prepareContent);

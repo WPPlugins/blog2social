@@ -115,7 +115,7 @@ ul.chosen-choices {
 .b2s-network-tos-auto-post-import-warning > .alert{
     margin-bottom: 0px !important;
 }
-.b2s-shortener-image{
+.b2s-shortener-image, .b2s-network-image{
     height: 16px;
     width: 16px;
 }

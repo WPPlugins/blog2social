@@ -12,7 +12,7 @@ class B2S_Ship_Item {
     private $allowTag = array(4, 9, 11, 16);
     private $limitTag = array(); //networkId => Limit
     private $allowHtml = array(4, 11, 14);
-    private $showTitleProfile = array(4, 6, 9, 11, 14, 16, 21);
+    private $showTitleProfile = array(4, 6, 9, 11, 14, 16, 21, 15);
     private $showTitlePage = array(8, 19 => array(1)); //Xing Business Page
     private $showTitleGroup = array(8, 11, 19);
     private $onlyImage = array(6, 7, 12, 20, 21);
@@ -36,7 +36,7 @@ class B2S_Ship_Item {
     private $setShortTextGroupLimit = array(1 => 400, 8 => 400, 10 => 500);
     private $allowHashTags = array(1, 2, 3, 6, 10, 12, 17, 20, 21); 
     private $limitHashTagCharacter = array(21 => 36);
-    private $limitCharacterProfile = array(1 => 500, 2 => 280, 3 => 1300, 6 => 495, 8 => 420, 9 => 250, 15 => 300, 12 => 2000, 18 => 1500, 19 => 1000, 20 => 500, 21 => 65535);
+    private $limitCharacterProfile = array(1 => 500, 2 => 280, 3 => 1300, 6 => 495, 8 => 420, 9 => 250, 12 => 2000, 18 => 1500, 19 => 1000, 20 => 500, 21 => 65535);
     private $showImageAreaProfile = array(6, 7, 10, 12, 16, 18, 20, 21, 24);
     private $showImageAreaPage = array(10);
     private $showImageAreaGroup = array(8, 10);
@@ -75,6 +75,7 @@ class B2S_Ship_Item {
     private $options;
     private $post_template;
     private $hook_filter;
+    private $default_template;
 
     public function __construct($postId, $userLang = 'en', $selSchedDate = "", $b2sPostType = "", $relayCount = 0) {
         $this->postId = $postId;
@@ -87,6 +88,7 @@ class B2S_Ship_Item {
         $this->hook_filter = new B2S_Hook_Filter();
         $this->selSchedDate = $selSchedDate;
         $this->setRelayCount = $relayCount;
+        $this->default_template = (defined('B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT')) ? unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT) : false;
     }
 
     protected function getPostId() {
@@ -145,7 +147,7 @@ class B2S_Ship_Item {
         $this->options = new B2S_Options(B2S_PLUGIN_BLOG_USER_ID);
         $this->post_template = $this->options->_getOption("post_template");
         if (B2S_PLUGIN_USER_VERSION < 1 || $this->post_template == false || !isset($this->post_template[$data->networkId][$data->networkType])) {
-            $this->post_template = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
+            $this->post_template = $this->default_template;
         }
 
 //Settings
@@ -984,10 +986,13 @@ class B2S_Ship_Item {
         return $schedData;
     }
 
-    private function getHashTagsString($add = "\n\n", $limit = 0) {
+    private function getHashTagsString($add = "\n\n", $limit = 0, $shuffle = false) {
         $hashTagsData = $this->hook_filter->get_wp_post_hashtag((int) $this->postId, $this->postData->post_type);
         $hashTags = '';
         if (is_array($hashTagsData) && !empty($hashTagsData)) {
+            if ($shuffle) {
+                shuffle($hashTagsData);
+            }
             foreach ($hashTagsData as $tag) {
                 if ($limit > 0) {
                     if (strlen($tag->name) > $limit) {
@@ -1152,7 +1157,7 @@ class B2S_Ship_Item {
         $shipping .= ($showSchedRegularly) ? '<option value="2">' . esc_html__('Schedule Recurrent Post', 'blog2social') . $isPremium . '</option>' : '';
 
         $shipping .= '</select>';
-
+        
         if (B2S_PLUGIN_USER_VERSION > 0) {
             $shipping .= '<div class="b2s-post-item-details-release-area-details">';
 //TOS Twitter 032018
@@ -1331,14 +1336,12 @@ class B2S_Ship_Item {
         if($data->networkId == 19 && $data->networkType == 1 && (int) $data->networkKind >= 0){
             if(!isset($post_template['short_text'][0]['limit'])) {
                 if(isset($post_template['short_text']['limit'])) {
-                    $default_template = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
-                    if(isset($default_template[$data->networkId][$data->networkType]['short_text'][4])) {
-                        $post_template['short_text'] = array(0 => $post_template['short_text'], 4 => $default_template[$data->networkId][$data->networkType]['short_text'][4]);
+                    if(isset($this->default_template[$data->networkId][$data->networkType]['short_text'][4])) {
+                        $post_template['short_text'] = array(0 => $post_template['short_text'], 4 => $this->default_template[$data->networkId][$data->networkType]['short_text'][4]);
                     }
                 } else {
-                    $default_template = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
-                    if(isset($default_template[$data->networkId][$data->networkType])) {
-                        $post_template = $default_template[$data->networkId][$data->networkType];
+                    if(isset($this->default_template[$data->networkId][$data->networkType])) {
+                        $post_template = $this->default_template[$data->networkId][$data->networkType];
                     }
                 }
             }
@@ -1350,15 +1353,13 @@ class B2S_Ship_Item {
         } else {
             //V5.6.1
             if (!isset($post_template['short_text']['excerpt_range_max'])) {
-                $defaultSchema = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
-                if(isset($defaultSchema[$data->networkId][$data->networkType]['short_text']['excerpt_range_max'])) {
-                    $post_template['short_text']['excerpt_range_max'] = $defaultSchema[$data->networkId][$data->networkType]['short_text']['excerpt_range_max'];
+                if(isset($this->default_template[$data->networkId][$data->networkType]['short_text']['excerpt_range_max'])) {
+                    $post_template['short_text']['excerpt_range_max'] = $this->default_template[$data->networkId][$data->networkType]['short_text']['excerpt_range_max'];
                 }
             }
             if (!isset($post_template['short_text']['excerpt_range_min'])) {
-                $defaultSchema = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
-                if(isset($defaultSchema[$data->networkId][$data->networkType]['short_text']['excerpt_range_min'])) {
-                    $post_template['short_text']['excerpt_range_min'] = $defaultSchema[$data->networkId][$data->networkType]['short_text']['excerpt_range_min'];
+                if(isset($this->default_template[$data->networkId][$data->networkType]['short_text']['excerpt_range_min'])) {
+                    $post_template['short_text']['excerpt_range_min'] = $this->default_template[$data->networkId][$data->networkType]['short_text']['excerpt_range_min'];
                 }
             }
             $content_min = (isset($post_template['short_text']['range_min'])) ? $post_template['short_text']['range_min'] : 0;
@@ -1372,16 +1373,16 @@ class B2S_Ship_Item {
 
         //B2S CC
         if ($this->b2sPostType == 'ex' && isset($this->postData->post_content) && !empty($this->postData->post_content)) {
-            $preContent = B2S_Util::getExcerpt(B2S_Util::prepareContent($this->postId, $this->postData->post_content, $this->postUrl, false, (in_array($data->networkId, $this->allowNoEmoji) ? false : true), $this->userLang), (int) $content_min, (int) $content_max);
-            $appendFirst = true;
-            if (strpos($message, '{CONTENT}') !== false) {
-                $message = preg_replace("/\{CONTENT\}/", addcslashes($preContent, "\\$"), $message);
-                $appendFirst = false;
-            }
-            $message = preg_replace(array("/\{TITLE\}/", "/\{EXCERPT\}/", "/\{KEYWORDS\}/", "/\{AUTHOR\}/"), "", $message);
-            if ($appendFirst) {
-                $message = $preContent . ' ' . $message;
-            }
+            $message = B2S_Util::getExcerpt(B2S_Util::prepareContent($this->postId, $this->postData->post_content, $this->postUrl, false, (in_array($data->networkId, $this->allowNoEmoji) ? false : true), $this->userLang), (int) $content_min, (int) $content_max);
+//            $appendFirst = true;
+//            if (strpos($message, '{CONTENT}') !== false) {
+//                $message = preg_replace("/\{CONTENT\}/", addcslashes($preContent, "\\$"), $message);
+//                $appendFirst = false;
+//            }
+//            $message = preg_replace(array("/\{TITLE\}/", "/\{EXCERPT\}/", "/\{KEYWORDS\}/", "/\{AUTHOR\}/"), "", $message);
+//            if ($appendFirst) {
+//                $message = $preContent . ' ' . $message;
+//            }
             //B2S Customize    
         } else {
             if (isset($this->postData->post_content) && !empty($this->postData->post_content)) {
@@ -1406,8 +1407,12 @@ class B2S_Ship_Item {
             }
 
             if (strpos($message, "{KEYWORDS}") !== false) {
-                $hashtags = $this->getHashTagsString("", ((isset($this->limitHashTagCharacter[$data->networkId])) ? $this->limitHashTagCharacter[$data->networkId] : 0));
-                $message = stripslashes(preg_replace("/\{KEYWORDS\}/", addcslashes($hashtags, "\\$"), $message));
+                if($this->default_template != false && isset($this->default_template[$data->networkId][$data->networkType]['disableKeywords']) && $this->default_template[$data->networkId][$data->networkType]['disableKeywords'] == true) {
+                    $message = stripslashes(preg_replace("/\{KEYWORDS\}/", '', $message));
+                } else {
+                    $hashtags = $this->getHashTagsString("", ((isset($this->limitHashTagCharacter[$data->networkId])) ? $this->limitHashTagCharacter[$data->networkId] : 0), ((isset($post_template['shuffleHashtags']) && $post_template['shuffleHashtags'] == true) ? true : false));
+                    $message = stripslashes(preg_replace("/\{KEYWORDS\}/", addcslashes($hashtags, "\\$"), $message));
+                }
             } 
 
             if (isset($this->postData->post_author) && (int) $this->postData->post_author > 0) {

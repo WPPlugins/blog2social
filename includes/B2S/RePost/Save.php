@@ -24,6 +24,7 @@ class B2S_RePost_Save {
     private $tosCrossPosting;
     private $linkNoCache;
     private $allowHtml;
+    private $default_template;
 
     function __construct($blogUserId = 0, $b2sUserLang = 'en', $userTimezone = 0, $optionPostFormat = array(), $allowHashTag = true, $bestTimes = array(), $userVersion = 0) {
         $this->userVersion = defined("B2S_PLUGIN_USER_VERSION") ? B2S_PLUGIN_USER_VERSION : (int) $userVersion;
@@ -40,6 +41,7 @@ class B2S_RePost_Save {
         $this->allowNetworkOnlyImage = array(6, 7, 12, 21);
         $this->tosCrossPosting = unserialize(B2S_PLUGIN_NETWORK_CROSSPOSTING_LIMIT);
         $this->linkNoCache = B2S_Tools::getNoCacheData(B2S_PLUGIN_BLOG_USER_ID);
+        $this->default_template = (defined('B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT')) ? unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT) : false;
     }
 
     public function setPostData($postId = 0, $title = '', $content = '', $excerpt = '', $url = '', $imageUrl = '', $keywords = '') {
@@ -143,7 +145,7 @@ class B2S_RePost_Save {
             $postData = array('content' => '', 'custom_title' => '', 'tags' => array(), 'network_auth_id' => (int) $networkAuthId);
 
             if ((int) $this->userVersion < 1 || $this->optionPostFormat == false || !isset($this->optionPostFormat[$networkId][$networkType])) {
-                $tempOptionPostFormat = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
+                $tempOptionPostFormat = $this->default_template;
             } else {
                 $tempOptionPostFormat = $this->optionPostFormat;
             }
@@ -152,12 +154,11 @@ class B2S_RePost_Save {
             if($networkId == 19 && $networkType == 1) {
                 if(!isset($tempOptionPostFormat[$networkId][$networkType]['short_text'][0]['limit'])) {
                     if(isset($tempOptionPostFormat[$networkId][$networkType]['short_text']['limit'])) {
-                        $default_template = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
-                        if(isset($default_template[$networkId][$networkType]['short_text'][4])) {
-                            $tempOptionPostFormat[$networkId][$networkType]['short_text'] = array(0 => $tempOptionPostFormat[$networkId][$networkType]['short_text'], 4 => $default_template[$networkId][$networkType]['short_text'][4]);
+                        if(isset($this->default_template[$networkId][$networkType]['short_text'][4])) {
+                            $tempOptionPostFormat[$networkId][$networkType]['short_text'] = array(0 => $tempOptionPostFormat[$networkId][$networkType]['short_text'], 4 => $this->default_template[$networkId][$networkType]['short_text'][4]);
                         }
                     } else {
-                        $tempOptionPostFormat = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
+                        $tempOptionPostFormat = $this->default_template;
                     }
                 }
                 $content_min = (isset($tempOptionPostFormat[$networkId][$networkType]['short_text'][$networkKind]['range_min'])) ? $tempOptionPostFormat[$networkId][$networkType]['short_text'][$networkKind]['range_min'] : 0;
@@ -166,7 +167,7 @@ class B2S_RePost_Save {
                 $excerpt_max = (isset($tempOptionPostFormat[$networkId][$networkType]['short_text'][$networkKind]['excerpt_range_max'])) ? $tempOptionPostFormat[$networkId][$networkType]['short_text'][$networkKind]['excerpt_range_max'] : 0;
                 $limit = (isset($tempOptionPostFormat[$networkId][$networkType]['short_text'][$networkKind]['limit'])) ? $tempOptionPostFormat[$networkId][$networkType]['short_text'][$networkKind]['limit'] : 0;
             } else {
-                $defaultSchema = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
+                $defaultSchema = $this->default_template;
                 if (!isset($tempOptionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_max']) && isset($defaultSchema[$networkId][$networkType]['short_text']['excerpt_range_max'])) {
                     $tempOptionPostFormat[$networkId][$networkType]['short_text']['excerpt_range_max'] = $defaultSchema[$networkId][$networkType]['short_text']['excerpt_range_max'];
                 }
@@ -187,7 +188,7 @@ class B2S_RePost_Save {
                     $postData['post_format'] = (int) $tempOptionPostFormat[$networkId][$networkType]['format'];
                 } else {
                     //Set: default settings
-                    $defaultPostFormat = unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT);
+                    $defaultPostFormat = $this->default_template;
                     $postData['post_format'] = isset($defaultPostFormat[$networkId][$networkType]['format']) ? (int) $defaultPostFormat[$networkId][$networkType]['format'] : 0;
                 }
             }
@@ -211,8 +212,12 @@ class B2S_RePost_Save {
                 $hashtagcount = substr_count($postData['content'], '#');
 
                 if (strpos($postData['content'], "{KEYWORDS}") !== false) {
-                    $hashtags = ($this->allowHashTag) ? $this->getHashTagsString("", (($networkId == 12) ? 30 - $hashtagcount : -1)) : '';
-                    $postData['content'] = preg_replace("/\{KEYWORDS\}/", addcslashes($hashtags, "\\$"), $postData['content']);
+                    if($this->default_template != false && isset($this->default_template[$networkId][$networkType]['disableKeywords']) && $this->default_template[$networkId][$networkType]['disableKeywords'] == true) {
+                        $postData['content'] = preg_replace("/\{KEYWORDS\}/", '', $postData['content']);
+                    } else {
+                        $hashtags = ($this->allowHashTag) ? $this->getHashTagsString("", (($networkId == 12) ? 30 - $hashtagcount : -1), ((isset($tempOptionPostFormat[$networkId][$networkType]['shuffleHashtags']) && $tempOptionPostFormat[$networkId][$networkType]['shuffleHashtags'] == true) ? true : false)) : '';
+                        $postData['content'] = preg_replace("/\{KEYWORDS\}/", addcslashes($hashtags, "\\$"), $postData['content']);
+                    }
                 }
 
                 $authorId = get_post_field('post_author', $this->postId);
@@ -332,10 +337,13 @@ class B2S_RePost_Save {
         return false;
     }
 
-    private function getHashTagsString($add = "\n\n", $limit = -1) {// limit = -1 => no limit
+    private function getHashTagsString($add = "\n\n", $limit = -1, $shuffle = false) {// limit = -1 => no limit
         if ($limit != 0) {
             $hashTags = '';
             if (is_array($this->keywords) && !empty($this->keywords)) {
+                if ($shuffle) {
+                    shuffle($this->keywords);
+                }
                 foreach ($this->keywords as $tag) {
                     $hashTags .= ' #' . str_replace(array(" ", "-", '"', "'", "!", "?", ",", ".", ";", ":"), "", $tag->name);
                 }
@@ -359,7 +367,7 @@ class B2S_RePost_Save {
     }
 
     public function saveShareData($shareData = array(), $network_id = 0, $network_type = 0, $network_auth_id = 0, $shareApprove = 0, $network_display_name = '', $sched_date = '0000-00-00 00:00:00', $sched_date_utc = '0000-00-00 00:00:00') {
-
+        
         global $wpdb;
         if ($this->userVersion >= 3) {
             $sqlGetData = $wpdb->prepare("SELECT `data` FROM `{$wpdb->prefix}b2s_posts_network_details` WHERE `network_auth_id` = %d", (int) $network_auth_id);

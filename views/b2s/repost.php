@@ -79,7 +79,7 @@ $metaSettings = get_option('B2S_PLUGIN_GENERAL_OPTIONS');
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="b2s-modal-close close" data-modal-name=".b2s-delete-sched-modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title"><?php esc_html_e('Delete entries form the scheduling', 'blog2social') ?></h4>
+                <h4 class="modal-title"><?php esc_html_e('Delete entries from the scheduling', 'blog2social') ?></h4>
             </div>
             <div class="modal-body">
                 <b><?php esc_html_e('You are sure, you want to delete entries from the scheduling?', 'blog2social') ?> </b>

@@ -155,6 +155,9 @@ jQuery(document).on('click', '.b2sTwitterInfoModalBtn', function () {
 jQuery(document).on('click', '.b2sInfoAssignAutoPostBtn', function () {
     jQuery('#b2sInfoAssignAutoPost').modal('show');
 });
+jQuery(document).on('click', '.b2sAutoPostBestTimesInfoModalBtn', function () {
+    jQuery('#b2sAutoPostBestTimesInfoModal').modal('show');
+});
 
 jQuery(document).on('change', '.b2s-auto-post-area-toggle', function() {
     if(jQuery(this).is(':checked')) {

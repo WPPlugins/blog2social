@@ -615,7 +615,7 @@ jQuery(document).on('click', '.b2s-network-add-mandant-btn-save', function () {
                 jQuery('#b2s-network-add-mandant').modal('hide');
 
                 jQuery('.b2s-network-item-auth-list[data-network-count="true"]').each(function () {
-                    jQuery('.b2s-network-auth-count-current[data-network-id="' + jQuery(this).attr("data-network-id") + '"').text(jQuery(this).children('li').length);
+                    jQuery('.b2s-network-auth-count-current[data-network-id="' + jQuery(this).attr("data-network-id") + '"').text((jQuery(this).children('li').length-1));
                 });
 
             }
@@ -1130,6 +1130,13 @@ jQuery(document).on('click', '.b2s-edit-template-save-btn', function () {
                 template_data[networkType]['addLink'] = true;
             } else {
                 template_data[networkType]['addLink'] = false;
+            }
+        }
+        if (jQuery('#b2s-edit-template-network-id').val() == 12) {
+            if(jQuery('.b2s-edit-template-shuffle-hashtags[data-network-type="' + networkType + '"]').is(':checked')) {
+                template_data[networkType]['shuffleHashtags'] = true;
+            } else {
+                template_data[networkType]['shuffleHashtags'] = false;
             }
         }
     });

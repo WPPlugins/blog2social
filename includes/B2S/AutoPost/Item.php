@@ -76,7 +76,7 @@ class B2S_AutoPost_Item {
             $content .='<div class="col-md-12"><div class="panel panel-group b2s-auto-post-own-update-warning" style="display: none;"><div class="panel-body"><span class="glyphicon glyphicon-exclamation-sign glyphicon-warning"></span> ' . esc_html__('By enabling this feature your previously published social media posts will be sent again to your selected social media channels as soon as the post is updated.', 'blog2social') . '</div></div></div>';
             $content .='<div class"clearfix"></div>';
             $content .='<div class="col-xs-12 col-md-2">';
-            $content .='<label class="b2s-auto-post-update-label">' . esc_html__('updating existing posts', 'blog2social') . '</label>';
+            $content .='<label class="b2s-auto-post-update-label">' . esc_html__('updated posts', 'blog2social') . '</label>';
             $content .='<br><small><button class="btn btn-link btn-xs hidden-xs b2s-post-type-select-btn" data-post-type="update" data-select-toogle-state="0" data-select-toogle-name="' . esc_html__('Unselect all', 'blog2social') . '">' . esc_html__('Select all', 'blog2social') . '</button></small>';
             $content .='</div>';
             $content .='<div class="col-xs-12 col-md-6">';
@@ -86,7 +86,7 @@ class B2S_AutoPost_Item {
             $content .='<br>';
             $content .='<div class="row ' . (!empty($isPremium) ? 'b2s-btn-disabled' : '') . '">';
             $content .='<div class="col-md-12">';
-            $content .='<input id="b2s-auto-post-best-times" class="b2s-auto-post-best-times" name="b2s-auto-post-best-times" type="checkbox" value="1" '.((isset($optionAutoPost['best_times']) && (int) $optionAutoPost['best_times'] == 1) ? 'checked' : '').'><label for="b2s-auto-post-best-times"> ' . esc_html__('Apply best times', 'blog2social') . '</label>';
+            $content .='<input id="b2s-auto-post-best-times" class="b2s-auto-post-best-times" name="b2s-auto-post-best-times" type="checkbox" value="1" '.((isset($optionAutoPost['best_times']) && (int) $optionAutoPost['best_times'] == 1) ? 'checked' : '').'><label for="b2s-auto-post-best-times"> ' . esc_html__('Apply best times', 'blog2social') . '</label> <a href="#" class="b2sAutoPostBestTimesInfoModalBtn">Info</a>';
             $content .='</div>';
             $content .='</div>';
 
@@ -104,7 +104,7 @@ class B2S_AutoPost_Item {
                     $content .='<br>';
                     $content .='<div class="row">';
                     $content .='<div class="col-md-12">';
-                    $content .='<span class="b2s-bold">'.esc_html__('Share posts from other authors automatically with your Auto-Poster settings', 'blog2social').' </span>';
+                    $content .='<span class="b2s-bold">'.esc_html__('Transfer Auto-Poster settings to other users', 'blog2social').' </span>';
                     $content .='<a class="b2sInfoAssignAutoPostBtn" href="#">'.esc_html__('Info', 'blog2social').'</a><br>';
                     $content .='<select name="b2s-auto-post-assign-user-data[]" multiple="" data-placeholder="Select User" class="b2s-auto-post-assign-user">';
                     foreach ($networkAuthAssignment['userList'] as $k => $listUser) {

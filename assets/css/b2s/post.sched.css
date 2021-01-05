@@ -367,3 +367,19 @@ textarea.form-control {
 .b2sFavoriteStarLoading {
     animation: 1.5s ease-in-out 0s normal none infinite running sk-pulseScaleOut;
 }
+
+.b2s-notice-counter {
+    background-color: lightblue;
+    padding: 2px;
+    border-radius: 50%;
+    width: 22px;
+    display: inline-block;
+}
+
+.b2s-image-add-this-network {
+    margin-right: 10px;
+}
+
+.b2s-margin-top-20 {
+    margin-top: 20px;
+}

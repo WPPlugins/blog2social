@@ -5837,7 +5837,13 @@ button.close {
     display: none;
     overflow: hidden;
     -webkit-overflow-scrolling: touch;
+	-webkit-box-shadow: 0 0 !important;
+	box-shadow: 0 0 !important;
     outline: 0;
+	max-width: none !important;
+	width: 100% !important;
+	background: none !important;
+	padding: 0 !important;
 }
 .modal.fade .modal-dialog {
     -webkit-transition: -webkit-transform .3s ease-out;
@@ -6748,7 +6754,7 @@ p {
 }
 
 .list-group-item{
-    padding: 8px !important;
+    padding: 4px !important;
 }
 
 .glyphicon-success{

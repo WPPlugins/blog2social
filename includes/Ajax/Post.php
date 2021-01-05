@@ -139,16 +139,23 @@ class Ajax_Post {
         //save as blog post
         if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             if (isset($_POST['postFormat'])) {
-                if ((int) $_POST['postFormat'] > 0) { //Imagepost
+                if ((int) $_POST['postFormat'] == 1) { //Imagepost
                     if (isset($_POST['image_id']) && !empty($_POST['image_id']) && isset($_POST['comment_image']) && !empty($_POST['comment_image'])) {
                         $data = array('title' => sanitize_text_field($_POST['comment_image']), 'content' => $_POST['comment_image'], 'image_id' => $_POST['image_id'], 'author_id' => B2S_PLUGIN_BLOG_USER_ID);
                     } else {
                         echo json_encode(array('result' => false, 'error' => 'NO_DATA'));
                         wp_die();
                     }
-                } else { //Linkpost
+                } else if ((int) $_POST['postFormat'] == 0) { //Linkpost
                     if (isset($_POST['title']) && !empty($_POST['title']) && isset($_POST['comment']) && !empty($_POST['comment']) && isset($_POST['url']) && !empty($_POST['url'])) {
                         $data = array('title' => sanitize_text_field($_POST['title']), 'url' => esc_url($_POST['url']), 'content' => (isset($_POST['comment']) ? sanitize_textarea_field($_POST['comment']) : ''), 'author_id' => B2S_PLUGIN_BLOG_USER_ID);
+                    } else {
+                        echo json_encode(array('result' => false, 'error' => 'NO_DATA'));
+                        wp_die();
+                    }
+                } else {
+                    if (isset($_POST['comment_text']) && !empty($_POST['comment_text'])) {
+                        $data = array('title' => sanitize_text_field($_POST['comment_text']), 'content' => $_POST['comment_text'], 'image_id' => $_POST['image_id'], 'author_id' => B2S_PLUGIN_BLOG_USER_ID);
                     } else {
                         echo json_encode(array('result' => false, 'error' => 'NO_DATA'));
                         wp_die();
@@ -198,7 +205,7 @@ class Ajax_Post {
                                                     array_push($content, array('networkDisplayName' => $value->networkUserName, 'networkAuthId' => $value->networkAuthId, 'networkId' => $value->networkId, 'networkType' => $value->networkType, 'html' => $b2sShipSend->getItemHtml($value->networkId, 'IMAGE_FOR_CURATION')));
                                                     continue;
                                                 }
-                                            } else {
+                                            } else if ((int) $_POST['postFormat'] == 1) {
                                                 if (in_array($value->networkId, $allowNetworkOnlyLink)) {
                                                     array_push($content, array('networkDisplayName' => $value->networkUserName, 'networkAuthId' => $value->networkAuthId, 'networkId' => $value->networkId, 'networkType' => $value->networkType, 'html' => $b2sShipSend->getItemHtml($value->networkId, 'LINK_FOR_CURATION')));
                                                     continue;
@@ -248,6 +255,7 @@ class Ajax_Post {
                                                     }
                                                 }
                                             }
+                                            $_POST['postFormat'] = ((int) $_POST['postFormat'] == 2) ? '1' : $_POST['postFormat'];
                                             $shareData = $quickPost->prepareShareData($value->networkAuthId, $value->networkId, $value->networkType, $_POST['postFormat']);
                                             if ($shareData !== false) {
                                                 $shareData['network_id'] = $value->networkId;
@@ -1950,6 +1958,9 @@ class Ajax_Post {
                         }
                         if ((int) $_POST['networkId'] == 12 || (int) $_POST['networkId'] == 1) {
                             $new_template[$type]['addLink'] = ((isset($data['addLink']) && $data['addLink'] == 'false') ? false : true);
+                        }
+                        if ((int) $_POST['networkId'] == 12) {
+                            $new_template[$type]['shuffleHashtags'] = ((isset($data['shuffleHashtags']) && $data['shuffleHashtags'] == 'true') ? true : false);
                         }
                     }
 

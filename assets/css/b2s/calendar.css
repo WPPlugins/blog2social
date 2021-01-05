@@ -372,3 +372,11 @@ body .fc-day-grid-event .fc-content{
 .b2sFavoriteStar {
     display: none !important;
 }
+
+.b2s-image-add-this-network {
+    margin-right: 10px;
+}
+
+.b2s-margin-top-20 {
+    margin-top: 20px;
+}

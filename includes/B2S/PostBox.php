@@ -24,17 +24,17 @@ class B2S_PostBox {
         $shareCount = 0;
         $optionAutoPost = $this->userOption->_getOption('auto_post');
         $assigned = false;
-        if(isset($optionAutoPost['assignBy']) && (int) $optionAutoPost['assignBy'] > 0 && isset($optionAutoPost['assignProfile']) && (int) $optionAutoPost['assignProfile'] > 0) {
+        if (isset($optionAutoPost['assignBy']) && (int) $optionAutoPost['assignBy'] > 0 && isset($optionAutoPost['assignProfile']) && (int) $optionAutoPost['assignProfile'] > 0) {
             $assignOptions = new B2S_Options($optionAutoPost['assignBy']);
             $newOptionAutoPost = $assignOptions->_getOption('auto_post');
             $newOptionAutoPost['profile'] = $optionAutoPost['assignProfile'];
-            if(isset($optionAutoPost['assignTwitter']) && (int) $optionAutoPost['assignProfile'] > 0) {
+            if (isset($optionAutoPost['assignTwitter']) && (int) $optionAutoPost['assignProfile'] > 0) {
                 $newOptionAutoPost['twitter'] = $optionAutoPost['assignTwitter'];
             }
             $optionAutoPost = $newOptionAutoPost;
             $assigned = true;
         }
-        
+
         $optionUserTimeZone = $this->userOption->_getOption('user_time_zone');
         $userTimeZone = ($optionUserTimeZone !== false) ? $optionUserTimeZone : get_option('timezone_string');
         $userTimeZoneOffset = (empty($userTimeZone)) ? get_option('gmt_offset') : B2S_Util::getOffsetToUtcByTimeZone($userTimeZone);
@@ -184,7 +184,7 @@ class B2S_PostBox {
                     <input type="hidden" name="b2s-best-times-default" value="' . ((isset($bestTimesDefault)) ? $bestTimesDefault : '0') . '">
                     </div>';
         }
-        $content .='</div>
+        $content .= '</div>
                     </div>';
 
 
@@ -228,9 +228,9 @@ class B2S_PostBox {
                                 - ' . esc_html__('Select individual images per post', 'blog2social') . '<br>
                                 - ' . esc_html__('Reporting & calendar: keep track of your published and scheduled social media posts', 'blog2social') . '<br>
                                 <br>
-                                <a target="_blank" href="' . esc_url(B2S_Tools::getSupportLink('affiliate')) . '" class="b2s-btn b2s-btn-success b2s-center-block b2s-btn-none-underline">' . esc_html__('Upgrade to SMART and above', 'blog2social') . '</a>
-                                <br>
-                                <center>' . sprintf(__('or <a target="_blank" href="%s">start with free 30-days-trial of Blog2Social Premium</a> (no payment information needed)', 'blog2social'), esc_url('https://service.blog2social.com/trial')) . '</center>';
+                                <a target="_blank" href="' . esc_url(B2S_Tools::getSupportLink('affiliate')) . '" class="b2s-btn b2s-btn-success b2s-center-block b2s-btn-none-underline">' . esc_html__('Upgrade to SMART and above', 'blog2social') . '</a><br>
+
+                                ' . ((!get_option('B2S_PLUGIN_DISABLE_TRAIL')) ? '<center>' . sprintf(__('or <a target="_blank" href="%s">start with free 30-days-trial of Blog2Social Premium</a> (no payment information needed)', 'blog2social'), esc_url('https://service.blog2social.com/trial')) . '</center>' : '');
         }
         $content .= '</p>
                             </div>
@@ -243,7 +243,7 @@ class B2S_PostBox {
     public function getAdvancedOptions($mandant = array(), $auth = array(), $selectedProfileId = -1, $selectedTwitterId = -1, $bestTimes = false, $show = true) {
         $authContent = '';
         $content = '';
-        if(!$show) {
+        if (!$show) {
             $content .= '<div class="panel panel-group b2s-info-assignd-by"><div class="panel-body">';
             $content .= '<span>' . esc_html__('A WordPress admin has defined the Auto-Poster settings for you. You can deactivate these settings for your profile in the Auto-Poster settings at any time.', 'blog2social') . '</span>';
             $content .= '</div>';
@@ -351,7 +351,7 @@ class B2S_PostBox {
                 </select></div>';
             $content .= "<input id='b2s-post-meta-box-best-time-settings' class='post-format' name='b2s-post-meta-box-best-time-settings' value='" . serialize($bestTimeSettings) . "' type='hidden'> ";
         }
-        if(!$show) {
+        if (!$show) {
             $content .= '</div>';
         }
 

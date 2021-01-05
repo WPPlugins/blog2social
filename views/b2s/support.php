@@ -174,6 +174,7 @@
                                 </div>
                             </div>
                             <div class="tab-pane" id="b2s-support-check-system">
+                                <p class="b2s-bold"><?php esc_html_e('The Troubleshooting tool helps you with conflicts that can be caused by the system environment of your blog. So you can always check your settings on Wordpress.', 'blog2social'); ?> <a href="<?php echo B2S_Tools::getSupportLink('troubleshooting_tool_support'); ?>" target="_blank"><?php esc_html_e('How to use the Troubleshooting tool', 'blog2social') ?></a></p>
                                 <div class="row b2s-loading-area width-100">
                                     <br>
                                     <div class="b2s-loader-impulse b2s-loader-impulse-md"></div>
@@ -209,6 +210,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <h3><?php esc_html_e("Enter a URL to see how your link preview will look on social media.", "blog2social"); ?></h3>
+                                        <p class="b2s-bold"><?php esc_html_e("Are you are experiencing incorrect images and/or titles being pulled by Facebook or other social media platforms? Social Debugger or code validator tools show you a preview of what your social media post will look like when it's published and help you to fix inconsistencies and errors.", "blog2social"); ?> <a href="<?php echo B2S_Tools::getSupportLink('debugger_support'); ?>" target="_blank"><?php esc_html_e('More', 'blog2social') ?></a></p>
                                         <div class="b2s-sharing-debugger-result-area">
                                             <div class="clearfix"></div>
                                             <br>
@@ -232,6 +234,17 @@
                                                 <input type="text" name="b2s-debug-url" class="input-sm form-control" id="b2s-debug-url" value="<?php echo get_site_url(); ?>" data-network-id="3" placeholder="<?php esc_html_e("For example your Wordpress Home Page", "blog2social"); ?>">
                                                 <span class="input-group-btn">
                                                     <button class="btn btn-primary btn-sm b2s-btn-sharing-debugger" data-network-id="3" b2s-url-query="https://www.linkedin.com/post-inspector/inspect/"><?php esc_html_e("Inspect Post", "blog2social") ?></button>
+                                                </span>
+                                            </div>
+                                            <div class="clearfix"></div>
+                                            <br>
+                                            <div>
+                                                <img class="b2s-feature-img-with-24" src="<?php echo plugins_url('/assets/images/portale/6_flat.png', B2S_PLUGIN_FILE); ?>" alt="Linkedin">  <span class="b2s-text-bold"><?php esc_html_e("Pinterest Rich Pins Validator", "blog2social") ?></span>
+                                            </div>
+                                            <div class="input-group col-md-7 b2s-padding-top-8">
+                                                <input type="text" name="b2s-debug-url" class="input-sm form-control" id="b2s-debug-url" value="<?php echo get_site_url(); ?>" data-network-id="6" placeholder="<?php esc_html_e("For example your Wordpress Home Page", "blog2social"); ?>">
+                                                <span class="input-group-btn">
+                                                    <button class="btn btn-primary btn-sm b2s-btn-sharing-debugger" data-network-id="6" b2s-url-query="https://developers.pinterest.com/tools/url-debugger/?link="><?php esc_html_e("validate", "blog2social") ?></button>
                                                 </span>
                                             </div>
                                             <div class="clearfix"></div>

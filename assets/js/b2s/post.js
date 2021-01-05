@@ -1043,3 +1043,256 @@ jQuery(document).on('click', '.b2s-post-per-page', function() {
     jQuery(this).removeClass('btn-default').addClass('btn-primary');
     jQuery('#b2s-sort-submit-btn').trigger('click');
 });
+
+jQuery(document).on('click', '.b2s-get-settings-sched-time-default', function () {
+    jQuery('.b2s-server-connection-fail').hide();
+    jQuery.ajax({
+        url: ajaxurl,
+        type: "POST",
+        dataType: "json",
+        cache: false,
+        data: {
+            'action': 'b2s_get_settings_sched_time_default',
+            'b2s_security_nonce': jQuery('#b2s_security_nonce').val()
+        },
+        error: function () {
+            jQuery('.b2s-server-connection-fail').show();
+            return false;
+        },
+        success: function (data) {
+            if (data.result == true) {
+                var tomorrow = new Date();
+                if (jQuery('#b2sBlogPostSchedDate').length > 0) {
+                    tomorrow.setTime(jQuery('#b2sBlogPostSchedDate').val());
+                }
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                var tomorrowMonth = ("0" + (tomorrow.getMonth() + 1)).slice(-2);
+                var tomorrowDate = ("0" + tomorrow.getDate()).slice(-2);
+                var dateTomorrow = tomorrow.getFullYear() + "-" + tomorrowMonth + "-" + tomorrowDate;
+                var today = new Date();
+                if (jQuery('#b2sBlogPostSchedDate').length > 0) {
+                    today.setTime(jQuery('#b2sBlogPostSchedDate').val());
+                }
+
+                var todayMonth = ("0" + (today.getMonth() + 1)).slice(-2);
+                var todayDate = ("0" + today.getDate()).slice(-2);
+                var dateToday = today.getFullYear() + "-" + todayMonth + "-" + todayDate;
+                var lang = jQuery('#b2sUserLang').val();
+                if (lang == "de") {
+                    dateTomorrow = tomorrowDate + "." + tomorrowMonth + "." + tomorrow.getFullYear();
+                    dateToday = todayDate + "." + todayMonth + "." + today.getFullYear();
+                }
+
+                jQuery.each(data.times, function (network_id, time) {
+                    if (jQuery('.b2s-post-item[data-network-id="' + network_id + '"]').is(":visible")) {
+                        time.forEach(function (network_type_time, count) {
+                            if (network_type_time != "") {
+
+
+                                var hours = network_type_time.substring(0, 2);
+                                if (lang == "en") {
+                                    var timeparts = network_type_time.split(' ');
+                                    hours = (timeparts[1] == 'AM') ? hours : (parseInt(hours) + 12);
+                                }
+                                if (hours < today.getHours()) {
+                                    jQuery('.b2s-post-item-details-release-input-date[data-network-id="' + network_id + '"][data-network-type="' + count + '"][data-network-count="0"]').val(dateTomorrow);
+                                    jQuery('.b2s-post-item-details-release-input-date[data-network-id="' + network_id + '"][data-network-type="' + count + '"][data-network-count="0"]').datepicker('update', dateTomorrow);
+                                } else {
+                                    jQuery('.b2s-post-item-details-release-input-date[data-network-id="' + network_id + '"][data-network-type="' + count + '"][data-network-count="0"]').val(dateToday);
+                                    jQuery('.b2s-post-item-details-release-input-date[data-network-id="' + network_id + '"][data-network-type="' + count + '"][data-network-count="0"]').datepicker('update', dateToday);
+                                }
+                                jQuery('.b2s-post-item-details-release-input-time[data-network-id="' + network_id + '"][data-network-type="' + count + '"][data-network-count="0"]').val(network_type_time);
+                                jQuery('.b2s-post-item-details-release-input-time[data-network-id="' + network_id + '"][data-network-type="' + count + '"][data-network-count="0"]').timepicker('setTime', network_type_time);
+
+                                count++;
+                            }
+                        });
+                    }
+                });
+            } else {
+                if (data.error == 'nonce') {
+                    jQuery('.b2s-nonce-check-fail').show();
+                }
+            }
+        }
+    });
+    return false;
+});
+
+
+
+jQuery(document).on('click', '.b2s-get-settings-sched-time-user', function () {
+    jQuery('.b2s-server-connection-fail').hide();
+    jQuery.ajax({
+        url: ajaxurl,
+        type: "POST",
+        dataType: "json",
+        cache: false,
+        data: {
+            'action': 'b2s_get_settings_sched_time_user',
+            'b2s_security_nonce': jQuery('#b2s_security_nonce').val()
+        },
+        error: function () {
+            jQuery('.b2s-server-connection-fail').show();
+            return false;
+        },
+        success: function (data) {
+            var tomorrow = new Date();
+            if (jQuery('#b2sBlogPostSchedDate').length > 0) {
+                tomorrow.setTime(jQuery('#b2sBlogPostSchedDate').val());
+            }
+
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            var tomorrowMonth = ("0" + (tomorrow.getMonth() + 1)).slice(-2);
+            var tomorrowDate = ("0" + tomorrow.getDate()).slice(-2);
+            var dateTomorrow = tomorrow.getFullYear() + "-" + tomorrowMonth + "-" + tomorrowDate;
+            var today = new Date();
+            if (jQuery('#b2sBlogPostSchedDate').length > 0) {
+                today.setTime(jQuery('#b2sBlogPostSchedDate').val());
+            }
+
+            var todayMonth = ("0" + (today.getMonth() + 1)).slice(-2);
+            var todayDate = ("0" + today.getDate()).slice(-2);
+            var dateToday = today.getFullYear() + "-" + todayMonth + "-" + todayDate;
+            var lang = jQuery('#b2sUserLang').val();
+            if (lang == "de") {
+                dateTomorrow = tomorrowDate + "." + tomorrowMonth + "." + tomorrow.getFullYear();
+                dateToday = todayDate + "." + todayMonth + "." + today.getFullYear();
+            }
+            if (data.result == true) {
+                //V5.1.0 seeding
+                if (data.type == 'new') {
+                    //new
+                    jQuery.each(data.times, function (network_auth_id, time) {
+                        if (jQuery('.b2s-post-item[data-network-auth-id="' + network_auth_id + '"]').is(":visible")) {
+                            //is not set special dates
+                            if (jQuery('.b2s-post-item-details-release-input-date-select[data-network-auth-id="' + network_auth_id + '"]').val() == '0') {
+                                jQuery('.b2s-post-item-details-release-input-date-select[data-network-auth-id="' + network_auth_id + '"]').val('1').trigger("change");
+                            }
+                            var hours = time.substring(0, 2);
+                            var timeparts = time.split(' ');
+                            if (typeof timeparts[1] != 'undefined') {
+                                hours = (timeparts[1] == 'AM') ? hours : (parseInt(hours) + 12);
+                            }
+
+                            var isDelay = false;
+                            var delayDay = data.delay_day[network_auth_id];
+                            if (delayDay != undefined) {
+                                if (delayDay > 0) {
+                                    var delay = new Date();
+                                    if (jQuery('#b2sBlogPostSchedDate').length > 0) {
+                                        delay.setTime(jQuery('#b2sBlogPostSchedDate').val());
+                                    }
+                                    delay.setDate(delay.getDate() + parseInt(delayDay));
+                                    var delayMonth = ("0" + (delay.getMonth() + 1)).slice(-2);
+                                    var delayDate = ("0" + delay.getDate()).slice(-2);
+                                    var dateDelay = delay.getFullYear() + "-" + delayMonth + "-" + delayDate;
+                                    if (lang == 'de') {
+                                        dateDelay = delayDate + '.' + delayMonth + "." + delay.getFullYear();
+                                    }
+                                    jQuery('.b2s-post-item-details-release-input-date[data-network-auth-id="' + network_auth_id + '"][data-network-count="0"]').val(dateDelay);
+                                    isDelay = true;
+
+                                    jQuery('.b2s-post-item-details-release-input-date[data-network-auth-id="' + network_auth_id + '"][data-network-count="0"]').datepicker('update', dateDelay);
+                                }
+                            }
+                            if (!isDelay) {
+                                if (hours < today.getHours()) {
+                                    jQuery('.b2s-post-item-details-release-input-date[data-network-auth-id="' + network_auth_id + '"][data-network-count="0"]').val(dateTomorrow);
+                                    jQuery('.b2s-post-item-details-release-input-date[data-network-auth-id="' + network_auth_id + '"][data-network-count="0"]').datepicker('update', dateTomorrow);
+                                } else {
+                                    jQuery('.b2s-post-item-details-release-input-date[data-network-auth-id="' + network_auth_id + '"][data-network-count="0"]').val(dateToday);
+                                    jQuery('.b2s-post-item-details-release-input-date[data-network-auth-id="' + network_auth_id + '"][data-network-count="0"]').datepicker('update', dateToday);
+                                }
+                            }
+                            jQuery('.b2s-post-item-details-release-input-time[data-network-auth-id="' + network_auth_id + '"][data-network-count="0"]').val(time);
+                            jQuery('.b2s-post-item-details-release-input-time[data-network-auth-id="' + network_auth_id + '"][data-network-count="0"]').timepicker('setTime', new Date(today.getFullYear(), today.getMonth(), today.getDate(), hours, time.slice(3, 5)));
+                        }
+                    });
+                } else {
+                    //old
+                    jQuery.each(data.times, function (network_id, time) {
+                        if (jQuery('.b2s-post-item[data-network-id="' + network_id + '"]').is(":visible")) {
+                            time.forEach(function (network_type_time, count) {
+                                if (network_type_time != "") {
+                                    var networkAuthId = jQuery(this).attr('data-network-auth-id');
+                                    //is not set special dates
+                                    if (jQuery('.b2s-post-item-details-release-input-date-select[data-network-id="' + network_id + '"][data-network-auth-id="' + networkAuthId + '"][data-network-type="' + count + '"]').val() != '1') {
+                                        jQuery('.b2s-post-item-details-release-input-date-select[data-network-id="' + network_id + '"][data-network-auth-id="' + networkAuthId + '"][data-network-type="' + count + '"]').val('1').trigger("change");
+                                    }
+                                    var hours = network_type_time.substring(0, 2);
+                                    if (lang == "en") {
+                                        var timeparts = network_type_time.split(' ');
+                                        hours = (timeparts[1] == 'AM') ? hours : (parseInt(hours) + 12);
+                                    }
+                                    if (hours < today.getHours()) {
+                                        jQuery('.b2s-post-item-details-release-input-date[data-network-id="' + network_id + '"][data-network-auth-id="' + networkAuthId + '"][data-network-type="' + count + '"][data-network-count="0"]').val(dateTomorrow);
+                                        jQuery('.b2s-post-item-details-release-input-date[data-network-id="' + network_id + '"][data-network-auth-id="' + networkAuthId + '"][data-network-type="' + count + '"][data-network-count="0"]').datepicker('update', dateTomorrow);
+                                    } else {
+                                        jQuery('.b2s-post-item-details-release-input-date[data-network-id="' + network_id + '"][data-network-auth-id="' + networkAuthId + '"][data-network-type="' + count + '"][data-network-count="0"]').val(dateToday);
+                                        jQuery('.b2s-post-item-details-release-input-date[data-network-id="' + network_id + '"][data-network-auth-id="' + networkAuthId + '"][data-network-type="' + count + '"][data-network-count="0"]').datepicker('update', dateToday);
+                                    }
+                                    jQuery('.b2s-post-item-details-release-input-time[data-network-id="' + network_id + '"][data-network-auth-id="' + networkAuthId + '"][data-network-type="' + count + '"][data-network-count="0"]').val(network_type_time);
+                                    jQuery('.b2s-post-item-details-release-input-time[data-network-id="' + network_id + '"][data-network-auth-id="' + networkAuthId + '"][data-network-type="' + count + '"][data-network-count="0"]').timepicker('setTime', network_type_time);
+                                    count++;
+                                }
+                            });
+                        }
+                    });
+                }
+            } else {
+                if (data.error == 'nonce') {
+                    jQuery('.b2s-nonce-check-fail').show();
+                }
+                //default load best Times
+                //jQuery('.b2s-get-settings-sched-time-default').trigger('click');
+                //set current time
+                jQuery('.b2s-post-item:visible').each(function () {
+                    var networkAuthId = jQuery(this).attr('data-network-auth-id');
+                    if (jQuery('.b2s-post-item-details-release-input-date-select[data-network-auth-id="' + networkAuthId + '"]').is(':not(:disabled)')) {
+                        //is not set special dates
+                        if (jQuery('.b2s-post-item-details-release-input-date-select[data-network-auth-id="' + networkAuthId + '"]').val() != '1') {
+                            jQuery('.b2s-post-item-details-release-input-date-select[data-network-auth-id="' + networkAuthId + '"]').val('1').trigger("change");
+                        }
+                    }
+                });
+            }
+        }
+    });
+    return false;
+});
+
+jQuery(document).on('click', '.b2s-add-multi-image', function() {
+    jQuery('.b2s-network-select-image-content').html("");
+    jQuery.ajax({
+        url: ajaxurl,
+        type: "POST",
+        cache: false,
+        async: false,
+        data: {
+            'action': 'b2s_get_image_modal',
+            'id': jQuery('#post_id').val(),
+            'image_url': jQuery(this).data('image-url'),
+            'b2s_security_nonce': jQuery('#b2s_security_nonce').val()
+        },
+        success: function (data) {
+            if (data.error == 'nonce') {
+                jQuery('.b2s-nonce-check-fail').show();
+            } else {
+                jQuery(".b2s-network-select-image-content").html(data);
+            }
+        }
+    });
+    var authId = jQuery(this).data('network-auth-id');
+    jQuery('.b2s-image-change-this-network').attr('data-network-auth-id', authId);
+    jQuery('.b2s-upload-image').attr('data-network-auth-id', authId);
+    var content = "<img class='b2s-post-item-network-image-selected-account' height='22px' src='" + jQuery('.b2s-post-item-network-image[data-network-auth-id="' + authId + '"]').attr('src') + "' /> " + jQuery('.b2s-post-item-details-network-display-name[data-network-auth-id="' + authId + '"]').html();
+    jQuery('.b2s-selected-network-for-image-info').html(content);
+    jQuery('#b2sInsertImageType').val("0");
+    jQuery('.networkImage').each(function () {
+        var width = this.naturalWidth;
+        var height = this.naturalHeight;
+        jQuery(this).parents('.b2s-image-item').find('.b2s-image-item-caption-resolution').html(width + 'x' + height);
+    });
+    jQuery('#b2s-network-select-image').modal('show');
+});

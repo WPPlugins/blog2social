@@ -77,7 +77,7 @@
                 <div class="modal-body auth-network">
                     <b><?php esc_html_e('Activate Blog2Social PREMIUM PRO.', 'blog2social') ?></b>
                     <br>
-                    <?php esc_html_e('With Blog2Social Premium PRO you can connect pages in LinkedIn and XING as well as XING groups.', 'blog2social') ?>
+                    <?php esc_html_e('With Blog2Social Premium PRO you can connect Facebook, Linkedin, Xing and VK pages as well as Facebook, XING and VK groups.', 'blog2social') ?>
                     <br>
                     <br>
                     <?php esc_html_e('Also included:', 'blog2social') ?>
@@ -430,12 +430,12 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="b2s-modal-close close" data-modal-name="#b2sInfoAssignAutoPost" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title"><?php esc_html_e('Share posts from other authors automatically with your Auto-Poster settings', 'blog2social') ?></h4>
+                    <h4 class="modal-title"><?php esc_html_e('Transfer Auto-Poster settings to other users (Business):', 'blog2social') ?></h4>
                 </div>
                 <div class="modal-body">
-                    <?php esc_html_e('With Blog2Social you can transfer the Auto-Poster settings as a WordPress-administrator to other WordPress-authors if they have activated the same Blog2Social-Business license. This way, WordPress-administrators assign social media channels to other WordPress authors, where they can auto-post without having to create the network connection themselves. Within these settings, the WordPress-administrator decides whether newly published or updated content from other WordPress-authors should be automatically shared. WordPress-authors with assigned Auto-Poster settings and an assigned social-media-network group will then share content automatically, like the WordPress-administrator selected the content to be shared automatically. ', 'blog2social') ?>
+                    <?php esc_html_e('With Blog2Social you can transfer the Auto-Poster settings as a WordPress-administrator to other users if they have activated the same Blog2Social-Business license. This way, you can also assign social media accounts to other users, so they can auto-post without setting up these connections in each user account. Within these settings, you can also decide whether newly published or updated content from other users should be automatically shared. Users with an assigned Auto-Poster setting and an assigned social-media-network group will then share content automatically how you selected the content to be shared automatically.', 'blog2social') ?>
                     <br>
-                    <?php echo sprintf(__('You can find a detailed guide on how to assign the Auto-Poster settings <a target="_blank" href="%s">here</a>.', 'blog2social'), esc_url(B2S_Tools::getSupportLink('auto_post_assign'))) ?>
+                    <?php echo sprintf(__('You will get more information on how to assign the Auto-Poster settings in the <a target="_blank" href="%s">Auto-Poster guide</a>.', 'blog2social'), esc_url(B2S_Tools::getSupportLink('auto_post_assign'))) ?>
                     <br>
                 </div>
             </div>

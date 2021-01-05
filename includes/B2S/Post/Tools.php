@@ -123,5 +123,27 @@ class B2S_Post_Tools {
         }
         return array('result' => false);
     }
+    
+    public static function countNewNotifications($userId = 0) {
+        if($userId > 0) {
+            require_once(B2S_PLUGIN_DIR . 'includes/Options.php');
+            $options = new B2S_Options($userId);
+            $lastDate = $options->_getOption('lastNotificationUpdate');
+            if($lastDate == false || empty($lastDate)) {
+                $lastDate = '2021-01-04 12:00:00';
+            }
+            $optionUserTimeZone = $options->_getOption('user_time_zone');
+            $userTimeZone = ($optionUserTimeZone !== false) ? $optionUserTimeZone : get_option('timezone_string');
+            $userTimeZoneOffset = (empty($userTimeZone)) ? get_option('gmt_offset') : B2S_Util::getOffsetToUtcByTimeZone($userTimeZone);
+            $lastDate = date('Y-m-d H:i:s', strtotime(B2S_Util::getUTCForDate($lastDate, $userTimeZoneOffset)));
+            global $wpdb;
+            $sql = $wpdb->prepare("SELECT count(id) AS noticeCount FROM {$wpdb->prefix}b2s_posts WHERE publish_date > '%s' AND publish_error_code != '' AND blog_user_id = %d", $lastDate, (int) $userId);
+            $row = $wpdb->get_row($sql);
+            if (isset($row->noticeCount)) {
+                return (int) $row->noticeCount;
+            }
+        }
+        return 0;
+    }
 
 }

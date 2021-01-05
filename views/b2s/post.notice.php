@@ -3,7 +3,10 @@ wp_nonce_field('b2s_security_nonce', 'b2s_security_nonce');
 /* Data */
 require_once (B2S_PLUGIN_DIR . 'includes/B2S/Post/Filter.php');
 require_once (B2S_PLUGIN_DIR . 'includes/Util.php');
+require_once(B2S_PLUGIN_DIR . 'includes/Options.php');
 $b2sShowByDate = isset($_GET['b2sShowByDate']) ? (preg_match("#^[0-9\-.\]]+$#", trim($_GET['b2sShowByDate'])) ? trim($_GET['b2sShowByDate']) : "") : ""; //YYYY-mm-dd
+$options = new B2S_Options(B2S_PLUGIN_BLOG_USER_ID);
+$options->_setOption('lastNotificationUpdate', date('Y-m-d H:i:s'));
 ?>
 
 <div class="b2s-container">

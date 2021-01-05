@@ -71,3 +71,11 @@
 .b2sFavoriteStarLoading {
     animation: 1.5s ease-in-out 0s normal none infinite running sk-pulseScaleOut;
 }
+
+.b2s-notice-counter {
+    background-color: lightblue;
+    padding: 2px;
+    border-radius: 50%;
+    width: 22px;
+    display: inline-block;
+}
