@@ -617,7 +617,8 @@ class Ajax_Get {
                 wp_die();
             }
             require_once (B2S_PLUGIN_DIR . 'includes/B2S/Support/Check/System.php');
-            $support = new B2S_Support_Check_System();
+            $heartbeat_status = (isset($_GET['heartbeat_status']) && $_GET['heartbeat_status'] == 'false') ? false : true;
+            $support = new B2S_Support_Check_System($heartbeat_status);
             $htmlData = $support->htmlData();
             $blogData = $support->blogData();
             if (empty($htmlData) || empty($blogData)) {

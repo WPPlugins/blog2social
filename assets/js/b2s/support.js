@@ -3,8 +3,7 @@ jQuery.noConflict();
 
 jQuery(document).ready(function () {
     getWidgetFaq();
-    initTroubleshootTool();
-    if (window.location.href.match('b2s-support-system-check') != null) {
+    if (window.location.href.match('b2s-support-check-system') != null) {
         jQuery('.b2s-support-check-sytem').trigger('click');
     }
     if (window.location.href.match('b2s-support-sharing-debugger') != null) {
@@ -63,81 +62,83 @@ function base64EncodeUnicode(str) {
     return btoa(utf8Bytes);
 }
 
+jQuery(document).on('click', '.b2s-support-check-sytem', function () {
+    
+    var heartbeat_status = true;
+    if (typeof wp.heartbeat == "undefined") {
+        heartbeat_status = false;
+    }
+    jQuery('.b2s-server-connection-fail').hide();
+    jQuery('.b2s-support-fail').hide();
+    jQuery('#b2s-main-debug').hide();
+    jQuery('.b2s-loading-area').show();
 
-function initTroubleshootTool() {
-    firstClick = false;
-    jQuery(document).on('click', '.b2s-support-check-sytem', function () {
-        if (!firstClick) {
-            jQuery('#b2s-reload-debug-btn').trigger('click');
-            firstClick = true;
-        }
-    });
-
-    jQuery(document).on('click', '#b2s-reload-debug-btn', function () {
-        jQuery('.b2s-server-connection-fail').hide();
-        jQuery('.b2s-support-fail').hide();
-        jQuery('#b2s-main-debug').hide();
-        jQuery('.b2s-loading-area').show();
-
-        jQuery.ajax({
-            url: ajaxurl,
-            type: "GET",
-            dataType: "json",
-            cache: false,
-            data: {'action': 'b2s_support_systemrequirements', 'b2s_security_nonce': jQuery('#b2s_security_nonce').val()},
-            error: function () {
+    jQuery.ajax({
+        url: ajaxurl,
+        type: "GET",
+        dataType: "json",
+        cache: false,
+        data: {'action': 'b2s_support_systemrequirements', 'heartbeat_status': heartbeat_status, 'b2s_security_nonce': jQuery('#b2s_security_nonce').val()},
+        error: function () {
+            jQuery('.b2s-server-connection-fail').show();
+            jQuery('.b2s-loading-area').hide();
+            jQuery('#b2s-main-debug').show();
+            return false;
+        },
+        success: function (data) {
+            if (typeof data === 'undefined' || data === null) {
                 jQuery('.b2s-server-connection-fail').show();
                 jQuery('.b2s-loading-area').hide();
                 jQuery('#b2s-main-debug').show();
                 return false;
-            },
-            success: function (data) {
-                if (typeof data === 'undefined' || data === null) {
+            } else if (data.result != true) {
+                if (data.error == 'nonce') {
+                    jQuery('.b2s-nonce-check-fail').show();
+                }
+                if (data.error == 'admin') {
+                    jQuery('.b2s-loading-area').hide();
+                    jQuery('#b2s-support-no-admin').show();
+                } else {
                     jQuery('.b2s-server-connection-fail').show();
                     jQuery('.b2s-loading-area').hide();
                     jQuery('#b2s-main-debug').show();
                     return false;
-                } else if (data.result != true) {
-                    if (data.error == 'nonce') {
-                        jQuery('.b2s-nonce-check-fail').show();
-                    }
-                    if (data.error == 'admin') {
-                        jQuery('.b2s-loading-area').hide();
-                        jQuery('#b2s-support-no-admin').show();
-                    } else {
-                        jQuery('.b2s-server-connection-fail').show();
-                        jQuery('.b2s-loading-area').hide();
-                        jQuery('#b2s-main-debug').show();
-                        return false;
-                    }
-                } else {
-                    if (typeof data.htmlData !== 'undefined') {
-                        jQuery('#b2s-debug-htmlData').html(data.htmlData);
-                        if (typeof data.blogData !== 'undefined') {
-                            jQuery('#b2s-debug-export').removeClass('b2s-support-link-not-active');
-                            jQuery('#b2s-debug-export').attr(
-                                    "href", "data:application/octet-stream;charset=utf-8;base64," +
-                                    base64EncodeUnicode(JSON.stringify(data.blogData, undefined, 2))
-                                    );
-                        } else {
-                            jQuery('#b2s-debug-export').addClass('b2s-support-link-not-active');
-                        }
-                        jQuery('.b2s-loading-area').hide();
-                        jQuery('#b2s-main-debug').show();
-                        return true;
-                    } else {
-                        jQuery('.b2s-server-connection-fail').show();
-                        jQuery('.b2s-loading-area').hide();
-                        jQuery('#b2s-main-debug').show();
-                        return false;
-                    }
                 }
-
+            } else {
+                if (typeof data.htmlData !== 'undefined') {
+                    jQuery('#b2s-debug-htmlData').html(data.htmlData);
+                    if (typeof data.blogData !== 'undefined') {
+                        jQuery('#b2s-debug-export').removeClass('b2s-support-link-not-active');
+                        jQuery('#b2s-debug-export').attr(
+                                "href", "data:application/octet-stream;charset=utf-8;base64," +
+                                base64EncodeUnicode(JSON.stringify(data.blogData, undefined, 2))
+                                );
+                    } else {
+                        jQuery('#b2s-debug-export').addClass('b2s-support-link-not-active');
+                    }
+                    jQuery('.b2s-loading-area').hide();
+                    jQuery('#b2s-main-debug').show();
+                    return true;
+                } else {
+                    jQuery('.b2s-server-connection-fail').show();
+                    jQuery('.b2s-loading-area').hide();
+                    jQuery('#b2s-main-debug').show();
+                    return false;
+                }
             }
-        });
 
+        }
     });
-}
+});
+
+jQuery(document).on('click', '#b2s-reload-debug-btn', function () {
+    if (window.location.href.match('b2s-support-check-system') != null) {
+        location.reload();
+    } else {
+        window.location.href = window.location.href + '#b2s-support-check-system';
+        location.reload();
+    }
+});
 
 jQuery(document).on('click', '#b2s-community-register', function() {
     jQuery('#b2s-community-username').removeClass('error');
