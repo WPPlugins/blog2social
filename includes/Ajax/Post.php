@@ -69,16 +69,23 @@ class Ajax_Post {
         //save as blog post
         if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') > 0) {  //0-24hours lifetime
             if (isset($_POST['postFormat'])) {
-                if ((int) $_POST['postFormat'] > 0) { //Imagepost
+                if ((int) $_POST['postFormat'] == 1) { //Imagepost
                     if (isset($_POST['image_id']) && !empty($_POST['image_id']) && isset($_POST['comment_image']) && !empty($_POST['comment_image'])) {
                         $data = array('title' => sanitize_text_field($_POST['comment_image']), 'content' => $_POST['comment_image'], 'image_id' => $_POST['image_id'], 'author_id' => B2S_PLUGIN_BLOG_USER_ID);
                     } else {
                         echo json_encode(array('result' => false, 'error' => 'NO_DATA'));
                         wp_die();
                     }
-                } else { //Linkpost
+                } else if ((int) $_POST['postFormat'] == 0) {  //Linkpost
                     if (isset($_POST['title']) && !empty($_POST['title']) && isset($_POST['comment']) && !empty($_POST['comment']) && isset($_POST['url']) && !empty($_POST['url'])) {
                         $data = array('title' => sanitize_text_field($_POST['title']), 'url' => esc_url($_POST['url']), 'content' => (isset($_POST['comment']) ? sanitize_textarea_field($_POST['comment']) : ''), 'author_id' => B2S_PLUGIN_BLOG_USER_ID);
+                    } else {
+                        echo json_encode(array('result' => false, 'error' => 'NO_DATA'));
+                        wp_die();
+                    }
+                } else {
+                    if (isset($_POST['comment_text']) && !empty($_POST['comment_text'])) {
+                        $data = array('title' => sanitize_text_field($_POST['comment_text']), 'content' => sanitize_textarea_field($_POST['comment_text']), 'author_id' => B2S_PLUGIN_BLOG_USER_ID);
                     } else {
                         echo json_encode(array('result' => false, 'error' => 'NO_DATA'));
                         wp_die();
@@ -319,7 +326,7 @@ class Ajax_Post {
     public function curationCustomize() {
         if (isset($_POST['b2s_security_nonce']) && (int) wp_verify_nonce($_POST['b2s_security_nonce'], 'b2s_security_nonce') > 0) {
             if (isset($_POST['postFormat'])) {
-                if ((int) $_POST['postFormat'] > 0) { //Imagepost
+                if ((int) $_POST['postFormat'] == 1) { //Imagepost
                     if (isset($_POST['image_id']) && !empty($_POST['image_id']) && isset($_POST['comment_image']) && !empty($_POST['comment_image'])) {
                         $data = array('title' => sanitize_text_field($_POST['comment_image']), 'content' => $_POST['comment_image'], 'image_id' => $_POST['image_id'], 'author_id' => B2S_PLUGIN_BLOG_USER_ID);
                         $imgUrl = (isset($_POST['image_url']) && !empty($_POST['image_url'])) ? $_POST['image_url'] : '';
@@ -327,10 +334,17 @@ class Ajax_Post {
                         echo json_encode(array('result' => false, 'error' => 'NO_DATA'));
                         wp_die();
                     }
-                } else { //Linkpost
+                } else if ((int) $_POST['postFormat'] == 0) { //Linkpost
                     if (isset($_POST['title']) && !empty($_POST['title']) && isset($_POST['comment']) && !empty($_POST['comment']) && isset($_POST['url']) && !empty($_POST['url'])) {
                         $data = array('title' => sanitize_text_field($_POST['title']), 'url' => esc_url($_POST['url']), 'content' => (isset($_POST['comment']) ? sanitize_textarea_field($_POST['comment']) : ''), 'author_id' => B2S_PLUGIN_BLOG_USER_ID);
                         $imgUrl = (isset($_POST['link_image_url']) && !empty($_POST['link_image_url'])) ? $_POST['link_image_url'] : '';
+                    } else {
+                        echo json_encode(array('result' => false, 'error' => 'NO_DATA'));
+                        wp_die();
+                    }
+                } else if ((int) $_POST['postFormat'] == 2) {//Textpost
+                    if (isset($_POST['comment_text']) && !empty($_POST['comment_text'])) {
+                        $data = array('title' => sanitize_text_field($_POST['comment_text']), 'content' => $_POST['comment_text'], 'author_id' => B2S_PLUGIN_BLOG_USER_ID);
                     } else {
                         echo json_encode(array('result' => false, 'error' => 'NO_DATA'));
                         wp_die();
