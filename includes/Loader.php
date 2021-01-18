@@ -80,6 +80,7 @@ class B2S_Loader {
         define('B2S_PLUGIN_SYSTEMREQUIREMENT_DATABASERIGHTS', true);
         define('B2S_PLUGIN_SYSTEMREQUIREMENT_HEARTBEAT', true);
         define('B2S_PLUGIN_SYSTEMREQUIREMENT_PHPCURL', true);
+        define('B2S_PLUGIN_SYSTEMREQUIREMENT_PHPMBSTRING', true);
         define('B2S_PLUGIN_SYSTEMREQUIREMENT_PHPDOM', true);
         define('B2S_PLUGIN_SYSTEMREQUIREMENT_HOTLINKPROTECTION', true);
         define('B2S_PLUGIN_SYSTEMREQUIREMENT_PLUGINWARNING_WORDS', serialize(array('hotlink', 'firewall', 'security', 'heartbeat', 'disable')));
