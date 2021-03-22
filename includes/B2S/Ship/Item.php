@@ -1428,6 +1428,9 @@ class B2S_Ship_Item {
         }
 
         if (isset($limit) && (int) $limit > 0) {
+            if(!empty($this->postUrl) && $data->networkId == 2) {
+                $limit = 256;
+            }
             $message = B2S_Util::getExcerpt($message, 0, $limit);
         }
 

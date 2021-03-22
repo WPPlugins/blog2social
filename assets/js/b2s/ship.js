@@ -1488,6 +1488,13 @@ jQuery(document).on('change', '.b2s-post-item-details-release-input-date-select'
         }
     }
     releaseChoose(jQuery(this).val(), jQuery(this).attr('data-network-auth-id'), dataNetworkCount);
+    jQuery('.b2s-post-item-details-item-message-input[data-network-auth-id="' + jQuery(this).attr('data-network-auth-id') + '"]').focus();
+    var textLimit = jQuery('.b2s-post-item-details-item-message-input[data-network-count="-1"][data-network-auth-id="' + jQuery(this).attr('data-network-auth-id') + '"]').attr('data-network-text-limit');
+    if (textLimit != "0") {
+        networkLimitAll(jQuery(this).attr('data-network-auth-id'), jQuery(this).attr('data-network-id'), textLimit);
+    } else {
+        networkCount(jQuery(this).attr('data-network-auth-id'));
+    }
 });
 jQuery(document).on('click', '#b2s-network-sched-post-info-ignore', function () {
     jQuery('#b2sSchedPostInfoIgnore').val("1");
@@ -1573,7 +1580,14 @@ jQuery(document).on('click', '.b2s-post-item-details-release-input-add', functio
         //since 4.9.0 custom content
         jQuery('.b2s-post-item-details-release-customize-sched-area-details-row[data-network-auth-id="' + networkAuthId + '"][data-network-count="' + netCountNext + '"]').hide();
     }
-
+    
+    jQuery('.b2s-post-item-details-item-message-input[data-network-auth-id="' + networkAuthId + '"][data-network-count="' + netCountNext + '"]').focus();
+    var textLimit = jQuery('.b2s-post-item-details-item-message-input[data-network-count="-1"][data-network-auth-id="' + networkAuthId + '"]').attr('data-network-text-limit');
+    if (textLimit != "0") {
+        networkLimitAll(networkAuthId, networkId, textLimit);
+    } else {
+        networkCount(networkAuthId);
+    }
     return false;
 });
 jQuery(document).on('click', '.b2s-post-item-details-release-input-hide', function () {
