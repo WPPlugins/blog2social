@@ -4062,6 +4062,17 @@ jQuery(document).on('click', '.b2s-network-add-instagram-info-btn', function() {
     return false;
 });
 
+jQuery(document).on('click', '.b2s-network-add-instagram-business-info-btn', function() {
+    jQuery('#b2sNetworkAddInstagramBusinessInfoModal').modal('show');
+    var b2sAuthUrl = jQuery(this).data('b2s-auth-url');
+    jQuery(document).on('click', '.b2s-add-network-continue-btn', function() {
+        jQuery('#b2sNetworkAddInstagramBusinessInfoModal').modal('hide');
+        wop(b2sAuthUrl + '&choose=page', 'Blog2Social Network');
+        return false;
+    });
+    return false;
+});
+
 function openPostFormat(networkId, networkType, networkAuthId, wpType, showModal) {
     if (jQuery('#user_version').val() >= 1) {
         jQuery('.b2s-user-network-settings-post-format-area').hide();
