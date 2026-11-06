@@ -1,4 +1,10 @@
 <?php
+if (!defined('ABSPATH')) {
+    exit;
+}
+/**
+ * @phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+ */
 
 class B2S_Hook_Filter {
 
@@ -32,10 +38,27 @@ class B2S_Hook_Filter {
             return $wp_images;
         } catch (Exception $ex) {
             if (function_exists('error_log')) {
+                // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
                 error_log('Blog2Social Wordpress Plugin Hook Filter FKT get_wp_post_image failed - Message: ' . $ex->getMessage());
             }
             return false;
         }
+    }
+    
+    function get_posting_template_show_taxonomies($taxonomies = array()) {
+        if(!defined('B2S_PLUGIN_USER_VERSION') || (defined('B2S_PLUGIN_USER_VERSION') && B2S_PLUGIN_USER_VERSION < 3)) {
+            return $taxonomies;
+        }
+        $taxonomies_data = apply_filters('b2s_filter_posting_template_show_taxonomies', $taxonomies);
+        return $taxonomies_data;
+    }
+    
+    function get_posting_template_set_taxonomies($taxonomies = array(), $postId = 0) {
+        if(!defined('B2S_PLUGIN_USER_VERSION') || (defined('B2S_PLUGIN_USER_VERSION') && B2S_PLUGIN_USER_VERSION < 3)) {
+            return $taxonomies;
+        }
+        $taxonomies_data = apply_filters('b2s_filter_posting_template_set_taxonomies', $taxonomies, $postId);
+        return $taxonomies_data;
     }
 
 }

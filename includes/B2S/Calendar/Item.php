@@ -1,7 +1,13 @@
 <?php
-
+if (!defined('ABSPATH')) {
+    exit;
+}
 require_once (B2S_PLUGIN_DIR . 'includes/B2S/Calendar/ItemEdit.php');
 require_once (B2S_PLUGIN_DIR . 'includes/Util.php');
+
+/**
+ * @phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
+ */
 
 class B2S_Calendar_Item {
 
@@ -29,12 +35,21 @@ class B2S_Calendar_Item {
     private $relay_delay_min = null;
     private $publish_link = null;
     private $status = null;
+    private $errorCode = null;
+    private $errorText = null;
     private $multi_images = null;
+    private $errorTextList = null;
+    private $post_id = null;
+    private $display_post_format=null;
+    private $comment = null;
+    private $tags = null;
+    private $share_as_story = 0;
 
     public function __construct(\StdClass $data = null) {
+        $this->errorTextList = unserialize(B2S_PLUGIN_NETWORK_ERROR);
         if (isset($data)) {
-            $this
-                    ->setSchedData($data->sched_data)
+           
+            $this->setSchedData($data->sched_data)
                     ->setSchedDate($data->sched_date)
                     ->setNetworkId($data->network_id)
                     ->setPostTitle($data->post_title)
@@ -52,12 +67,16 @@ class B2S_Calendar_Item {
                     ->setRelayPrimaryPostId($data->relay_primary_post_id)
                     ->setPostForRelay($data->post_for_relay)
                     ->setPostForApprove($data->post_for_approve)
-                    ->setPublishLink($data->publish_link);
+                    ->setPublishLink($data->publish_link)
+                    ->setB2SExPostFormat($data->display_post_format)
+                    ->setComment($data->sched_data)
+                    ->setTags($data->sched_data)
+                    ->setShareAsStory($data->sched_data);
 
-            if ($data->network_id == 1 || $data->network_id == 2 || $data->network_id == 3 || $data->network_id == 12 || $data->network_id == 17 || $data->network_id == 19) {
+            if ($data->network_id == 1 || $data->network_id == 2 || $data->network_id == 3 || $data->network_id == 4 || $data->network_id == 12 || $data->network_id == 17 || $data->network_id == 19 || $data->network_id == 24 || $data->network_id == 45) {
                 $this->setPostFormat();
             }
-            if ($data->network_id == 2 && isset($data->relay_primary_sched_date)) {
+            if (($data->network_id == 2 || $data->network_id == 45) && isset($data->relay_primary_sched_date)) {
                 $this->setRelayPrimarySchedDate($data->relay_primary_sched_date);
                 $this->setRelayDelayMin($data->relay_delay_min);
             }
@@ -66,6 +85,8 @@ class B2S_Calendar_Item {
             }
             if (isset($data->publish_error_code)) {
                 $this->setStatus($data->publish_error_code);
+                $this->setErrorCode($data->publish_error_code);
+                $this->setErrorText($data->publish_error_code);
             }
             if (isset($data->sched_data)) {
                 $this->setMultiImages($data->sched_data);
@@ -73,6 +94,63 @@ class B2S_Calendar_Item {
         }
     }
 
+    public function setB2SExPostFormat($value) {
+        $this->display_post_format = $value;
+        return $this;
+    }
+    public function getB2SExpostFormat() {
+        return $this->display_post_format;
+    }
+    
+    public function setComment($sched_data) {
+        if (is_string($sched_data)) {
+            $data = unserialize($sched_data);
+            if (is_array($data) && isset($data['comment'])) {
+                $this->comment = $data['comment'];
+            }
+        }
+        return $this;
+    }
+    
+    public function getComment() {
+        return $this->comment;
+    }
+
+    public function setTags($sched_data) {
+        if (is_string($sched_data)) {
+            $data = unserialize($sched_data);
+            if (is_array($data) && isset($data['tags'])) {
+                if (is_array($data['tags'])) {
+                    $this->tags = $data['tags'];
+                } else if (is_string($data['tags'])) {
+                    $decoded_tags = json_decode($data['tags'], true);
+                    if (is_array($decoded_tags)) {
+                        $this->tags = $decoded_tags;
+                    }
+                }
+            }
+        }
+        return $this;
+    }
+
+    public function getTags() {
+        return $this->tags;
+    }
+
+    public function setShareAsStory($sched_data) {
+        $this->share_as_story = 0;
+        if (is_string($sched_data)) {
+            $data = unserialize($sched_data);
+            if (is_array($data) && isset($data['share_as_story'])) {
+                $this->share_as_story = (int) $data['share_as_story'];
+            }
+        }
+        return $this;
+    }
+
+    public function getShareAsStory() {
+        return $this->share_as_story;
+    }
     public function setPublishLink($value) {
         $this->publish_link = trim($value);
         return $this;
@@ -310,7 +388,7 @@ class B2S_Calendar_Item {
     public function getB2SId() {
         return $this->b2s_id;
     }
-    
+
     /**
      * @param integer $value
      * @return $this
@@ -511,14 +589,46 @@ class B2S_Calendar_Item {
     public function getStaus() {
         return $this->status;
     }
-    
+
+    public function setErrorCode($error = "") {
+        $this->errorCode = $error;
+        return $this;
+    }
+
+    public function getErrorCode() {
+        return $this->errorCode;
+    }
+
+    public function setErrorText($error = "") {
+        if (!empty($error) && isset($this->errorTextList[$error])) {
+            if ($this->network_id == 12 && $error == 'DEFAULT') {
+                if ($this->network_type == 0) {
+                    // translators: %s is a link
+                    $this->errorText = sprintf(__('The post cannot be published due to changes on the Instagram interface. More information in the <a href="%s" target="_blank">Instagram guide</a>.', 'blog2social'), esc_url(B2S_Tools::getSupportLink('instagram_error_private')));
+                } else {
+                    // translators: %s is a link
+                    $this->errorText = sprintf(__('Your post could not be posted. More information in this <a href="%s" target="_blank">Instagram troubleshoot checklist</a>.', 'blog2social'), esc_url(B2S_Tools::getSupportLink('instagram_error_business')));
+                }
+            } else {
+                $this->errorText = $this->errorTextList[$error];
+            }
+        } else {
+            $this->errorText = "";
+        }
+        return $this;
+    }
+
+    public function getErrorText() {
+        return $this->errorText;
+    }
+
     public function setMultiImages($sched_data = "") {
         $multi_images = array();
         if (!empty($sched_data)) {
             $data = unserialize($sched_data);
-            if(isset($data['multi_images'])) {
+            if (isset($data['multi_images'])) {
                 $json_data = json_decode($data['multi_images'], true);
-                if($json_data != false && !empty($json_data) && is_array($json_data)) {
+                if ($json_data != false && !empty($json_data) && is_array($json_data)) {
                     $multi_images = $json_data;
                 }
             }
@@ -526,7 +636,7 @@ class B2S_Calendar_Item {
         $this->multi_images = $multi_images;
         return $this;
     }
-    
+
     public function getMultiImages() {
         return $this->multi_images;
     }
@@ -555,7 +665,7 @@ class B2S_Calendar_Item {
             "post_type" => $this->getPostType(),
             "avatar" => $this->getAvatar(),
             "author" => $this->getAuthor(),
-            "start" => (($this->getSchedDate() != null && (int) $this->getSchedDate() > 0) ? date("Y-m-d H:i:s", $this->getSchedDate()) : (($this->getPublishDate() != null && (int) $this->getPublishDate() > 0) ? date("Y-m-d H:i:s", $this->getPublishDate()) : date("Y-m-d H:i:s"))),
+            "start" => (($this->getSchedDate() != null && (int) $this->getSchedDate() > 0) ?  wp_date("Y-m-d H:i:s", $this->getSchedDate(), new DateTimeZone(date_default_timezone_get())) : (($this->getPublishDate() != null && (int) $this->getPublishDate() > 0) ?  wp_date("Y-m-d H:i:s", $this->getPublishDate(), new DateTimeZone(date_default_timezone_get())) :  wp_date("Y-m-d H:i:s", null,new DateTimeZone(date_default_timezone_get())))),
             "color" => $this->getColor(),
             "network_name" => $this->getNetworkName(),
             "network_id" => $this->getNetworkId(),
@@ -571,7 +681,11 @@ class B2S_Calendar_Item {
             "user_timezone" => $this->getUserTimezone(),
             "profile" => $this->getNetworkDisplayName(),
             "status" => $this->getStaus(),
-            "publish_link" => $this->getPublishLink()];
+            "errorCode" => $this->getErrorCode(),
+            "errorText" => $this->getErrorText(),
+            "publish_link" => $this->getPublishLink(),
+            "display_post_format" => $this->getB2SExpostFormat(),
+        ];
     }
 
     /**
@@ -579,7 +693,13 @@ class B2S_Calendar_Item {
      */
     public function ship_item() {
         if (is_null($this->ship_item)) {
-            $this->ship_item = new B2S_Calendar_ItemEdit($this->getPostId());
+         
+            $videoMode= false;
+            if($this->getPostType() == "attachment"){
+                $videoMode = true;
+            }
+
+            $this->ship_item = new B2S_Calendar_ItemEdit($this->getPostId(), "en","","",0,$videoMode);
 
             $sched_data = $this->getSchedData();
             if (is_array($sched_data)) {
@@ -608,11 +728,31 @@ class B2S_Calendar_Item {
             'relay_primary_post_id' => $this->getRelayPrimaryPostId(),
             'post_for_relay' => $this->getPostForRelay(),
             'post_for_approve' => $this->getPostForApprove(),
+            'post_format' => $this->getPostFormat(),
+            'comment' => $this->getComment(),
+            'tags' => $this->getTags(),
+            'share_as_story' => $this->getShareAsStory(),
             'view' => $view,
             'networkTosGroupId' => '',
-            'networkKind' => 0);
+            'networkKind' => 0
+        );
+
+        $schedData = $this->getSchedData();
+        if (is_array($schedData)) {
+            if (isset($schedData['text_is_ai_generated'])) {
+                $itemData['text_is_ai_generated'] = (int) $schedData['text_is_ai_generated'];
+            }
+            if (isset($schedData['image_is_ai_generated'])) {
+                $itemData['image_is_ai_generated'] = (int) $schedData['image_is_ai_generated'];
+            }
+            if (isset($schedData['multi_image_ai_tags'])) {
+                $multiAiTags = json_decode($schedData['multi_image_ai_tags'], true);
+                if (is_array($multiAiTags)) {
+                    $itemData['multi_image_ai_tags'] = array_map('intval', $multiAiTags);
+                }
+            }
+        }
 
         return $this->ship_item()->getItemHtml((object) $itemData, false);
     }
-
 }
